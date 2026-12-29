@@ -1,0 +1,6 @@
+{
+  "extends": "./tsconfig.base.json",
+  "include": ["scripts", "tests", "aset-merek/*.ts", "*.config.ts"],
+  "exclude": ["scripts/_*"],
+  "compilerOptions": { "types": ["node"] }
+}

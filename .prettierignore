@@ -1,0 +1,12 @@
+dist
+node_modules
+pnpm-lock.yaml
+pnpm-workspace.yaml
+data
+*.md
+aset-merek/kemasan-3d
+aset-merek/logo
+apps/admin/src/components/ui
+backend/
+.astro
+.playwright-mcp

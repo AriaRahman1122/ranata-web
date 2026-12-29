@@ -1,0 +1,6 @@
+{
+  "name": "kemasan-3d",
+  "private": true,
+  "scripts": { "mulai": "node server.cjs" },
+  "dependencies": { "three": "0.170.0", "three-gpu-pathtracer": "0.0.23", "three-mesh-bvh": "0.7.8" }
+}

@@ -1,0 +1,134 @@
+---
+import { PRODUCT_GROUPS as GRUP_ID, PRODUCT_GROUPS_EN, linkUrl, type ProductGroup } from '@ranata/shared';
+import Ikon from '../components/Ikon.astro';
+import KartuProduk from '../components/KartuProduk.astro';
+import Pembuka from '../components/Pembuka.astro';
+import Dasar from '../layouts/Dasar.astro';
+import { halaman } from '../lib/bahasa';
+import { situs } from '../lib/konten';
+import { gambar } from '../lib/gambar';
+
+const { bahasa, t } = halaman(Astro.url);
+const { products, tautan } = situs(bahasa);
+const PRODUCT_GROUPS = bahasa === 'en' ? PRODUCT_GROUPS_EN : GRUP_ID;
+
+const grup = (Object.keys(PRODUCT_GROUPS) as ProductGroup[])
+  .map((g) => ({ g, isi: products.filter((p) => p.group === g) }))
+  .filter((x) => x.isi.length > 0);
+const toko = tautan('shopee-skincare');
+const wa = tautan('wa-skincare');
+const contoh = products
+  .slice(0, 4)
+  .map((p) => p.name)
+  .join(', ');
+---
+
+<Dasar
+  judul={t('Produk Ranata Skincare | Ranata, Garut', 'Ranata Skincare products | Ranata, Garut')}
+  deskripsi={t(
+    `${products.length} produk Ranata Skincare: ${contoh}, dan lainnya. Beli lewat Shopee atau tanya admin skincare di WhatsApp.`,
+    `${products.length} Ranata Skincare products: ${contoh}, and more. Buy on Shopee or ask the skincare admin on WhatsApp.`,
+  )}
+  pita={t('Produk skincare', 'Skincare products')}
+>
+  <Pembuka
+    foto={gambar('bawaan/keluarga.jpg')}
+    alt={t('Lima kemasan Ranata Skincare', 'Five Ranata Skincare products')}
+    fokus="50% 62%"
+    utuh
+  >
+    <h1>{t('Produk skincare', 'Skincare products')}</h1>
+    <p class="ajak">
+      {t(
+        'Semua produk dijual lewat Shopee. Bingung memilih dosis tinggi atau rendah? Tanyakan dulu ke admin skincare.',
+        'All products are sold on Shopee. Not sure whether to choose High Dose or Low Dose? Ask the skincare admin first.',
+      )}
+    </p>
+    <p class="aksi">
+      {wa && (
+        <a class="tombol" href={linkUrl(wa)}>
+          <Ikon nama="whatsapp" /> {t('Tanya admin skincare', 'Ask the skincare admin')}
+        </a>
+      )}
+      {toko && (
+        <a class="tombol garis" href={linkUrl(toko)}>
+          {t('Buka toko Shopee', 'Open the Shopee store')}
+        </a>
+      )}
+    </p>
+  </Pembuka>
+  {grup.map(({ g, isi }, i) => (
+    <section class:list={['grup', { sand: i % 2 === 0 }]}>
+      <div class="wadah">
+        <h2>{PRODUCT_GROUPS[g]}</h2>
+        <ul>
+          {isi.map((p) => (
+            <li>
+              <KartuProduk produk={p} sizes="(min-width: 1100px) 26vw, (min-width: 768px) 42vw, 45vw" />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))}
+</Dasar>
+
+<style>
+  .ajak {
+    margin-top: 12px;
+  }
+  .aksi {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .grup {
+    padding-block: 40px 48px;
+  }
+  .sand {
+    background: var(--sand);
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 14px;
+    margin-top: 20px;
+  }
+  /* HP: produk terakhir yang sendirian melebar, foto dan teksnya bersebelahan. */
+  @media (max-width: 767px) {
+    li:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+    li:last-child:nth-child(odd) :global(.kartu) {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+  }
+  @media (min-width: 768px) {
+    ul {
+      gap: 48px 32px;
+    }
+  }
+  @media (min-width: 1100px) {
+    .grup {
+      padding-block: 80px 96px;
+    }
+    .grup .wadah {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 56px;
+    }
+    .grup h2 {
+      position: sticky;
+      top: calc(var(--kepala) + 40px);
+      align-self: start;
+    }
+    ul {
+      margin: 0;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    }
+  }
+</style>

@@ -1,0 +1,136 @@
+---
+import { linkUrl, ruteUrl } from '@ranata/shared';
+import Dasar from '../layouts/Dasar.astro';
+import PilihBahasa from '../components/PilihBahasa.astro';
+import { halaman } from '../lib/bahasa';
+import { situs } from '../lib/konten';
+import logo from '../logo/ranata-logo.svg?url';
+
+const { bahasa, t, u } = halaman(Astro.url);
+const { cabang, company, links } = situs(bahasa);
+---
+
+<Dasar
+  judul={t(
+    'Tautan Ranata | WhatsApp, Instagram, Shopee, dan harga',
+    'Ranata links | WhatsApp, Instagram, Shopee, and prices',
+  )}
+  deskripsi={t(
+    'Semua tautan Ranata di satu halaman: harga treatment, WhatsApp klinik dan skincare, Instagram, TikTok, Shopee, dan rute ke klinik di Garut.',
+    'All Ranata links on one page: treatment prices, clinic and skincare WhatsApp, Instagram, TikTok, Shopee, and directions to the clinic in Garut.',
+  )}
+  polos
+>
+  <div class="luar">
+    <a href={u()} class="logo">
+      <img
+        src={logo}
+        alt={t('PT Ranata Estetika Prima, ke beranda', 'PT Ranata Estetika Prima, to the home page')}
+        width="220"
+        height="110"
+      />
+    </a>
+    <h1>{company.tagline}</h1>
+    <div class="kartu">
+      <a class="tegak" href={ruteUrl(cabang)}>
+        <span>
+          {t('Lokasi', 'Location')} - {company.legal_name}
+        </span>
+      </a>
+      <ul>
+        <li>
+          <a class="utama" href={u('harga/')}>
+            {t('Treatment & harga', 'Treatments & prices')}
+          </a>
+        </li>
+        <li>
+          <a class="utama" href={u('skincare/')}>
+            {t('Produk skincare', 'Skincare products')}
+          </a>
+        </li>
+        {links.map((l) => (
+          <li>
+            <a href={linkUrl(l)}>{l.label}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <p>
+      {cabang.address}, {cabang.city}
+    </p>
+    <PilihBahasa />
+  </div>
+</Dasar>
+
+<style>
+  .luar {
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+    min-height: 100dvh;
+    align-content: center;
+    padding: 36px 20px;
+    text-align: center;
+  }
+  .logo img {
+    width: 220px;
+    height: auto;
+  }
+  h1 {
+    font-size: 1.375rem;
+    letter-spacing: 0;
+  }
+  .kartu {
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    gap: 12px;
+    width: min(100%, 440px);
+    margin-block: 14px;
+  }
+  .tegak {
+    display: grid;
+    place-items: center;
+    border-radius: var(--sudut);
+    background: var(--taupe);
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .tegak span {
+    writing-mode: vertical-rl;
+    rotate: 180deg;
+    white-space: nowrap;
+  }
+  ul {
+    display: grid;
+    gap: 8px;
+  }
+  li a {
+    display: flex;
+    align-items: center;
+    min-height: 50px;
+    padding: 8px 18px;
+    border-radius: var(--sudut);
+    background: var(--sand);
+    color: var(--ink);
+    font-weight: 500;
+    text-align: left;
+    text-decoration: none;
+  }
+  li a:hover {
+    background: var(--taupe);
+  }
+  li .utama {
+    background: var(--cocoa);
+    color: var(--cream);
+  }
+  li .utama:hover {
+    background: var(--cocoa-tua);
+  }
+  :global(body):has(.luar) {
+    padding: 0;
+  }
+  :global(body):has(.luar) > :global(.pita) {
+    display: none;
+  }
+</style>

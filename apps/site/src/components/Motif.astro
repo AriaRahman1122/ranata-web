@@ -1,0 +1,26 @@
+---
+import tanda from '../logo/ranata-mark.svg?url';
+---
+
+{/* Wajah dari logo sebagai siluet samar. Dipakai sebagai mask supaya warnanya mengikuti latar. */}
+<div class="motif jangan-cetak" aria-hidden="true" style={`--tanda: url("${tanda}")`}></div>
+
+<style>
+  .motif {
+    position: absolute;
+    right: -8%;
+    bottom: -14%;
+    width: min(70vw, 520px);
+    aspect-ratio: 420 / 440;
+    background: #9a8670;
+    -webkit-mask: var(--tanda) center / contain no-repeat;
+    mask: var(--tanda) center / contain no-repeat;
+    pointer-events: none;
+  }
+  @media (min-width: 768px) {
+    .motif {
+      right: 4%;
+      bottom: -12%;
+    }
+  }
+</style>

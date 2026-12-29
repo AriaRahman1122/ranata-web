@@ -1,0 +1,129 @@
+name: Terbitkan
+
+on:
+  repository_dispatch:
+    types: [terbitkan]
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ['docs/**', '**.md', 'data/snapshot.json']
+
+# Penerbitan tidak pernah dibatalkan di tengah jalan; yang berikutnya antre.
+concurrency:
+  group: terbitkan
+  cancel-in-progress: false
+
+permissions: {}
+
+env:
+  JOB_ID: ${{ github.event.client_payload.job }}
+  RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+  STATUS_URL: ${{ vars.SUPABASE_URL }}/functions/v1/status-terbit
+
+jobs:
+  bangun:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Kabari admin bahwa pembangunan dimulai
+        if: env.JOB_ID != ''
+        continue-on-error: true
+        env:
+          STATUS_SECRET: ${{ secrets.STATUS_SECRET }}
+        run: bash scripts/kabari.sh membangun
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Ambil isi terbit (atau pakai snapshot terakhir)
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+        run: pnpm sinkron
+      - run: pnpm test
+      - name: Bangun situs dan admin
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          BASE_PATH: ${{ vars.BASE_PATH }}
+          VITE_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+        run: pnpm build
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: snapshot
+          retention-days: 5
+          path: |
+            data/snapshot.json
+            apps/site/src/media
+
+  tayangkan:
+    needs: bangun
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  # Commit memakai GITHUB_TOKEN, yang menurut GitHub tidak memicu workflow baru.
+  # paths-ignore di atas menjadi pengaman kedua.
+  simpan-snapshot:
+    needs: tayangkan
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      # Folder unggahan dikosongkan dulu supaya foto yang sudah dilepas ikut terhapus dari repo.
+      - run: rm -rf apps/site/src/media/{produk,galeri,tim,situs}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: snapshot
+      - name: Simpan bila berubah
+        run: |
+          git add data/snapshot.json apps/site/src/media
+          if git diff --cached --quiet; then echo "Tidak ada perubahan."; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "Simpan snapshot isi terbit"
+          git pull --rebase
+          git push
+
+  kabari:
+    needs: [bangun, tayangkan]
+    if: always() && github.event_name == 'repository_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - env:
+          STATUS_SECRET: ${{ secrets.STATUS_SECRET }}
+          HASIL: ${{ needs.tayangkan.result }}
+        run: |
+          if [ "$HASIL" = success ]; then
+            bash scripts/kabari.sh tayang
+          else
+            bash scripts/kabari.sh gagal "Situs gagal dibangun, versi lama tetap tayang. Coba terbitkan lagi; kalau tetap gagal, hubungi pengelola teknis."
+          fi

@@ -1,0 +1,75 @@
+---
+import { linkUrl } from '@ranata/shared';
+import Dasar from '../layouts/Dasar.astro';
+import { halaman } from '../lib/bahasa';
+import { situs } from '../lib/konten';
+
+const { bahasa, t } = halaman(Astro.url);
+const { company, waUtama } = situs(bahasa);
+---
+
+<Dasar
+  judul={t('Kebijakan privasi | Ranata', 'Privacy policy | Ranata')}
+  deskripsi={t(
+    'Data apa yang disimpan situs Ranata, apa yang terjadi saat kamu membuka WhatsApp, Shopee, atau peta, dan cara menghapusnya.',
+    'What data the Ranata website stores, what happens when you open WhatsApp, Shopee, or the map, and how to delete it.',
+  )}
+  pita={t('Kebijakan privasi', 'Privacy policy')}
+>
+  <article class="wadah">
+    <h1>{t('Kebijakan privasi', 'Privacy policy')}</h1>
+    <p>
+      {t('Berlaku untuk situs yang dikelola', 'This policy covers the website run by')} {company.legal_name}.
+    </p>
+    <h2>{t('Yang kami simpan', 'What we store')}</h2>
+    <p>
+      {t(
+        'Situs ini tidak punya akun, formulir data diri, cookie pelacak, atau iklan. Daftar treatment yang kamu tandai disimpan di perangkatmu sendiri dan tidak dikirim ke kami.',
+        'This website has no accounts, personal data forms, tracking cookies, or ads. The treatments you tick are stored on your own device and are not sent to us.',
+      )}
+    </p>
+    <h2>{t('Saat kamu mengirim pilihan lewat WhatsApp', 'When you send your selection on WhatsApp')}</h2>
+    <p>
+      {t(
+        'Isi pesan baru sampai ke admin setelah kamu menekan kirim di WhatsApp. Sejak itu, percakapan mengikuti kebijakan privasi WhatsApp. Kirim keluhan seperlunya saja; hal yang lebih pribadi bisa dibicarakan langsung saat konsultasi.',
+        'The admin only receives the message after you press send in WhatsApp. From then on, the chat follows WhatsApp’s privacy policy. Share only what is needed; more personal matters can be discussed in person during the consultation.',
+      )}
+    </p>
+    <h2>{t('Layanan pihak lain', 'Third-party services')}</h2>
+    <p>
+      {t(
+        'Peta Google baru dimuat setelah kamu menekan “Tampilkan peta”. Tautan ke Shopee, Instagram, TikTok, dan Google Formulir membuka situs mereka, dengan aturan privasi masing-masing. Penyedia hosting dapat mencatat alamat IP untuk keamanan.',
+        'Google Maps loads only after you press “Show the map”. Links to Shopee, Instagram, TikTok, and Google Forms open their websites, each with its own privacy rules. The hosting provider may log IP addresses for security.',
+      )}
+    </p>
+    <h2>{t('Menghapus data', 'Deleting your data')}</h2>
+    <p>
+      {t(
+        'Tekan “Kosongkan pilihan” di daftar pilihan, atau hapus data situs ini lewat pengaturan browser.',
+        'Press “Clear selection” in your selection list, or delete this site’s data in your browser settings.',
+      )}
+    </p>
+    {waUtama && (
+      <p>
+        {t('Ada pertanyaan soal privasi?', 'Questions about privacy?')}{' '}
+        <a href={linkUrl(waUtama)}>{t('Hubungi admin lewat WhatsApp', 'Contact the admin on WhatsApp')}</a>.
+      </p>
+    )}
+  </article>
+</Dasar>
+
+<style>
+  article {
+    padding-block: 28px 80px;
+  }
+  h1 {
+    margin-bottom: 16px;
+  }
+  h2 {
+    margin: 36px 0 8px;
+    font-size: 1.625rem;
+  }
+  h2 ~ p:last-child {
+    margin-top: 28px;
+  }
+</style>

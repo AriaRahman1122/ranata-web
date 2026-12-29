@@ -1,0 +1,55 @@
+---
+import { alamat, halaman } from '../lib/bahasa';
+
+const { bahasa, t, jalurId } = halaman(Astro.url);
+// Halaman 404 tidak punya padanan, jadi tombolnya mengarah ke beranda.
+const jalur = jalurId.startsWith('404') ? '' : jalurId;
+const lain = bahasa === 'id' ? 'en' : 'id';
+---
+
+{/* Satu tombol: ditekan di mana pun, seluruh halaman berganti ke bahasa yang lain. */}
+<a class="bahasa" href={alamat(lain, jalur)} hreflang={lain} data-bahasa>
+  <span class:list={[{ pakai: bahasa === 'id' }]}>ID</span>
+  <span class="sekat" aria-hidden="true">
+    |
+  </span>
+  <span class:list={[{ pakai: bahasa === 'en' }]}>EN</span>
+  <span class="khusus-pembaca">, {t('ganti bahasa ke Inggris', 'switch language to Indonesian')}</span>
+</a>
+
+<script>
+  // Pencarian dan filter yang sedang dipakai ikut terbawa ke bahasa lain.
+  for (const a of document.querySelectorAll<HTMLAnchorElement>('[data-bahasa]')) {
+    a.addEventListener('click', () => {
+      a.search = location.search;
+      a.hash = location.hash;
+    });
+  }
+</script>
+
+<style>
+  .bahasa {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding-inline: 8px;
+    color: var(--ink-lembut);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .sekat {
+    color: var(--taupe);
+  }
+  .pakai {
+    color: var(--cocoa);
+    font-weight: 700;
+  }
+  .bahasa:hover span:not(.pakai, .sekat) {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+</style>

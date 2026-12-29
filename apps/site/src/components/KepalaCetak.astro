@@ -1,0 +1,101 @@
+---
+import { Image } from 'astro:assets';
+import { formatBulan, formatNomor } from '@ranata/shared';
+import { halaman } from '../lib/bahasa';
+import { gambar } from '../lib/gambar';
+import { situs } from '../lib/konten';
+import logo from '../logo/ranata-logo.svg?url';
+
+interface Props {
+  /** Daftar harga lengkap diawali sampul bergambar, seperti halaman pertama price list Canva. */
+  sampul?: boolean;
+}
+const { sampul = false } = Astro.props;
+const { bahasa, t } = halaman(Astro.url);
+const { cabang, prices_updated_at, waUtama } = situs(bahasa);
+const latar = gambar('bawaan/latar.jpg');
+---
+
+<div class:list={['kepala-cetak', { sampul }]}>
+  {sampul && latar && <Image class="latar" src={latar} alt="" width={1600} quality={78} loading="lazy" />}
+  <div class="isi">
+    <img src={logo} alt="Ranata" width="220" height="110" loading="lazy" />
+    {sampul && <p class="judul">Price list</p>}
+    {sampul && <p class="bulan">{formatBulan(prices_updated_at, bahasa)}</p>}
+    <p>
+      {cabang.address}, {cabang.city}
+      {waUtama && `. WhatsApp ${formatNomor(waUtama.value)}`}
+    </p>
+    {sampul && (
+      <p class="catatan">
+        {t(
+          'Harga dapat berubah. Dokter menentukan tindakan setelah konsultasi. Gambar adalah ilustrasi, bukan foto hasil pasien.',
+          'Prices can change. The doctor decides on the treatment after a consultation. Pictures are illustrations, not patient results.',
+        )}
+      </p>
+    )}
+  </div>
+</div>
+
+<style>
+  .kepala-cetak {
+    display: none;
+  }
+  @media print {
+    .kepala-cetak {
+      display: block;
+      position: relative;
+      margin-bottom: 10pt;
+      border-bottom: 1pt solid var(--taupe);
+    }
+    .isi {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      padding-bottom: 8pt;
+    }
+    .isi img {
+      width: 96pt;
+      height: auto;
+    }
+    .sampul {
+      overflow: hidden;
+      height: 236pt;
+      border: 0;
+      border-radius: 10pt;
+      background: var(--sand);
+    }
+    .latar {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .sampul .isi {
+      position: absolute;
+      inset: 14pt auto 14pt 14pt;
+      flex-direction: column;
+      align-items: start;
+      justify-content: start;
+      width: 218pt;
+      padding: 14pt;
+      border-radius: 8pt;
+      background: var(--cream);
+    }
+    .judul {
+      margin-top: 10pt;
+      font: 34pt/1 var(--judul);
+    }
+    .bulan {
+      margin-block: 3pt 8pt;
+      font-size: 12pt;
+      color: var(--cocoa);
+    }
+    .catatan {
+      margin-top: auto;
+      font-size: 7.5pt;
+      color: var(--ink-lembut);
+    }
+  }
+</style>

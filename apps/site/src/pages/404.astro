@@ -1,0 +1,65 @@
+---
+import Ikon from '../components/Ikon.astro';
+import Dasar from '../layouts/Dasar.astro';
+import { alamat } from '../lib/bahasa';
+
+const u = (jalur = '') => alamat('id', jalur);
+---
+
+<Dasar
+  judul="Halaman tidak ditemukan | Ranata"
+  deskripsi="Alamat ini tidak ada. Cari treatment atau kembali ke beranda Ranata."
+  indeks={false}
+>
+  <div class="wadah">
+    <h1>Halaman ini tidak ada</h1>
+    <p>Mungkin treatment-nya sudah dipindah atau tautannya salah ketik. Cari dari sini:</p>
+    <form action={u('harga/')} role="search">
+      <label for="q404" class="khusus-pembaca">
+        Treatment atau keluhan
+      </label>
+      <input id="q404" name="q" type="search" placeholder="Contoh: facial acne" />
+      <button class="tombol">
+        <Ikon nama="cari" /> Cari harga
+      </button>
+    </form>
+    <a href={u()}>Ke beranda</a>
+    <p lang="en">
+      This page does not exist. Go to the <a href={alamat('en')}>English home page</a> or see the
+      <a href={alamat('en', 'harga/')}>treatment prices</a>.
+    </p>
+  </div>
+</Dasar>
+
+<style>
+  .wadah {
+    padding-block: 72px 120px;
+  }
+  p {
+    margin-block: 16px 20px;
+  }
+  form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    max-width: 520px;
+    margin-bottom: 20px;
+  }
+  input {
+    flex: 1 1 220px;
+    height: 48px;
+    padding-inline: 16px;
+    border: 1px solid var(--taupe);
+    border-radius: var(--sudut);
+    background: #fff;
+  }
+  input::placeholder {
+    color: var(--ink-lembut);
+    opacity: 1;
+  }
+  form + a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+</style>

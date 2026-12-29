@@ -1,0 +1,296 @@
+---
+import { Image } from 'astro:assets';
+import { linkUrl } from '@ranata/shared';
+import Motif from '../components/Motif.astro';
+import Pembuka from '../components/Pembuka.astro';
+import Dasar from '../layouts/Dasar.astro';
+import skincare from '../logo/ranata-skincare.svg?url';
+import { halaman } from '../lib/bahasa';
+import { situs } from '../lib/konten';
+import { gambar } from '../lib/gambar';
+
+const { bahasa, t, u } = halaman(Astro.url);
+const { cabang, categories, company, faqs, gallery, products, tautan, team } = situs(bahasa);
+
+const paragraf = (teks: string | null) => (teks ? teks.split(/\n{1,}/).filter(Boolean) : []);
+const naskah = [
+  { judul: t('Sejarah singkat', 'Our history'), isi: paragraf(company.history) },
+  { judul: t('Visi', 'Vision'), isi: paragraf(company.vision) },
+  { judul: t('Misi', 'Mission'), isi: paragraf(company.mission) },
+].filter((n) => n.isi.length > 0);
+const foto = gallery.flatMap((g) => {
+  const src = gambar(g.image_path);
+  return src ? [{ ...g, src }] : [];
+});
+const waNana = tautan('wa-nana-eyelash');
+---
+
+<Dasar
+  judul={t('Tentang PT. Ranata Estetika Prima | Garut', 'About PT. Ranata Estetika Prima | Garut')}
+  deskripsi={`${company.legal_name}${t(' di ', ', ')}${cabang.address}, ${cabang.city}: Ranata Aesthetic Clinic, Ranata Skincare, Ranata Aesthetic, ${t('dan', 'and')} Nana Eyelash Beauty.`}
+  pita={t('Tentang Ranata', 'About Ranata')}
+>
+  <Pembuka foto={gambar('bawaan/latar.jpg')} fokus="78% 60%">
+    <h1>{company.legal_name}</h1>
+    <div class="profil">
+      <p class="besar">{company.tagline}.</p>
+      {paragraf(company.about).map((p) => (
+        <p>{p}</p>
+      ))}
+      {company.license_number && (
+        <p>
+          {t('Izin klinik', 'Clinic licence')}: {company.license_number}
+        </p>
+      )}
+    </div>
+  </Pembuka>
+
+  <section class="lini">
+    <Motif />
+    <div class="wadah">
+      <h2>{t('Yang ada di bawah nama Ranata', 'What the Ranata name covers')}</h2>
+      <div class="kisi">
+        <article class="klinik">
+          <h3>Ranata Aesthetic Clinic</h3>
+          <p>
+            {t(
+              `Klinik pratama dengan ${categories.length} kategori treatment. Beberapa di antaranya:`,
+              `A primary care clinic with ${categories.length} treatment categories, including:`,
+            )}
+          </p>
+          <ul>
+            {categories.slice(1, 15).map((k) => (
+              <li>
+                <a href={u(`harga/${k.slug}/`)}>{k.name}</a>
+              </li>
+            ))}
+          </ul>
+          <a class="tombol" href={u('harga/')}>
+            {t('Lihat semua harga', 'See all prices')}
+          </a>
+        </article>
+        <article>
+          <img src={skincare} alt="Ranata Skincare" width="230" height="134" loading="lazy" />
+          <p>
+            {t(
+              `Lini produk perawatan kulit. Saat ini ada ${products.length} produk untuk perawatan harian, brightening, dan acne.`,
+              `A skincare line, currently with ${products.length} products for daily care, brightening, and acne.`,
+            )}
+          </p>
+          <a href={u('skincare/')}>{t('Lihat produk', 'See products')}</a>
+        </article>
+        <article>
+          <h3>Ranata Aesthetic & Nana Eyelash Beauty</h3>
+          <p>{t('Layanan kecantikan non-klinik.', 'Non-clinical beauty services.')}</p>
+          {waNana && <a href={linkUrl(waNana)}>{t('Tanya lewat WhatsApp', 'Ask on WhatsApp')}</a>}
+        </article>
+      </div>
+    </div>
+  </section>
+
+  {naskah.length > 0 && (
+    <section class="wadah naskah">
+      {naskah.map((n) => (
+        <div>
+          <h2>{n.judul}</h2>
+          <div>
+            {n.isi.map((p) => (
+              <p>{p}</p>
+            ))}
+          </div>
+        </div>
+      ))}
+    </section>
+  )}
+  {team.length > 0 && (
+    <section class="wadah tim">
+      <h2>{t('Tim', 'Team')}</h2>
+      <ul>
+        {team.map((o) => {
+          const src = gambar(o.image_path);
+          return (
+            <li>
+              {src && (
+                <div class="bingkai">
+                  <Image
+                    src={src}
+                    alt={`${t('Foto', 'Photo of')} ${o.name}`}
+                    widths={[320, 560]}
+                    sizes="280px"
+                  />
+                </div>
+              )}
+              <h3>{o.name}</h3>
+              <p>{o.position}</p>
+              {o.license_number && <p>{o.license_number}</p>}
+              {o.bio && <p>{o.bio}</p>}
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  )}
+  {foto.length > 0 && (
+    <section class="wadah tim">
+      <h2>{t('Suasana klinik', 'Inside the clinic')}</h2>
+      <ul>
+        {foto.map((f) => (
+          <li>
+            <div class="bingkai">
+              <Image
+                src={f.src}
+                alt={f.image_alt}
+                widths={[400, 800]}
+                sizes="(min-width: 768px) 40vw, 100vw"
+              />
+            </div>
+            {f.caption && <p>{f.caption}</p>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+  {faqs.length > 0 && (
+    <section class="wadah tanya">
+      <h2>{t('Pertanyaan yang sering masuk', 'Frequently asked questions')}</h2>
+      {faqs.map((f) => (
+        <details>
+          <summary>{f.question}</summary>
+          <p>{f.answer}</p>
+        </details>
+      ))}
+    </section>
+  )}
+
+  <section class="wadah alamat">
+    <h2>
+      {cabang.address}, {cabang.city}, {cabang.province}
+    </h2>
+    <a class="tombol" href={u('kontak/')}>
+      {t('Kontak & rute', 'Contact & directions')}
+    </a>
+  </section>
+</Dasar>
+
+<style>
+  .profil {
+    margin-top: 16px;
+  }
+  .profil p + p {
+    margin-top: 12px;
+  }
+  .profil .besar {
+    font: 1.5rem/1.3 var(--judul);
+  }
+  .lini {
+    position: relative;
+    overflow: hidden;
+    background: var(--taupe);
+    padding-block: 56px;
+  }
+  .lini .wadah {
+    position: relative;
+  }
+  .kisi {
+    display: grid;
+    gap: 14px;
+    margin-top: 28px;
+  }
+  article {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 10px;
+    padding: 24px;
+    border-radius: var(--sudut);
+    background: var(--cream);
+  }
+  article a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: auto;
+  }
+  .klinik ul {
+    width: 100%;
+    margin-block: 4px 14px;
+    columns: 2;
+    column-gap: 24px;
+  }
+  .klinik li a {
+    color: var(--ink);
+    text-decoration-color: var(--garis);
+    line-height: 1.3;
+  }
+  .klinik .tombol {
+    color: var(--cream);
+  }
+  article img {
+    width: 190px;
+    height: auto;
+  }
+  .naskah > div,
+  .tim,
+  .tanya {
+    padding-block: 48px 0;
+  }
+  .naskah p {
+    margin-top: 12px;
+  }
+  .tim ul {
+    display: grid;
+    gap: 32px;
+    margin-top: 24px;
+  }
+  .tim h3 {
+    margin-top: 14px;
+  }
+  details {
+    border-bottom: 1px solid var(--garis);
+  }
+  summary {
+    min-height: 56px;
+    padding-block: 14px;
+    font: 1.25rem/1.35 var(--judul);
+    cursor: pointer;
+  }
+  details p {
+    padding-bottom: 18px;
+  }
+  .alamat {
+    display: grid;
+    justify-items: start;
+    gap: 20px;
+    padding-block: 64px;
+  }
+  @media (min-width: 768px) {
+    .kisi {
+      grid-template-columns: 1.15fr 1fr;
+    }
+    .klinik {
+      grid-row: span 2;
+      padding: 36px;
+    }
+    .klinik h3 {
+      font-size: 2.25rem;
+    }
+    .naskah > div {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 40px;
+    }
+    .tim ul {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (min-width: 1100px) {
+    .lini {
+      padding-block: 88px;
+    }
+    .alamat {
+      padding-block: 96px;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+    }
+  }
+</style>

@@ -1,0 +1,640 @@
+---
+import {
+  CONCERNS as KELUHAN_ID,
+  CONCERNS_EN,
+  formatBulan,
+  formatHarga,
+  formatNomor,
+  formatSatuan,
+  linkUrl,
+  mapsUrl,
+  ruteUrl,
+  type Concern,
+} from '@ranata/shared';
+import Dasar from '../layouts/Dasar.astro';
+import Ikon from '../components/Ikon.astro';
+import GambarKategori from '../components/GambarKategori.astro';
+import KartuProduk from '../components/KartuProduk.astro';
+import LembarHarga from '../components/LembarHarga.astro';
+import Motif from '../components/Motif.astro';
+import Pembuka from '../components/Pembuka.astro';
+import { halaman } from '../lib/bahasa';
+import { situs } from '../lib/konten';
+import { gambar } from '../lib/gambar';
+
+const { bahasa, t, u } = halaman(Astro.url);
+const { cabang, categories, prices_updated_at, products, semuaBaris, settings, tautan, waUtama } =
+  situs(bahasa);
+const CONCERNS = bahasa === 'en' ? CONCERNS_EN : KELUHAN_ID;
+
+/** Satu baris termurah per kategori, supaya cuplikan memperlihatkan pilihan yang berbeda. */
+const cuplikan = (k: Concern) => {
+  const perKategori = new Map<string, (typeof semuaBaris)[number]>();
+  for (const b of semuaBaris) {
+    if (!b.concerns.includes(k)) continue;
+    const lama = perKategori.get(b.kategori.slug);
+    if (!lama || b.price < lama.price) perKategori.set(b.kategori.slug, b);
+  }
+  return [...perKategori.values()].sort((a, b) => a.price - b.price).slice(0, 4);
+};
+const dari = (slug: string) => categories.find((c) => c.slug === slug);
+const keluhan = (
+  [
+    ['jerawat', 'inject-acne'],
+    ['bekas-luka', 'dermapen'],
+    ['flek', 'laser-n-light'],
+    ['bulu', 'ipl-hair-removal'],
+  ] as const
+)
+  .map(([k, slug]) => ({ k, wajah: dari(slug), baris: cuplikan(k) }))
+  .filter((x) => x.baris.length > 0);
+
+const petak = [
+  'facial',
+  'laser-blackdoll',
+  'radio-frequency',
+  'lhalapeel',
+  'skinbooster',
+  'r-plasma',
+  'filler',
+  'infus',
+  'paket-skinglow',
+].flatMap((x) => dari(x) ?? []);
+
+const pintasan = [
+  [t('Bopeng', 'Acne scars'), 'bopeng'],
+  [t('Bulu ketiak', 'Underarm hair'), 'bulu ketiak'],
+  [t('Flek', 'Dark spots'), 'flek'],
+  ['Filler', 'filler'],
+].map(([teks = '', q = '']) => ({ teks, q }));
+const keluarga = gambar('bawaan/keluarga.jpg');
+const lini = [
+  {
+    nama: 'Ranata Aesthetic Clinic',
+    isi: t(
+      `Klinik pratama. ${categories.length} kategori treatment wajah dan badan, dari facial sampai paket.`,
+      `A primary care clinic. ${categories.length} categories of face and body treatments, from facials to packages.`,
+    ),
+    tautan: [
+      { teks: t('Lihat harga', 'See prices'), ke: u('harga/') },
+      { teks: 'WhatsApp', l: tautan('wa-klinik') },
+      { teks: 'Instagram', l: tautan('instagram-klinik') },
+    ],
+  },
+  {
+    nama: 'Ranata Skincare',
+    isi: t(
+      `${products.length} produk perawatan kulit untuk dipakai di rumah, dijual lewat Shopee.`,
+      `${products.length} skincare products to use at home, sold on Shopee.`,
+    ),
+    tautan: [
+      { teks: t('Lihat produk', 'See products'), ke: u('skincare/') },
+      { teks: 'WhatsApp', l: tautan('wa-skincare') },
+      { teks: 'Instagram', l: tautan('instagram-skincare') },
+    ],
+  },
+  {
+    nama: 'Ranata Aesthetic & Nana Eyelash Beauty',
+    isi: t(
+      'Layanan kecantikan non-klinik. Tanyakan layanan dan jadwalnya langsung ke admin.',
+      'Non-clinical beauty services. Ask the admin about services and appointments.',
+    ),
+    tautan: [
+      { teks: 'WhatsApp', l: tautan('wa-nana-eyelash') },
+      { teks: 'Instagram', l: tautan('instagram-studio') },
+      { teks: 'TikTok', l: tautan('tiktok-nana-eyelash') },
+    ],
+  },
+].map((x) => ({
+  ...x,
+  tautan: x.tautan.flatMap((y) =>
+    'ke' in y && y.ke ? [{ teks: y.teks, ke: y.ke }] : y.l ? [{ teks: y.teks, ke: linkUrl(y.l) }] : [],
+  ),
+}));
+---
+
+<Dasar judul={settings.seo.title} deskripsi={settings.seo.description}>
+  <Pembuka
+    foto={keluarga}
+    alt={t(
+      'Rangkaian Ranata Skincare: facial wash, moisturizer, day cream, dan dua krim wajah',
+      'The Ranata Skincare range: facial wash, moisturizer, day cream, and two face creams',
+    )}
+    besar
+    fokus="50% 60%"
+  >
+    <div class="kata">
+      <h1>
+        {t(
+          'Klinik kecantikan dan skincare di Jalan Mandalagiri, Garut',
+          'A beauty clinic and skincare line on Jalan Mandalagiri, Garut',
+        )}
+      </h1>
+      <p>
+        {t(
+          'Cari treatment dari keluhanmu dan lihat harganya sebelum datang. Tandai yang kamu minati, lalu kirim ke WhatsApp klinik.',
+          'Find a treatment by skin concern and see its price before you visit. Tick the ones you like, then send them to the clinic on WhatsApp.',
+        )}
+      </p>
+      <form action={u('harga/')} role="search">
+        <label for="cari-beranda">{t('Treatment atau keluhan', 'Treatment or concern')}</label>
+        <div>
+          <input
+            id="cari-beranda"
+            name="q"
+            type="search"
+            placeholder={t('Contoh: flek', 'Example: acne')}
+            enterkeyhint="search"
+            autocomplete="off"
+          />
+          <button class="tombol">
+            <Ikon nama="cari" /> {t('Cari harga', 'Find prices')}
+          </button>
+        </div>
+      </form>
+      <p class="pintasan">
+        {pintasan.map((p) => (
+          <a href={`${u('harga/')}?q=${encodeURIComponent(p.q)}`}>{p.teks}</a>
+        ))}
+      </p>
+    </div>
+  </Pembuka>
+
+  <section class="daftar">
+    <div class="wadah">
+      <div class="judul">
+        <h2>{t('Harga treatment', 'Treatment prices')}</h2>
+        <p>
+          {t('Berlaku', 'As of')} {formatBulan(prices_updated_at, bahasa)}.{' '}
+          {t(
+            'Dokter menentukan tindakan setelah konsultasi.',
+            'The doctor decides on the treatment after a consultation.',
+          )}
+        </p>
+      </div>
+      <LembarHarga />
+      <ul class="petak">
+        {petak.map((k) => (
+          <li>
+            <a href={u(`harga/${k.slug}/`)}>
+              <span class="gbr">
+                <GambarKategori
+                  kategori={k}
+                  sizes="(min-width: 1100px) 190px, (min-width: 768px) 22vw, 30vw"
+                  beralih
+                />
+              </span>
+              {k.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="wadah cuplikan">
+    <h2>{t('Mulai dari keluhanmu', 'Start with your concern')}</h2>
+    <div class="menu">
+      {keluhan.map(({ k, wajah, baris }) => (
+        <div class="kartu-keluhan">
+          {wajah && (
+            <div class="gbr">
+              <GambarKategori
+                kategori={wajah}
+                sizes="(min-width: 1100px) 300px, (min-width: 768px) 45vw, 92vw"
+              />
+            </div>
+          )}
+          <h3>
+            <a href={`${u('harga/')}?keluhan=${k}`}>{CONCERNS[k]}</a>
+          </h3>
+          <ul>
+            {baris.map((b) => (
+              <li>
+                <a href={u(`harga/${b.kategori.slug}/`)}>
+                  <span>{b.nama}</span>
+                  <span class="angka harga">
+                    {formatHarga(b, bahasa)} {b.unit && <small>{formatSatuan(b.unit)}</small>}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="skincare">
+    <div class="wadah judul">
+      <h2>{t('Produk skincare', 'Skincare products')}</h2>
+      <a class="tombol garis" href={u('skincare/')}>
+        {t('Lihat semua produk', 'See all products')}
+      </a>
+    </div>
+    <ul class="rak">
+      {products.map((p) => (
+        <li>
+          <KartuProduk produk={p} ringkas sizes="(min-width: 768px) 260px, 58vw" />
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="wadah lini">
+    <h2>{t('Satu PT, tiga lini usaha', 'One company, three lines of business')}</h2>
+    <dl>
+      {lini.map((l) => (
+        <div>
+          <dt>{l.nama}</dt>
+          <dd>
+            <p>{l.isi}</p>
+            <p class="tautan">
+              {l.tautan.map((x) => (
+                <a href={x.ke}>
+                  {x.teks}
+                  <span class="khusus-pembaca"> {l.nama}</span>
+                </a>
+              ))}
+            </p>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="lokasi">
+    <Motif />
+    <div class="wadah">
+      <h2>
+        {cabang.address}, {cabang.city}
+      </h2>
+      <p>
+        {t(
+          `Cari “${cabang.maps_name ?? cabang.name}” di Google Maps, atau buka rutenya langsung dari sini.`,
+          `Search for “${cabang.maps_name ?? cabang.name}” on Google Maps, or open directions from here.`,
+        )}
+      </p>
+      {cabang.directions && <p>{cabang.directions}</p>}
+      <div class="aksi">
+        <a class="tombol" href={ruteUrl(cabang)}>
+          <Ikon nama="peta" /> {t('Buka rute', 'Get directions')}
+        </a>
+        <a class="polos" href={mapsUrl(cabang)}>
+          {t('Lihat di Google Maps', 'View on Google Maps')}
+        </a>
+        {waUtama && (
+          <a class="polos angka" href={linkUrl(waUtama)}>
+            WhatsApp {formatNomor(waUtama.value)}
+          </a>
+        )}
+      </div>
+    </div>
+  </section>
+</Dasar>
+
+<style>
+  .kata > p {
+    margin-top: 14px;
+    font-size: 1.125rem;
+    line-height: 1.55;
+  }
+  form {
+    margin-top: 22px;
+    max-width: 540px;
+  }
+  form label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  form div {
+    display: flex;
+    gap: 8px;
+  }
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 54px;
+    padding-inline: 16px;
+    border: 1px solid var(--taupe);
+    border-radius: var(--sudut);
+    background: #fff;
+  }
+  input::placeholder {
+    color: var(--ink-lembut);
+    opacity: 1;
+  }
+  form .tombol {
+    flex: none;
+    padding-inline: 18px;
+  }
+  .kata .pintasan {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 20px;
+    margin-top: 6px;
+    font-size: 1.0625rem;
+  }
+  .pintasan a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .daftar {
+    background: var(--sand);
+    padding-block: 48px 56px;
+    overflow-x: clip;
+  }
+  .judul p {
+    margin-block: 10px 22px;
+    max-width: 40ch;
+  }
+  .gbr {
+    display: block;
+    overflow: hidden;
+    border-radius: var(--sudut);
+    background: var(--taupe);
+  }
+  .gbr :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: scale 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .petak {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px 10px;
+    margin-top: 36px;
+  }
+  .petak a {
+    display: block;
+    color: var(--ink);
+    font-weight: 500;
+    font-size: 1rem;
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none;
+  }
+  .petak .gbr {
+    aspect-ratio: 1;
+    margin-bottom: 8px;
+    border: 4px solid var(--taupe);
+    transition: border-color 0.35s;
+  }
+
+  .cuplikan {
+    padding-block: 56px 60px;
+  }
+  .menu {
+    display: grid;
+    gap: 40px 28px;
+    margin-top: 24px;
+  }
+  .kartu-keluhan .gbr {
+    aspect-ratio: 16 / 9;
+  }
+  .kartu-keluhan .gbr :global(img) {
+    object-position: 50% 38%;
+  }
+  .menu h3 {
+    margin-top: 6px;
+  }
+  .menu h3 a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ink);
+    text-decoration-color: var(--taupe);
+  }
+  .menu li a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 46px;
+    padding-block: 7px;
+    color: var(--ink);
+    text-decoration: none;
+    line-height: 1.35;
+  }
+  .menu li + li {
+    border-top: 1px solid var(--garis);
+  }
+  .menu li a:hover span:first-child {
+    text-decoration: underline;
+    text-decoration-color: var(--cocoa);
+    text-underline-offset: 4px;
+  }
+  .harga {
+    flex: none;
+    max-width: 50%;
+    text-align: right;
+    text-wrap: balance;
+    color: var(--cocoa);
+    font-weight: 600;
+  }
+  small {
+    font-size: 0.9375rem;
+    font-weight: 400;
+    color: var(--ink-lembut);
+    white-space: nowrap;
+  }
+
+  .skincare {
+    background: var(--sand);
+    padding-block: 52px 44px;
+  }
+  .skincare .judul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 24px;
+  }
+  .rak {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(58vw, 260px);
+    gap: 16px;
+    margin-top: 24px;
+    padding: 0 var(--tepi) 18px;
+    scroll-padding-inline: var(--tepi);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: var(--taupe) transparent;
+  }
+  .rak li {
+    scroll-snap-align: start;
+  }
+
+  .lini {
+    padding-block: 60px;
+  }
+  dl {
+    margin: 24px 0 0;
+  }
+  dl > div {
+    padding-block: 22px;
+    border-top: 1px solid var(--taupe);
+  }
+  dt {
+    font: 1.625rem/1.2 var(--judul);
+  }
+  dd {
+    margin: 8px 0 0;
+  }
+  .tautan {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 22px;
+    margin-top: 4px;
+  }
+  .tautan a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .lokasi {
+    position: relative;
+    overflow: hidden;
+    background: var(--taupe);
+    padding-block: 64px 72px;
+  }
+  .lokasi .wadah {
+    position: relative;
+  }
+  .lokasi h2 {
+    font-size: clamp(2.25rem, 1.2rem + 4.6vw, 4.75rem);
+    max-width: 14ch;
+    line-height: 1.04;
+  }
+  .lokasi p {
+    margin-top: 18px;
+    max-width: 46ch;
+  }
+  .aksi {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 28px;
+    margin-top: 26px;
+  }
+  .polos {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .lokasi :focus-visible {
+    outline-color: var(--ink);
+  }
+
+  .kata h1 {
+    font-size: clamp(2.25rem, 1.35rem + 3vw, 3.75rem);
+  }
+  @media (max-width: 1099px) {
+    form .tombol :global(svg) {
+      display: none;
+    }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .petak a:hover :global(img),
+    .kartu-keluhan:hover .gbr :global(img) {
+      scale: 1.07;
+    }
+    .petak a:hover .gbr {
+      border-color: var(--cocoa);
+    }
+  }
+  @media (min-width: 768px) {
+    .daftar {
+      padding-block: 72px;
+    }
+    .daftar .wadah {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      grid-template-rows: auto 1fr;
+      gap: 20px 40px;
+    }
+    .daftar .tumpukan,
+    .daftar :global(#tumpukan) {
+      grid-row: 1 / 3;
+      grid-column: 1;
+      align-self: center;
+    }
+    .judul p {
+      margin-bottom: 0;
+    }
+    .petak {
+      margin-top: 8px;
+      align-self: start;
+    }
+    .cuplikan {
+      padding-block: 80px;
+    }
+    .menu {
+      grid-template-columns: 1fr 1fr;
+    }
+    .skincare {
+      padding-block: 72px 56px;
+    }
+    .rak {
+      gap: 24px;
+      padding-inline: max(var(--tepi), calc((100% - var(--isi)) / 2 + var(--tepi)));
+      scroll-padding-inline: max(var(--tepi), calc((100% - var(--isi)) / 2 + var(--tepi)));
+    }
+    dl > div {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 36px;
+    }
+    dd {
+      margin: 0;
+    }
+  }
+  @media (min-width: 1100px) {
+    .daftar {
+      padding-block: 104px;
+    }
+    .daftar .wadah {
+      gap: 28px 88px;
+    }
+    .petak {
+      gap: 24px 20px;
+    }
+    .cuplikan {
+      padding-block: 104px;
+    }
+    .menu {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-top: 36px;
+    }
+    .kartu-keluhan .gbr {
+      aspect-ratio: 4 / 3;
+    }
+    .skincare {
+      padding-block: 96px 72px;
+    }
+    .lini {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 88px;
+      padding-block: 104px;
+    }
+    dl {
+      margin: 0;
+    }
+    dt {
+      font-size: 1.875rem;
+    }
+    .lokasi {
+      padding-block: 112px;
+    }
+  }
+</style>

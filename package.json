@@ -1,0 +1,46 @@
+{
+  "name": "ranata-web",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.16.0",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @ranata/site exec astro dev",
+    "dev:admin": "pnpm --filter @ranata/admin exec vite",
+    "build": "pnpm build:site && pnpm build:admin && tsx scripts/amankan-dist.ts && tsx scripts/periksa-dist.ts",
+    "build:site": "pnpm --filter @ranata/site exec astro build",
+    "build:admin": "pnpm --filter @ranata/admin exec vite build",
+    "preview": "tsx scripts/sajikan.ts dist 4321",
+    "sinkron": "node --env-file-if-exists=.env --import tsx scripts/sinkron.ts",
+    "aset": "tsx aset-merek/buat-aset.ts",
+    "panduan:gambar": "node --env-file=.env --import tsx scripts/panduan-gambar.ts",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "typecheck": "tsc -p tsconfig.json && tsc -p packages/shared && tsc -p apps/admin && pnpm --filter @ranata/site exec astro check",
+    "test": "vitest run",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@ranata/shared": "workspace:*",
+    "@supabase/supabase-js": "^2.121.0",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "lighthouse": "^13.9.1",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
+    "sharp": "^0.35.6",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2",
+    "zod": "^4.6.7"
+  },
+  "license": "UNLICENSED"
+}

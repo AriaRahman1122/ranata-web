@@ -1,0 +1,177 @@
+---
+import { formatBulan, formatRupiah } from '@ranata/shared';
+import { halaman } from '../lib/bahasa';
+import { situs } from '../lib/konten';
+import logo from '../logo/ranata-logo.svg?url';
+import GambarKategori from './GambarKategori.astro';
+
+const { bahasa, t, u } = halaman(Astro.url);
+const { barisKategori, categories, prices_updated_at, semuaBaris } = situs(bahasa);
+
+/** Harga termurah dari enam kategori pertama, seperti baris bergambar di halaman price list Canva. */
+const contoh = categories
+  .filter((k) => k.kind === 'treatment' && k.slug !== 'konsultasi')
+  .slice(0, 6)
+  .map((k) => ({ k, mulai: Math.min(...barisKategori(k.slug).map((b) => b.price)) }));
+const [belakang, tengah] = ['dermapen', 'pico-laser'].map((s) => categories.find((k) => k.slug === s));
+---
+
+<div class="tumpukan" id="tumpukan">
+  <div class="lembar belakang satu" aria-hidden="true">
+    {belakang && <GambarKategori kategori={belakang} sizes="320px" />}
+  </div>
+  <div class="lembar belakang dua" aria-hidden="true">
+    {tengah && <GambarKategori kategori={tengah} sizes="320px" />}
+  </div>
+  <article class="lembar depan">
+    <header>
+      <div>
+        <h3>Price list</h3>
+        <p>{formatBulan(prices_updated_at, bahasa)}</p>
+      </div>
+      <img src={logo} alt="" width="112" height="56" loading="lazy" />
+    </header>
+    <ul>
+      {contoh.map(({ k, mulai }) => (
+        <li>
+          <a href={u(`harga/${k.slug}/`)}>
+            <GambarKategori kategori={k} sizes="52px" />
+            <span class="nama">{k.name}</span>
+            <span class="angka">
+              <small>{t('mulai', 'from')}</small> {formatRupiah(mulai, bahasa)}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <a class="tombol" href={u('harga/')}>
+      {t(`Buka ${semuaBaris.length} harga`, `Open all ${semuaBaris.length} prices`)}
+    </a>
+  </article>
+</div>
+
+<script>
+  import { animate } from 'motion/mini';
+
+  // Lembar terbuka seperti kartu di Canva, sekali, saat tumpukannya mulai terlihat.
+  const tumpukan = document.querySelector<HTMLElement>('#tumpukan');
+  if (tumpukan && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    const lembar = [
+      ['.satu', 'rotate(0deg) translate(0, 0)', 'rotate(-3deg) translate(-1%, 1%)'],
+      ['.dua', 'rotate(0deg) translate(0, 0)', 'rotate(2.5deg) translate(1%, 1%)'],
+      ['.depan', 'rotate(0deg)', 'rotate(-1deg)'],
+    ] as const;
+    new IntersectionObserver(
+      ([e], amati) => {
+        if (!e?.isIntersecting) return;
+        amati.disconnect();
+        for (const [pilih, dari, ke] of lembar) {
+          const el = tumpukan.querySelector<HTMLElement>(pilih);
+          if (el) animate(el, { transform: [dari, ke] }, { duration: 1, ease: [0.16, 1, 0.3, 1] });
+        }
+      },
+      { threshold: 0.25 },
+    ).observe(tumpukan);
+  }
+</script>
+
+<style>
+  .tumpukan {
+    position: relative;
+    /* Sisa 26px memberi ruang sudut lembar yang miring, supaya tidak terpotong tepi layar. */
+    width: min(100% - 26px, 430px);
+    margin: 14px auto 20px;
+  }
+  .lembar {
+    border: 7px solid var(--taupe);
+    border-radius: 14px;
+    background: var(--cream);
+  }
+  .belakang {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .belakang :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .satu {
+    transform: rotate(-3deg) translate(-1%, 1%);
+  }
+  .dua {
+    border-color: #bfae99;
+    transform: rotate(2.5deg) translate(1%, 1%);
+  }
+  .depan {
+    position: relative;
+    padding: 18px 16px 16px;
+    transform: rotate(-1deg);
+  }
+  header {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  header img {
+    width: 92px;
+    height: auto;
+  }
+  h3 {
+    font-size: 2.125rem;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  header p {
+    margin-top: 4px;
+    color: var(--ink-lembut);
+  }
+  li + li {
+    border-top: 1px solid var(--garis);
+  }
+  li a {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    padding-block: 7px;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+  li :global(img) {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--taupe);
+    object-fit: cover;
+    transition: scale 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  li a:hover :global(img) {
+    scale: 1.12;
+  }
+  li a:hover .nama {
+    text-decoration: underline;
+    text-decoration-color: var(--taupe);
+  }
+  li .angka {
+    line-height: 1.2;
+    text-align: right;
+    color: var(--cocoa);
+    font-weight: 600;
+  }
+  small {
+    display: block;
+    color: var(--ink-lembut);
+    font-size: 0.875rem;
+    font-weight: 400;
+  }
+  .tombol {
+    width: 100%;
+    margin-top: 14px;
+  }
+</style>

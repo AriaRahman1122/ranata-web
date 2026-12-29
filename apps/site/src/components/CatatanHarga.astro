@@ -1,0 +1,16 @@
+---
+import { formatBulan } from '@ranata/shared';
+import { halaman } from '../lib/bahasa';
+import { konten } from '../lib/konten';
+
+const { bahasa, t } = halaman(Astro.url);
+---
+
+<p>
+  {t('Harga diperbarui', 'Prices updated')}{' '}
+  <time datetime={konten.prices_updated_at}>{formatBulan(konten.prices_updated_at, bahasa)}</time>.{' '}
+  {t(
+    'Harga dapat berubah, dokter menentukan tindakan setelah konsultasi. Gambar adalah ilustrasi, bukan foto hasil pasien.',
+    'Prices are in Indonesian rupiah and can change. The doctor decides on the treatment after a consultation. Pictures are illustrations, not patient results.',
+  )}
+</p>

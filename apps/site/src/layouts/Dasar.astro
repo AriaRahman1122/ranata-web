@@ -1,0 +1,194 @@
+---
+import '../styles/global.css';
+import { hariInggris, mapsUrl } from '@ranata/shared';
+import ovo from '../fonts/ovo-latin.woff2?url';
+import dmsans from '../fonts/dm-sans-latin.woff2?url';
+import Intro from '../components/Intro.astro';
+import Kaki from '../components/Kaki.astro';
+import Kepala from '../components/Kepala.astro';
+import Pilihan from '../components/Pilihan.astro';
+import { alamat, halaman } from '../lib/bahasa';
+import { situs } from '../lib/konten';
+import { u as aset } from '../lib/url';
+
+interface Props {
+  judul: string;
+  deskripsi: string;
+  /** Teks pita kiri. */
+  pita?: string;
+  polos?: boolean;
+  indeks?: boolean;
+}
+const { judul, deskripsi, pita = 'RANATA', polos = false, indeks = true } = Astro.props;
+const { bahasa, t, jalurId } = halaman(Astro.url);
+const { cabang, company, links, prices_updated_at, settings, waUtama } = situs(bahasa);
+const kanonik = new URL(Astro.url.pathname, Astro.site).href;
+const mutlak = (p: string) => new URL(aset(p), Astro.site).href;
+const versi = { id: mutlakBahasa('id'), en: mutlakBahasa('en') };
+function mutlakBahasa(b: 'id' | 'en') {
+  return new URL(alamat(b, jalurId), Astro.site).href;
+}
+
+const jamBuka = cabang.opening_hours.filter((j) => j.buka && j.tutup);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'MedicalBusiness',
+  '@id': `${mutlak('')}#klinik`,
+  name: cabang.name,
+  legalName: company.legal_name,
+  url: mutlak(''),
+  logo: mutlak('logo-512.png'),
+  image: mutlak('og.jpg'),
+  ...(waUtama ? { telephone: `+${waUtama.value}` } : {}),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: cabang.address,
+    addressLocality: cabang.city,
+    addressRegion: cabang.province,
+    addressCountry: 'ID',
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: cabang.latitude, longitude: cabang.longitude },
+  hasMap: mapsUrl(cabang),
+  sameAs: links.filter((l) => ['instagram', 'tiktok'].includes(l.kind)).map((l) => l.value),
+  ...(jamBuka.length > 0
+    ? {
+        openingHoursSpecification: jamBuka.map((j) => ({
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: hariInggris(j.hari),
+          opens: j.buka,
+          closes: j.tutup,
+        })),
+      }
+    : {}),
+};
+---
+
+<!doctype html>
+<html lang={bahasa}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{judul}</title>
+    <meta name="description" content={deskripsi} />
+    <link rel="canonical" href={kanonik} />
+    {indeks && (
+      <>
+        <link rel="alternate" hreflang="id" href={versi.id} />
+        <link rel="alternate" hreflang="en" href={versi.en} />
+        <link rel="alternate" hreflang="x-default" href={versi.id} />
+      </>
+    )}
+    {!indeks && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#fdf7eb" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={t('id_ID', 'en_US')} />
+    <meta property="og:site_name" content={company.legal_name} />
+    <meta property="og:title" content={judul} />
+    <meta property="og:description" content={deskripsi} />
+    <meta property="og:url" content={kanonik} />
+    <meta property="og:image" content={mutlak('og.jpg')} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content={t(
+        'Logo Ranata dan rangkaian produk Ranata Skincare',
+        'The Ranata logo and the Ranata Skincare range',
+      )}
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline src={aset('awal.js')}></script>
+    <link rel="icon" href={aset('favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={aset('favicon-48.png')} type="image/png" sizes="48x48" />
+    <link rel="apple-touch-icon" href={aset('apple-touch-icon.png')} />
+    <link rel="preload" href={ovo} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={dmsans} as="font" type="font/woff2" crossorigin />
+    <link rel="sitemap" href={aset('sitemap-index.xml')} />
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify(jsonLd).replaceAll('<', '\\u003c')}
+    />
+  </head>
+  <body
+    data-versi={`${prices_updated_at} ${bahasa}`}
+    data-ringkas={aset(t('harga/ringkas.json', 'en/prices/summary.json'))}
+  >
+    <a class="lompat jangan-cetak" href="#isi">
+      {t('Langsung ke isi', 'Skip to content')}
+    </a>
+    <Intro />
+    {/* Mengulang nama atau judul halaman, jadi hanya hiasan bagi pembaca layar. */}
+    <div class="pita jangan-cetak" aria-hidden="true">
+      <span class:list={[{ nama: pita === 'RANATA' }]} data-pita>
+        {pita}
+      </span>
+    </div>
+    {settings.announcement && (
+      <p class="pengumuman jangan-cetak">
+        <span class="wadah">{settings.announcement.teks}</span>
+      </p>
+    )}
+    {!polos && <Kepala />}
+    <main id="isi">
+      <slot />
+    </main>
+    {!polos && <Kaki />}
+    {!polos && <Pilihan />}
+  </body>
+</html>
+
+<style>
+  .lompat {
+    position: absolute;
+    left: 12px;
+    top: -80px;
+    z-index: 60;
+    padding: 12px 18px;
+    background: var(--cocoa);
+    color: var(--cream);
+  }
+  .lompat:focus {
+    top: 12px;
+  }
+  .pengumuman {
+    max-width: none;
+    background: var(--cocoa);
+    color: var(--cream);
+    padding-block: 10px;
+    font-weight: 500;
+  }
+  .pengumuman span {
+    display: block;
+  }
+  .pita {
+    display: none;
+  }
+  @media (min-width: 768px) {
+    .pita {
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 40;
+      view-transition-name: pita;
+      display: grid;
+      place-items: center;
+      width: var(--pita);
+      background: var(--taupe);
+      color: var(--ink);
+      font-weight: 500;
+      font-size: 1.1875rem;
+      line-height: 1;
+    }
+    .pita > * {
+      color: inherit;
+      text-decoration: none;
+      writing-mode: vertical-rl;
+      rotate: 180deg;
+      white-space: nowrap;
+    }
+    .pita .nama {
+      font-weight: 600;
+      letter-spacing: 0.42em;
+    }
+  }
+</style>

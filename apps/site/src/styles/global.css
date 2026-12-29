@@ -1,0 +1,293 @@
+@font-face {
+  font-family: 'Ovo';
+  src: url('../fonts/ovo-latin.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DM Sans';
+  src: url('../fonts/dm-sans-latin.woff2') format('woff2-variations');
+  font-weight: 100 1000;
+  font-display: swap;
+}
+/* Cadangan dengan ukuran disamakan, supaya teks tidak bergeser saat font datang. */
+@font-face {
+  font-family: 'Ovo Cadangan';
+  src: local('Georgia');
+  size-adjust: 94%;
+  ascent-override: 98%;
+  descent-override: 25%;
+}
+@font-face {
+  font-family: 'DM Sans Cadangan';
+  src: local('Arial');
+  size-adjust: 104%;
+  ascent-override: 95%;
+  descent-override: 30%;
+}
+
+:root {
+  --cream: #fdf7eb;
+  --sand: #e1dacc;
+  --taupe: #ab977f;
+  --cocoa: #6f4722;
+  --ink: #171c1b;
+  /* Turunan: teks sekunder (di atas sand 6,2:1) dan garis tipis. */
+  --ink-lembut: #4d463d;
+  --garis: #cbbfac;
+  --cocoa-tua: #573617;
+  --putih-hangat: #fffcf6;
+
+  --judul: 'Ovo', 'Ovo Cadangan', Georgia, serif;
+  --teks: 'DM Sans', 'DM Sans Cadangan', Arial, sans-serif;
+
+  --pita: 0px;
+  --tepi: 20px;
+  --kepala: 3.75rem;
+  --isi: 82.5rem;
+  --sudut: 10px;
+  color-scheme: light;
+}
+@media (min-width: 768px) {
+  :root {
+    --pita: 44px;
+    --tepi: 36px;
+    --kepala: 4.5rem;
+  }
+}
+@media (min-width: 1280px) {
+  :root {
+    --pita: 60px;
+    --tepi: 64px;
+  }
+}
+/* Monitor besar: huruf dan lebar isi ikut membesar, supaya halaman tidak mengecil di tengah layar. */
+@media (min-width: 1800px) {
+  html {
+    font-size: 112.5%;
+  }
+}
+@media (min-width: 2300px) {
+  :root {
+    --pita: 76px;
+  }
+  html {
+    font-size: 131.25%;
+  }
+}
+@media (min-width: 3200px) {
+  html {
+    font-size: 162.5%;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: var(--gulir-atas, calc(var(--kepala) + 24px));
+}
+body {
+  margin: 0;
+  padding-left: var(--pita);
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--cream);
+  color: var(--ink);
+  font: 400 1.0625rem/1.6 var(--teks);
+  accent-color: var(--cocoa);
+}
+body.ada-pilihan {
+  padding-bottom: calc(84px + env(safe-area-inset-bottom));
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--judul);
+  font-weight: 400;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(2.375rem, 1.6rem + 3.4vw, 4.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+h2 {
+  font-size: clamp(1.875rem, 1.5rem + 1.6vw, 2.75rem);
+  letter-spacing: -0.01em;
+}
+h3 {
+  font-size: 1.5rem;
+}
+p {
+  margin: 0;
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+a {
+  color: var(--cocoa);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--cocoa);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+::selection {
+  background: var(--taupe);
+  color: var(--ink);
+}
+
+.wadah {
+  max-width: var(--isi);
+  margin-inline: auto;
+  padding-inline: var(--tepi);
+}
+.tombol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 22px;
+  border: 1px solid var(--cocoa);
+  border-radius: var(--sudut);
+  background: var(--cocoa);
+  color: var(--cream);
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.25s,
+    color 0.25s,
+    scale 0.2s;
+}
+.tombol:active {
+  scale: 0.97;
+}
+.tombol:hover {
+  background: var(--cocoa-tua);
+}
+.tombol.garis {
+  background: transparent;
+  color: var(--cocoa);
+}
+.tombol.garis:hover {
+  background: var(--cocoa);
+  color: var(--cream);
+}
+.tombol svg {
+  flex: none;
+}
+.angka {
+  font-variant-numeric: tabular-nums;
+}
+.khusus-pembaca {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+[hidden] {
+  display: none !important;
+}
+.bingkai {
+  border: 10px solid var(--taupe);
+  border-radius: var(--sudut);
+  overflow: hidden;
+  background: var(--taupe);
+}
+.bingkai img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/*
+ * Gerak antarhalaman: halaman lama memudar, halaman baru naik sedikit. Peramban yang belum
+ * mendukung hanya berpindah halaman seperti biasa.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root) {
+    animation: keluar 0.16s ease-in both;
+  }
+  ::view-transition-new(root) {
+    animation: masuk 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  /* Foto berbingkai mendekat pelan mengikuti guliran, tanpa pernah menyembunyikan isinya. */
+  @supports (animation-timeline: view()) {
+    .bingkai img {
+      animation: dekat linear both;
+      animation-timeline: view();
+    }
+  }
+}
+@keyframes keluar {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes masuk {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+@keyframes dekat {
+  from {
+    scale: 1.12;
+  }
+}
+
+@media print {
+  * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  :root {
+    --pita: 0px;
+    --tepi: 0px;
+  }
+  body,
+  body.ada-pilihan {
+    padding: 0;
+    background: #fff;
+    font-size: 9.5pt;
+    line-height: 1.35;
+  }
+  .jangan-cetak {
+    display: none !important;
+  }
+}

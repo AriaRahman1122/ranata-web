@@ -1,0 +1,96 @@
+---
+import { formatNomor, linkUrl, mapsUrl } from '@ranata/shared';
+import { halaman } from '../lib/bahasa';
+import { situs } from '../lib/konten';
+import logo from '../logo/ranata-logo.svg?url';
+
+const { bahasa, t, u } = halaman(Astro.url);
+const { cabang, company, links, tautanJenis } = situs(bahasa);
+
+const wa = tautanJenis('whatsapp');
+const sosial = links.filter((l) => ['instagram', 'tiktok', 'shopee'].includes(l.kind));
+---
+
+<footer class="jangan-cetak">
+  <div class="wadah isi">
+    <div class="alamat">
+      <img src={logo} alt="PT Ranata Estetika Prima" width="200" height="100" loading="lazy" />
+      <address>
+        <a href={mapsUrl(cabang)}>
+          {cabang.address}, {cabang.city}, {cabang.province}
+        </a>
+      </address>
+    </div>
+    <ul>
+      {wa.map((l) => (
+        <li>
+          <a href={linkUrl(l)}>
+            {l.label} <span class="angka">{formatNomor(l.value)}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <ul>
+      {sosial.map((l) => (
+        <li>
+          <a href={linkUrl(l)}>{l.label}</a>
+        </li>
+      ))}
+    </ul>
+    <p class="hukum">
+      {company.legal_name}. <a href={u('kebijakan-privasi/')}>{t('Kebijakan privasi', 'Privacy policy')}</a>
+    </p>
+  </div>
+</footer>
+
+<style>
+  footer {
+    background: var(--sand);
+    padding-block: 56px 28px;
+    font-size: 1rem;
+  }
+  .isi {
+    display: grid;
+    gap: 32px;
+  }
+  address {
+    font-style: normal;
+    margin-top: 18px;
+  }
+  img {
+    width: 200px;
+    height: auto;
+  }
+  a {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 8px;
+    min-height: 44px;
+    color: var(--ink);
+    text-decoration-color: var(--taupe);
+  }
+  .hukum {
+    max-width: none;
+    padding-top: 12px;
+    border-top: 1px solid var(--taupe);
+    color: var(--ink-lembut);
+  }
+  @media (min-width: 768px) {
+    .isi {
+      grid-template-columns: 1fr 1fr;
+    }
+    .alamat,
+    .hukum {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (min-width: 1100px) {
+    .isi {
+      grid-template-columns: 1.3fr 1fr 1fr;
+    }
+    .alamat {
+      grid-column: auto;
+    }
+  }
+</style>

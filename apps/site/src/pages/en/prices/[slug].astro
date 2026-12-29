@@ -1,0 +1,8 @@
+---
+import HargaKategori from '../../../halaman/HargaKategori.astro';
+import { konten } from '../../../lib/konten';
+
+export const getStaticPaths = () => konten.categories.map(({ slug }) => ({ params: { slug } }));
+---
+
+<HargaKategori slug={Astro.params.slug} />

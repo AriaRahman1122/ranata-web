@@ -1,0 +1,250 @@
+---
+import { linkUrl } from '@ranata/shared';
+import { halaman } from '../lib/bahasa';
+import { situs } from '../lib/konten';
+import logo from '../logo/ranata-logo.svg?url';
+import Ikon from './Ikon.astro';
+import PilihBahasa from './PilihBahasa.astro';
+
+const { bahasa, t, u } = halaman(Astro.url);
+const { waUtama } = situs(bahasa);
+
+const menu = [
+  { teks: t('Beranda', 'Home'), ringkas: t('Beranda', 'Home'), ke: u() },
+  { teks: t('Treatment & harga', 'Treatments & prices'), ringkas: t('Harga', 'Prices'), ke: u('harga/') },
+  { teks: t('Produk skincare', 'Skincare products'), ringkas: 'Skincare', ke: u('skincare/') },
+  { teks: t('Tentang', 'About'), ringkas: t('Tentang', 'About'), ke: u('tentang/') },
+  { teks: t('Kontak & lokasi', 'Contact & location'), ringkas: t('Kontak', 'Contact'), ke: u('kontak/') },
+];
+const aktif = (ke: string) => (ke === u() ? Astro.url.pathname === ke : Astro.url.pathname.startsWith(ke));
+---
+
+<header class="kepala jangan-cetak">
+  <div class="wadah isi">
+    <a
+      class="merek"
+      href={u()}
+      aria-label={t('PT Ranata Estetika Prima, ke beranda', 'PT Ranata Estetika Prima, to the home page')}
+    >
+      <img src={logo} alt="" width="116" height="58" />
+    </a>
+    <nav class="lebar" aria-label={t('Utama', 'Main')}>
+      <ul>
+        {menu.map((m) => (
+          <li>
+            <a href={m.ke} aria-current={aktif(m.ke) ? 'page' : undefined}>
+              <span class="panjang">{m.teks}</span>
+              <span class="ringkas">{m.ringkas}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <PilihBahasa />
+    {waUtama && (
+      <a class="wa" href={linkUrl(waUtama)}>
+        <Ikon nama="whatsapp" ukuran={18} />
+        <span class="teks-wa">
+          WhatsApp<span class="khusus-pembaca"> {t('klinik', 'clinic')}</span>
+        </span>
+      </a>
+    )}
+    <details class="sempit">
+      <summary>
+        <Ikon nama="menu" ukuran={26} />
+        <span class="khusus-pembaca">Menu</span>
+      </summary>
+      <nav aria-label={t('Menu HP', 'Mobile menu')}>
+        <ul>
+          {menu.map((m) => (
+            <li>
+              <a href={m.ke} aria-current={aktif(m.ke) ? 'page' : undefined}>
+                {m.teks}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<script>
+  // Menu HP menutup sendiri saat pengunjung menekan di luar menu atau tombol Esc.
+  const menu = document.querySelector<HTMLDetailsElement>('.kepala .sempit');
+  document.addEventListener('click', (e) => {
+    if (menu?.open && !menu.contains(e.target as Node)) menu.open = false;
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !menu?.open) return;
+    menu.open = false;
+    menu.querySelector('summary')?.focus();
+  });
+</script>
+
+<style>
+  .kepala {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--cream);
+    border-bottom: 1px solid var(--garis);
+    view-transition-name: kepala;
+  }
+  .isi {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: calc(var(--kepala) - 1px);
+  }
+  .merek {
+    flex: none;
+    margin-right: auto;
+  }
+  .merek img {
+    width: 5.75rem;
+    height: auto;
+  }
+  .lebar,
+  .panjang {
+    display: none;
+  }
+  .lebar ul {
+    display: flex;
+  }
+  .lebar a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: calc(var(--kepala) - 1px);
+    padding-inline: 10px;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1rem;
+  }
+  /* Garis penanda menempel di tepi bawah navbar: tipis saat disentuh, tebal di halaman yang dibuka. */
+  .lebar a::after {
+    content: '';
+    position: absolute;
+    inset: auto 10px -1px;
+    height: 3px;
+    background: var(--taupe);
+    scale: 0 1;
+    transition: scale 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .lebar a:hover::after {
+    scale: 1;
+  }
+  .lebar a[aria-current] {
+    color: var(--cocoa);
+    font-weight: 700;
+  }
+  .lebar a[aria-current]::after {
+    background: var(--cocoa);
+    scale: 1;
+  }
+  .wa {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    color: var(--cocoa);
+    text-decoration: none;
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+  .teks-wa {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  summary {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -10px;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .sempit nav {
+    position: absolute;
+    inset: 100% 0 auto;
+    max-height: calc(100dvh - var(--kepala));
+    overflow-y: auto;
+    background: var(--cream);
+    border-bottom: 1px solid var(--taupe);
+    padding: 4px var(--tepi) 16px;
+  }
+  .sempit a {
+    display: flex;
+    align-items: center;
+    min-height: 54px;
+    font: 1.375rem var(--judul);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .sempit a[aria-current] {
+    margin-inline: calc(var(--tepi) * -1);
+    padding-inline: calc(var(--tepi) - 4px) var(--tepi);
+    border-left: 4px solid var(--cocoa);
+    background: var(--sand);
+    color: var(--cocoa);
+  }
+  .sempit li + li {
+    border-top: 1px solid var(--garis);
+  }
+  @media (min-width: 768px) {
+    .lebar {
+      display: block;
+    }
+    .sempit {
+      display: none;
+    }
+    .merek img {
+      width: 7rem;
+    }
+    .isi {
+      gap: 10px;
+    }
+  }
+  @media (min-width: 960px) {
+    .wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      width: auto;
+      height: 2.25rem;
+      padding-inline: 12px;
+      border: 1px solid var(--taupe);
+      border-radius: 8px;
+      transition:
+        background-color 0.25s,
+        color 0.25s;
+    }
+    .wa:hover {
+      border-color: var(--cocoa);
+      background: var(--cocoa);
+      color: var(--cream);
+    }
+    .teks-wa {
+      position: static;
+      clip-path: none;
+    }
+  }
+  @media (min-width: 1240px) {
+    .panjang {
+      display: inline;
+    }
+    .ringkas {
+      display: none;
+    }
+    .isi {
+      gap: 18px;
+    }
+  }
+</style>

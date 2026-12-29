@@ -1,0 +1,217 @@
+---
+import { Image } from 'astro:assets';
+import type { PublicCategory } from '@ranata/shared';
+import { halaman } from '../lib/bahasa';
+import { gambar } from '../lib/gambar';
+
+interface Props {
+  langkah: PublicCategory['steps'];
+  /** Di halaman kategori rangkaian pertama langsung terbuka; di daftar panjang semuanya tertutup. */
+  buka?: boolean;
+}
+const { t } = halaman(Astro.url);
+const { langkah, buka = false } = Astro.props;
+const rangkaian = [...new Set(langkah.map((l) => l.group))].map((nama) => ({
+  nama,
+  isi: langkah.filter((l) => l.group === nama),
+}));
+---
+
+{rangkaian.map(({ nama, isi }, i) => (
+  <details class="rangkaian" open={buka && i === 0}>
+    <summary>
+      <span class="mini" aria-hidden="true">
+        {isi.slice(0, 3).map((l) => {
+          const src = gambar(l.image_path);
+          return src && <Image src={src} alt="" width={64} height={64} loading="lazy" />;
+        })}
+      </span>
+      <span>{t(`${isi.length} langkah ${nama}`, `${nama} in ${isi.length} steps`)}</span>
+      <span class="tanda" aria-hidden="true"></span>
+    </summary>
+    <ol>
+      {isi.map((l, n) => {
+        const src = gambar(l.image_path);
+        return (
+          <li>
+            <div class="bulat">
+              {src && <Image src={src} alt="" width={176} height={176} loading="lazy" />}
+              <span class="nomor angka">{n + 1}</span>
+            </div>
+            <p class="nama">{l.name}</p>
+            {l.detail && <p class="ket">{l.detail}</p>}
+          </li>
+        );
+      })}
+    </ol>
+  </details>
+))}
+
+<style>
+  .rangkaian {
+    margin-top: 12px;
+    border: 1px solid var(--taupe);
+    border-radius: var(--sudut);
+    background: var(--putih-hangat);
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 60px;
+    padding: 8px 14px 8px 10px;
+    font-weight: 600;
+    line-height: 1.3;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .mini {
+    display: flex;
+    flex: none;
+  }
+  .mini img {
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--cream);
+    border-radius: 50%;
+  }
+  .mini img + img {
+    margin-left: -14px;
+  }
+  .tanda {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    margin-left: auto;
+    border-right: 2px solid var(--cocoa);
+    border-bottom: 2px solid var(--cocoa);
+    rotate: 45deg;
+    translate: 0 -3px;
+    transition:
+      rotate 0.25s,
+      translate 0.25s;
+  }
+  [open] > summary .tanda {
+    rotate: -135deg;
+    translate: 0 3px;
+  }
+  ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+    gap: 22px 12px;
+    padding: 14px 12px 22px;
+  }
+  li {
+    text-align: center;
+  }
+  .bulat {
+    position: relative;
+    width: 88px;
+    height: 88px;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    background: var(--sand);
+  }
+  .bulat img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 2px var(--taupe);
+  }
+  .nomor {
+    position: absolute;
+    left: -6px;
+    top: -4px;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--cocoa);
+    color: var(--cream);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+  .bulat:not(:has(img)) .nomor {
+    position: static;
+    width: 100%;
+    height: 100%;
+    background: none;
+    color: var(--cocoa);
+    font: 2rem var(--judul);
+  }
+  .nama {
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  .ket {
+    margin-top: 4px;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    color: var(--ink-lembut);
+  }
+  @media (min-width: 768px) {
+    ol {
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      padding-inline: 20px;
+    }
+  }
+  @media (hover: hover) {
+    summary:hover {
+      background: var(--sand);
+      border-radius: var(--sudut);
+    }
+  }
+  @media print {
+    .rangkaian {
+      border: 0;
+      margin-top: 4pt;
+      break-inside: avoid;
+    }
+    .rangkaian::details-content {
+      content-visibility: visible;
+      display: block;
+    }
+    summary {
+      min-height: 0;
+      padding: 0 0 3pt;
+    }
+    .mini,
+    .tanda,
+    .ket {
+      display: none;
+    }
+    ol {
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5pt 3pt;
+      padding: 2pt 0 6pt;
+    }
+    li {
+      break-inside: avoid;
+    }
+    .bulat {
+      width: 34pt;
+      height: 34pt;
+      margin-bottom: 2pt;
+    }
+    .nomor {
+      width: 12pt;
+      height: 12pt;
+      left: -3pt;
+      top: -2pt;
+      font-size: 6.5pt;
+    }
+    .bulat:not(:has(img)) .nomor {
+      font-size: 13pt;
+    }
+    .nama {
+      font-size: 6.5pt;
+      font-weight: 500;
+    }
+  }
+</style>

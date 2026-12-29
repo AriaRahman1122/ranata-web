@@ -1,0 +1,113 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import '@fontsource-variable/dm-sans';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --cream: #fdf7eb;
+  --sand: #e1dacc;
+  --taupe: #ab977f;
+  --cocoa: #6f4722;
+  --ink: #171c1b;
+
+  --radius: 0.5rem;
+  --background: #fbf8f2;
+  --foreground: var(--ink);
+  --card: #ffffff;
+  --card-foreground: var(--ink);
+  --popover: #ffffff;
+  --popover-foreground: var(--ink);
+  --primary: var(--cocoa);
+  --primary-foreground: var(--cream);
+  --secondary: #efe9dd;
+  --secondary-foreground: var(--ink);
+  --muted: #f3eee4;
+  --muted-foreground: #5b5348;
+  --accent: #efe9dd;
+  --accent-foreground: var(--ink);
+  --destructive: #a32b1d;
+  --border: #ddd4c4;
+  --input: #a08d76;
+  --ring: var(--cocoa);
+  /* Kotak bernomor di panduan: harus beda dari semua warna antarmuka di gambarnya. */
+  --tanda: #0b6b74;
+}
+
+@theme inline {
+  --font-sans: 'DM Sans Variable', Arial, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-tanda: var(--tanda);
+  --color-sand: var(--sand);
+  --color-taupe: var(--taupe);
+  --color-cream: var(--cream);
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans text-[15px] leading-normal antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  [role='button'] {
+    cursor: pointer;
+  }
+  /* Jari butuh 44px; tetikus boleh lebih rapat supaya tabel tetap padat. */
+  @media (pointer: coarse) {
+    button,
+    input:not([type='checkbox']),
+    select,
+    [role='menuitem'] {
+      min-height: 44px;
+    }
+    button[data-slot='switch'],
+    button[data-slot='checkbox'] {
+      min-height: 0;
+      position: relative;
+    }
+    button[data-slot='switch']::after,
+    button[data-slot='checkbox']::after {
+      content: '';
+      position: absolute;
+      inset: -13px;
+    }
+  }
+}
+
+/* Monitor besar: seluruh ukuran berbasis rem, jadi cukup memperbesar huruf dasarnya. */
+@media (min-width: 2300px) {
+  html {
+    font-size: 118.75%;
+  }
+}
+@media (min-width: 3200px) {
+  html {
+    font-size: 150%;
+  }
+}

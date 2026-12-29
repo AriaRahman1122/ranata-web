@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+import type { PublicCategory } from '@ranata/shared';
+import { gambar } from '../lib/gambar';
+
+interface Props {
+  kategori: Pick<PublicCategory, 'slug' | 'image_path'>;
+  sizes: string;
+  eager?: boolean;
+  /** Gambar yang sama bergeser halus dari daftar ke halaman kategorinya. Hanya sekali per halaman. */
+  beralih?: boolean;
+}
+const { kategori: k, sizes, eager = false, beralih = false } = Astro.props;
+const src = gambar(k.image_path);
+---
+
+{/* alt kosong: gambarnya ilustrasi, dan nama kategorinya selalu tertulis di sebelahnya. */}
+{src && (
+  <Image
+    src={src}
+    alt=""
+    widths={[120, 200, 320, 480, 640]}
+    sizes={sizes}
+    quality={74}
+    loading={eager ? 'eager' : 'lazy'}
+    style={beralih ? `view-transition-name: kat-${k.slug}` : undefined}
+  />
+)}

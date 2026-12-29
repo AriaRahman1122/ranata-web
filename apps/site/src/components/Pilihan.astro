@@ -1,0 +1,221 @@
+---
+import { halaman } from '../lib/bahasa';
+import { situs } from '../lib/konten';
+import Ikon from './Ikon.astro';
+
+const { bahasa, t } = halaman(Astro.url);
+const { settings, waUtama } = situs(bahasa);
+---
+
+<div
+  class="ringkasan jangan-cetak"
+  id="ringkasan"
+  data-wa={waUtama?.value}
+  data-templat={settings.whatsapp_template}
+  hidden
+>
+  <p aria-live="polite">
+    <strong data-jumlah></strong>
+    <span class="angka" data-total></span>
+  </p>
+  <button type="button" class="tombol" data-buka>
+    {t('Lihat pilihan', 'View selection')}
+  </button>
+</div>
+
+<dialog id="daftar-pilihan" class="jangan-cetak" aria-labelledby="judul-pilihan">
+  <div class="atas">
+    <h2 id="judul-pilihan">{t('Pilihan kamu', 'Your selection')}</h2>
+    <button
+      type="button"
+      class="ikon"
+      data-tutup
+      aria-label={t('Tutup daftar pilihan', 'Close the selection')}
+    >
+      <Ikon nama="tutup" ukuran={24} />
+    </button>
+  </div>
+  <ul data-isi></ul>
+  <div class="bawah">
+    <p class="total">
+      <span>{t('Perkiraan total', 'Estimated total')}</span>
+      <strong class="angka" data-total-dialog></strong>
+    </p>
+    <p class="catatan">
+      {t(
+        'Belum termasuk hasil konsultasi. Harga dapat berubah, dokter menentukan tindakan setelah konsultasi.',
+        'This may change after your consultation. Prices can change, and the doctor decides on the treatment after a consultation.',
+      )}
+    </p>
+    <a class="tombol" data-kirim href="#">
+      <Ikon nama="whatsapp" /> {t('Kirim ke WhatsApp klinik', 'Send to the clinic on WhatsApp')}
+    </a>
+    <button type="button" class="hapus" data-kosongkan>
+      {t('Kosongkan pilihan', 'Clear selection')}
+    </button>
+  </div>
+  <template id="templat-pilihan">
+    <li>
+      <div>
+        <p class="nama"></p>
+        <p class="harga angka"></p>
+      </div>
+      <div class="jumlah">
+        <button type="button" class="ikon" data-kurang>
+          <Ikon nama="kurang" />
+        </button>
+        <span class="angka" data-n></span>
+        <button type="button" class="ikon" data-tambah>
+          <Ikon nama="tambah" />
+        </button>
+      </div>
+      <button type="button" class="ikon" data-lepas>
+        <Ikon nama="tutup" />
+      </button>
+    </li>
+  </template>
+</dialog>
+
+<script>
+  import '../scripts/pilihan';
+</script>
+
+<style is:global>
+  .ringkasan {
+    position: fixed;
+    z-index: 34;
+    inset: auto 12px calc(env(safe-area-inset-bottom) + 12px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 12px 12px 18px;
+    border-radius: var(--sudut);
+    background: var(--ink);
+    color: var(--cream);
+    line-height: 1.3;
+  }
+  .ringkasan p span {
+    display: block;
+  }
+  .ringkasan .tombol {
+    flex: none;
+    background: var(--cream);
+    border-color: var(--cream);
+    color: var(--ink);
+  }
+  .ringkasan :focus-visible {
+    outline-color: var(--cream);
+  }
+  @media (min-width: 768px) {
+    .ringkasan {
+      left: auto;
+      right: var(--tepi);
+      bottom: 24px;
+      min-width: 400px;
+    }
+  }
+  #daftar-pilihan {
+    width: min(560px, 100vw);
+    max-width: none;
+    max-height: min(92dvh, 820px);
+    padding: 0;
+    border: 0;
+    border-radius: 14px;
+    background: var(--cream);
+    color: var(--ink);
+  }
+  #daftar-pilihan[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  #daftar-pilihan::backdrop {
+    background: rgb(23 28 27 / 0.55);
+  }
+  @media (max-width: 767px) {
+    #daftar-pilihan {
+      margin: auto 0 0;
+      border-radius: 14px 14px 0 0;
+    }
+  }
+  #daftar-pilihan .atas {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 14px 12px 24px;
+  }
+  #daftar-pilihan h2 {
+    font-size: 1.875rem;
+  }
+  #daftar-pilihan [data-isi] {
+    overflow-y: auto;
+    padding-inline: 24px;
+    border-block: 1px solid var(--garis);
+  }
+  #daftar-pilihan li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-block: 10px;
+  }
+  #daftar-pilihan li > div:first-child {
+    flex: 1;
+  }
+  #daftar-pilihan li + li {
+    border-top: 1px solid var(--garis);
+  }
+  #daftar-pilihan .nama {
+    font-weight: 500;
+    line-height: 1.35;
+  }
+  #daftar-pilihan .harga {
+    color: var(--cocoa);
+  }
+  #daftar-pilihan .jumlah {
+    display: flex;
+    align-items: center;
+  }
+  #daftar-pilihan .jumlah > span {
+    min-width: 1.5ch;
+    text-align: center;
+  }
+  #daftar-pilihan .ikon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    cursor: pointer;
+  }
+  #daftar-pilihan .ikon:hover {
+    background: var(--sand);
+  }
+  #daftar-pilihan .bawah {
+    display: grid;
+    gap: 12px;
+    padding: 16px 24px calc(16px + env(safe-area-inset-bottom));
+  }
+  #daftar-pilihan .total {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 16px;
+    max-width: none;
+    font-size: 1.1875rem;
+  }
+  #daftar-pilihan .catatan {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--ink-lembut);
+  }
+  #daftar-pilihan .hapus {
+    min-height: 44px;
+    border: 0;
+    background: none;
+    color: var(--cocoa);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+</style>

@@ -1,0 +1,301 @@
+---
+import { formatNomor, hariInggris, linkUrl, mapsEmbedUrl, mapsUrl, ruteUrl } from '@ranata/shared';
+import Ikon from '../components/Ikon.astro';
+import Dasar from '../layouts/Dasar.astro';
+import { halaman } from '../lib/bahasa';
+import { situs } from '../lib/konten';
+
+const { bahasa, t } = halaman(Astro.url);
+const { cabang, links, tautan, tautanJenis } = situs(bahasa);
+
+const wa = tautanJenis('whatsapp');
+const sosial = links.filter((l) => ['instagram', 'tiktok', 'shopee'].includes(l.kind));
+const affiliator = tautan('affiliator');
+---
+
+<Dasar
+  judul={t(
+    'Kontak & lokasi | Ranata Aesthetic Clinic Garut',
+    'Contact & location | Ranata Aesthetic Clinic Garut',
+  )}
+  deskripsi={`${cabang.address}, ${cabang.city}, ${cabang.province}. ${t(
+    'Nomor WhatsApp klinik, skincare, dan Nana Eyelash, beserta rute Google Maps.',
+    'WhatsApp numbers for the clinic, skincare, and Nana Eyelash, plus Google Maps directions.',
+  )}`}
+>
+  <div class="wadah pembuka">
+    <h1>{t('Mau tanya soal apa?', 'What would you like to ask about?')}</h1>
+    <ul class="wa">
+      {wa.map((l) => (
+        <li>
+          <a href={linkUrl(l)}>
+            <Ikon nama="whatsapp" ukuran={26} />
+            <span>
+              <strong>{l.label}</strong>
+              {l.description && <span>{l.description}</span>}
+            </span>
+            <span class="angka nomor">{formatNomor(l.value)}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <section class="lokasi" id="lokasi">
+    <div class="wadah">
+      <div>
+        <h2>
+          {cabang.address}, {cabang.city}
+        </h2>
+        <p>
+          {cabang.province}. {t('Di Google Maps bernama', 'On Google Maps it is called')} “
+          {cabang.maps_name ?? cabang.name}”.
+        </p>
+        {cabang.directions && <p>{cabang.directions}</p>}
+        {cabang.opening_hours.length > 0 && (
+          <dl class="angka">
+            {cabang.opening_hours.map((j) => (
+              <div>
+                <dt>{t(j.hari, hariInggris(j.hari))}</dt>
+                <dd>{j.buka && j.tutup ? `${j.buka} - ${j.tutup}` : t('Tutup', 'Closed')}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+        <div class="aksi">
+          <a class="tombol" href={ruteUrl(cabang)}>
+            <Ikon nama="peta" /> {t('Buka rute', 'Get directions')}
+          </a>
+          <a class="polos" href={mapsUrl(cabang)}>
+            {t('Lihat di Google Maps', 'View on Google Maps')}
+          </a>
+        </div>
+      </div>
+      <div
+        class="peta"
+        data-peta={mapsEmbedUrl(cabang, bahasa)}
+        data-judul={`${t('Peta', 'Map of')} ${cabang.name}`}
+      >
+        <button type="button" class="tombol garis">
+          <Ikon nama="lokasi" /> {t('Tampilkan peta', 'Show the map')}
+        </button>
+        <p>
+          {t(
+            'Peta dimuat dari Google setelah tombol ditekan.',
+            'The map loads from Google after you press the button.',
+          )}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wadah lain">
+    <div>
+      <h2>{t('Media sosial dan toko', 'Social media and store')}</h2>
+      <ul>
+        {sosial.map((l) => (
+          <li>
+            <a href={linkUrl(l)}>
+              {l.label}
+              {l.description && <span>{l.description}</span>}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    {affiliator && (
+      <div class="affiliator">
+        <h2>{t('Jadi affiliator', 'Become an affiliate')}</h2>
+        <p>
+          {t(
+            'Promosikan produk Ranata Skincare lewat Shopee.',
+            'Promote Ranata Skincare products on Shopee.',
+          )}{' '}
+          {affiliator.description}
+        </p>
+        <a class="tombol" href={linkUrl(affiliator)}>
+          {t('Isi formulir affiliator', 'Open the affiliate form')}
+        </a>
+      </div>
+    )}
+  </section>
+</Dasar>
+
+<script>
+  const wadah = document.querySelector<HTMLElement>('[data-peta]');
+  wadah?.querySelector('button')?.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = wadah.dataset.peta ?? '';
+    f.title = wadah.dataset.judul ?? 'Peta';
+    f.referrerPolicy = 'no-referrer-when-downgrade';
+    wadah.replaceChildren(f);
+    f.focus();
+  });
+</script>
+
+<style>
+  .pembuka {
+    padding-block: 28px 56px;
+  }
+  .wa {
+    margin-top: 24px;
+    border-top: 1px solid var(--taupe);
+  }
+  .wa a {
+    display: grid;
+    grid-template-columns: 26px 1fr;
+    align-items: center;
+    gap: 2px 16px;
+    padding-block: 16px;
+    border-bottom: 1px solid var(--taupe);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .wa :global(svg) {
+    color: var(--cocoa);
+  }
+  .wa strong {
+    display: block;
+    font: 1.5rem/1.2 var(--judul);
+  }
+  .wa a:hover strong {
+    text-decoration: underline;
+    text-decoration-color: var(--taupe);
+  }
+  .nomor {
+    grid-column: 2;
+    color: var(--cocoa);
+    font-weight: 600;
+  }
+  .lokasi {
+    background: var(--taupe);
+    padding-block: 56px;
+  }
+  .lokasi p {
+    margin-top: 12px;
+  }
+  dl {
+    margin: 18px 0 0;
+    max-width: 320px;
+  }
+  dl div {
+    display: flex;
+    justify-content: space-between;
+    padding-block: 5px;
+  }
+  dd {
+    margin: 0;
+  }
+  .aksi {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 24px;
+    margin-top: 22px;
+  }
+  .polos {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .lokasi :focus-visible {
+    outline-color: var(--ink);
+  }
+  .peta {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    min-height: 320px;
+    margin-top: 32px;
+    padding: 20px;
+    border-radius: var(--sudut);
+    background: var(--cream);
+    text-align: center;
+  }
+  .peta :global(iframe) {
+    width: 100%;
+    height: 100%;
+    min-height: 320px;
+    border: 0;
+  }
+  .peta:has(iframe) {
+    display: block;
+    padding: 0;
+    overflow: hidden;
+  }
+  .lain {
+    display: grid;
+    gap: 48px;
+    padding-block: 56px 72px;
+  }
+  .lain ul {
+    margin-top: 14px;
+  }
+  .lain li a {
+    display: block;
+    padding-block: 9px;
+    border-bottom: 1px solid var(--garis);
+    text-decoration: none;
+    line-height: 1.4;
+  }
+  .lain li a:hover {
+    text-decoration: underline;
+  }
+  .lain li span {
+    display: block;
+    color: var(--ink-lembut);
+    font-size: 1rem;
+  }
+  .affiliator .tombol {
+    margin-top: 18px;
+  }
+  .affiliator p {
+    margin-top: 12px;
+  }
+  @media (min-width: 768px) {
+    .wa a {
+      grid-template-columns: 26px 1fr auto;
+    }
+    .nomor {
+      grid-column: auto;
+      font-size: 1.1875rem;
+    }
+    .lain {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (min-width: 1100px) {
+    .pembuka {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 72px;
+      padding-block: 56px 104px;
+    }
+    .wa {
+      margin: 0;
+    }
+    .lokasi {
+      padding-block: 88px;
+    }
+    .lokasi .wadah {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 72px;
+    }
+    .lokasi h2 {
+      font-size: 3.25rem;
+    }
+    .peta {
+      margin: 0;
+      min-height: 440px;
+    }
+    .peta :global(iframe) {
+      min-height: 440px;
+    }
+    .lain {
+      padding-block: 88px 104px;
+    }
+  }
+</style>

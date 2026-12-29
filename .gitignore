@@ -1,0 +1,27 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+*.log
+.playwright-mcp/
+test-results/
+playwright-report/
+supabase/.temp/
+supabase/.branches/
+supabase/functions/.env
+.cache/
+
+# Berisi harga tersembunyi dan catatan internal. Repo ini publik, jadi jangan pernah di-commit.
+data/pricelist-seed.json
+perlu-konfirmasi.txt
+PROMPT-RANATA.md
+cadangan/
+# Repo terpisah dan privat (ranata-backend).
+backend/
+assets-asli/
+.playwright-mcp/
+aset-merek/png/
+scripts/_*
+aset-merek/kemasan-3d/out/

@@ -1,0 +1,256 @@
+{
+  "mulai": [
+    {
+      "berkas": "mulai-1.webp",
+      "lebar": 1200,
+      "tinggi": 1010,
+      "tanda": [
+        { "id": "menu", "x": 12, "y": 98, "w": 224, "h": 768 },
+        { "id": "draf", "x": 782, "y": 16, "w": 175, "h": 20 },
+        { "id": "terbitkan", "x": 968, "y": 8, "w": 86, "h": 36 },
+        { "id": "panduan", "x": 1066, "y": 8, "w": 102, "h": 36 },
+        { "id": "panduan-halaman", "x": 422, "y": 77, "w": 159, "h": 36 },
+        { "id": "situs", "x": 12, "y": 890, "w": 224, "h": 36 }
+      ]
+    }
+  ],
+  "bahasa": [
+    {
+      "berkas": "bahasa-1.webp",
+      "lebar": 576,
+      "tinggi": 760,
+      "tanda": [
+        { "id": "nama", "x": 21, "y": 81, "w": 535, "h": 56 },
+        { "id": "indonesia", "x": 21, "y": 411, "w": 535, "h": 84 },
+        { "id": "inggris", "x": 21, "y": 541, "w": 535, "h": 84 }
+      ]
+    }
+  ],
+  "ringkasan": [
+    {
+      "berkas": "ringkasan-1.webp",
+      "lebar": 952,
+      "tinggi": 658,
+      "tanda": [
+        { "id": "draf", "x": 32, "y": 111, "w": 471, "h": 265 },
+        { "id": "isi", "x": 552, "y": 136, "w": 343, "h": 207 },
+        { "id": "cek", "x": 57, "y": 425, "w": 838, "h": 177 }
+      ]
+    }
+  ],
+  "terbitkan": [
+    {
+      "berkas": "terbitkan-1.webp",
+      "lebar": 952,
+      "tinggi": 444,
+      "tanda": [
+        { "id": "perubahan", "x": 32, "y": 271, "w": 888, "h": 149 },
+        { "id": "tab", "x": 147, "y": 215, "w": 213, "h": 29 },
+        { "id": "tombol", "x": 746, "y": 47, "w": 174, "h": 40 }
+      ]
+    }
+  ],
+  "harga": [
+    {
+      "berkas": "harga-1.webp",
+      "lebar": 952,
+      "tinggi": 707,
+      "tanda": [
+        { "id": "cari", "x": 32, "y": 181, "w": 704, "h": 36 },
+        { "id": "harga", "x": 332, "y": 428, "w": 144, "h": 36 },
+        { "id": "tampil", "x": 812, "y": 434, "w": 32, "h": 18 },
+        { "id": "baris", "x": 871, "y": 428, "w": 36, "h": 36 },
+        { "id": "tambah", "x": 32, "y": 121, "w": 172, "h": 36 },
+        { "id": "massal", "x": 212, "y": 121, "w": 134, "h": 36 },
+        { "id": "csv", "x": 354, "y": 121, "w": 192, "h": 36 }
+      ]
+    },
+    {
+      "berkas": "harga-2.webp",
+      "lebar": 672,
+      "tinggi": 514,
+      "tanda": [
+        { "id": "m-atur", "x": 25, "y": 87, "w": 622, "h": 56 },
+        { "id": "m-lihat", "x": 25, "y": 159, "w": 622, "h": 278 }
+      ]
+    }
+  ],
+  "paket": [
+    {
+      "berkas": "paket-1.webp",
+      "lebar": 952,
+      "tinggi": 707,
+      "tanda": [
+        { "id": "tambah", "x": 778, "y": 51, "w": 142, "h": 36 },
+        { "id": "baris", "x": 49, "y": 156, "w": 762, "h": 51 },
+        { "id": "tampil", "x": 823, "y": 172, "w": 32, "h": 18 }
+      ]
+    }
+  ],
+  "kategori": [
+    {
+      "berkas": "kategori-1.webp",
+      "lebar": 952,
+      "tinggi": 707,
+      "tanda": [
+        { "id": "baris", "x": 105, "y": 197, "w": 706, "h": 51 },
+        { "id": "tampil", "x": 823, "y": 213, "w": 32, "h": 18 },
+        { "id": "menu", "x": 867, "y": 204, "w": 36, "h": 36 },
+        { "id": "tambah", "x": 762, "y": 73, "w": 158, "h": 36 }
+      ]
+    }
+  ],
+  "produk": [
+    {
+      "berkas": "produk-1.webp",
+      "lebar": 952,
+      "tinggi": 707,
+      "tanda": [
+        { "id": "baris", "x": 105, "y": 174, "w": 706, "h": 51 },
+        { "id": "tampil", "x": 823, "y": 190, "w": 32, "h": 18 },
+        { "id": "tambah", "x": 769, "y": 51, "w": 151, "h": 36 }
+      ]
+    },
+    {
+      "berkas": "produk-2.webp",
+      "lebar": 576,
+      "tinggi": 760,
+      "tanda": [
+        { "id": "f-shopee", "x": 21, "y": 299, "w": 535, "h": 56 },
+        { "id": "f-foto", "x": 22, "y": 395, "w": 432, "h": 129 }
+      ]
+    }
+  ],
+  "tautan": [
+    {
+      "berkas": "tautan-1.webp",
+      "lebar": 952,
+      "tinggi": 707,
+      "tanda": [
+        { "id": "baris", "x": 49, "y": 194, "w": 690, "h": 51 },
+        { "id": "uji", "x": 751, "y": 203, "w": 60, "h": 32 },
+        { "id": "tampil", "x": 823, "y": 210, "w": 32, "h": 18 }
+      ]
+    }
+  ],
+  "profil": [
+    {
+      "berkas": "profil-1.webp",
+      "lebar": 952,
+      "tinggi": 707,
+      "tanda": [
+        { "id": "nama", "x": 53, "y": 176, "w": 672, "h": 56 },
+        { "id": "indonesia", "x": 53, "y": 430, "w": 672, "h": 84 },
+        { "id": "inggris", "x": 53, "y": 534, "w": 672, "h": 84 }
+      ]
+    }
+  ],
+  "lokasi": [
+    {
+      "berkas": "lokasi-1.webp",
+      "lebar": 576,
+      "tinggi": 760,
+      "tanda": [
+        { "id": "f-koordinat", "x": 21, "y": 61, "w": 535, "h": 158 },
+        { "id": "f-arah", "x": 21, "y": 239, "w": 535, "h": 84 },
+        { "id": "f-jam", "x": 21, "y": 499, "w": 535, "h": 256 }
+      ]
+    }
+  ],
+  "tim": [
+    {
+      "berkas": "tim-1.webp",
+      "lebar": 952,
+      "tinggi": 266,
+      "tanda": [{ "id": "tambah", "x": 736, "y": 51, "w": 184, "h": 36 }]
+    }
+  ],
+  "galeri": [
+    {
+      "berkas": "galeri-1.webp",
+      "lebar": 952,
+      "tinggi": 266,
+      "tanda": [{ "id": "tambah", "x": 789, "y": 51, "w": 131, "h": 36 }]
+    }
+  ],
+  "faq": [
+    {
+      "berkas": "faq-1.webp",
+      "lebar": 952,
+      "tinggi": 266,
+      "tanda": [{ "id": "tambah", "x": 740, "y": 51, "w": 180, "h": 36 }]
+    }
+  ],
+  "pengaturan": [
+    {
+      "berkas": "pengaturan-1.webp",
+      "lebar": 952,
+      "tinggi": 1007,
+      "tanda": [
+        { "id": "pengumuman", "x": 32, "y": 111, "w": 888, "h": 363 },
+        { "id": "coret", "x": 32, "y": 497, "w": 888, "h": 207 },
+        { "id": "wa", "x": 32, "y": 729, "w": 888, "h": 273 }
+      ]
+    }
+  ],
+  "riwayat": [
+    {
+      "berkas": "riwayat-1.webp",
+      "lebar": 952,
+      "tinggi": 371,
+      "tanda": [
+        { "id": "saring", "x": 741, "y": 51, "w": 179, "h": 36 },
+        { "id": "baris", "x": 33, "y": 112, "w": 886, "h": 92 },
+        { "id": "pulihkan", "x": 822, "y": 124, "w": 81, "h": 32 }
+      ]
+    }
+  ],
+  "langkah": [
+    {
+      "berkas": "langkah-1.webp",
+      "lebar": 952,
+      "tinggi": 707,
+      "tanda": [
+        { "id": "baris", "x": 105, "y": 197, "w": 706, "h": 51 },
+        { "id": "tampil", "x": 823, "y": 213, "w": 32, "h": 18 },
+        { "id": "menu", "x": 867, "y": 204, "w": 36, "h": 36 },
+        { "id": "tambah", "x": 765, "y": 73, "w": 155, "h": 36 }
+      ]
+    }
+  ],
+  "keamanan": [
+    {
+      "berkas": "keamanan-1.webp",
+      "lebar": 952,
+      "tinggi": 486,
+      "tanda": [
+        { "id": "dua", "x": 53, "y": 229, "w": 87, "h": 36 },
+        { "id": "sandi", "x": 53, "y": 405, "w": 142, "h": 36 },
+        { "id": "semua", "x": 207, "y": 405, "w": 224, "h": 36 }
+      ]
+    }
+  ],
+  "sampah": [
+    {
+      "berkas": "sampah-1.webp",
+      "lebar": 952,
+      "tinggi": 226,
+      "tanda": [
+        { "id": "pulihkan", "x": 672, "y": 151, "w": 81, "h": 32 },
+        { "id": "permanen", "x": 766, "y": 151, "w": 137, "h": 32 }
+      ]
+    }
+  ],
+  "pengguna": [
+    {
+      "berkas": "pengguna-1.webp",
+      "lebar": 952,
+      "tinggi": 293,
+      "tanda": [
+        { "id": "undang", "x": 752, "y": 73, "w": 168, "h": 36 },
+        { "id": "peran", "x": 726, "y": 217, "w": 93, "h": 36 },
+        { "id": "aktif", "x": 831, "y": 217, "w": 72, "h": 36 }
+      ]
+    }
+  ]
+}

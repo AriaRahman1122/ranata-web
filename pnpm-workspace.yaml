@@ -1,0 +1,17 @@
+packages:
+  - apps/*
+  - packages/*
+allowBuilds:
+  esbuild: true
+  sharp: true
+  supabase: set this to true or false
+# Paket ini lupa mencantumkan dependensinya; tanpa ini `astro check` gagal di pnpm.
+packageExtensions:
+  '@napi-rs/wasm-runtime':
+    dependencies:
+      '@emnapi/core': '*'
+      '@emnapi/runtime': '*'
+overrides:
+  # Celah DoS di pengurai CSS milik svgo. Hanya dipakai saat build, tetap ditambal.
+  'css-what@<8.1.0': '>=8.1.0'
+  'domutils@<4.0.3': '>=4.0.3'

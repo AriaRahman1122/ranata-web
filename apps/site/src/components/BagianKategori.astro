@@ -1,0 +1,211 @@
+---
+import { AREAS, AREAS_EN, CONCERNS, CONCERNS_EN, normalkan, type PublicCategory } from '@ranata/shared';
+import { namaLengkap } from '../lib/konten';
+import { halaman } from '../lib/bahasa';
+import BarisHarga from './BarisHarga.astro';
+import GambarKategori from './GambarKategori.astro';
+import Langkah from './Langkah.astro';
+
+interface Props {
+  kategori: PublicCategory;
+  /** Di halaman detail judulnya sudah menjadi h1. */
+  denganJudul?: boolean;
+}
+const { bahasa, t: tk, u } = halaman(Astro.url);
+const { kategori: k, denganJudul = true } = Astro.props;
+
+const teksCari = (...bagian: (string | null | undefined | readonly string[])[]) =>
+  [...new Set(normalkan(bagian.flat().filter(Boolean).join(' ')).split(' '))].join(' ');
+const label = (areas: readonly (keyof typeof AREAS)[], concerns: readonly (keyof typeof CONCERNS)[]) => [
+  ...areas.map((a) => AREAS[a]),
+  ...concerns.map((c) => CONCERNS[c]),
+  // Pengunjung Inggris bisa mencari dengan istilah Inggris maupun nama aslinya.
+  ...(bahasa === 'en' ? [...areas.map((a) => AREAS_EN[a]), ...concerns.map((c) => CONCERNS_EN[c])] : []),
+];
+/** "Dermapen" di bawah judul "Dermapen" hanya mengulang. */
+const berulang = (nama: string) => k.treatments.length === 1 && normalkan(k.name).startsWith(normalkan(nama));
+const jumlah = k.packages.length + k.treatments.reduce((n, t) => n + t.variants.length, 0);
+const SubJudul = denganJudul ? 'h3' : 'h2';
+---
+
+<section class="kategori" id={k.slug} data-kategori={k.name}>
+  <div class="kop">
+    {denganJudul && k.image_path && (
+      <div class="gbr">
+        <GambarKategori kategori={k} sizes="(min-width: 768px) 132px, 92px" beralih />
+      </div>
+    )}
+    <div>
+      {denganJudul && (
+        <h2>
+          <a href={u(`harga/${k.slug}/`)}>{k.name}</a>
+        </h2>
+      )}
+      {k.description && <p class="ket">{k.description}</p>}
+      {k.note && <p class="ket">{k.note}</p>}
+      {denganJudul && !k.description && !k.note && (
+        <p class="ket jangan-cetak">
+          {jumlah} {tk('pilihan', jumlah === 1 ? 'option' : 'options')}
+        </p>
+      )}
+    </div>
+  </div>
+  <div class="blok-blok">
+    {k.treatments.map((t) => {
+      const tunggal = t.variants.length === 1 && !t.variants[0]?.label;
+      return (
+        <div class="blok" data-blok>
+          {!tunggal && !berulang(t.name) && <SubJudul class="nama-treatment">{t.name}</SubJudul>}
+          {t.description && <p class="ket">{t.description}</p>}
+          <ul>
+            {t.variants.map((v) => (
+              <BarisHarga
+                {...v}
+                nama={namaLengkap(t.name, v.label)}
+                label={v.label ?? t.name}
+                utama={tunggal}
+                cari={teksCari(k.name, t.name, v.label, v.includes, label(v.areas, v.concerns))}
+              />
+            ))}
+          </ul>
+        </div>
+      );
+    })}
+    {k.packages.length > 0 && (
+      <ul class="blok" data-blok>
+        {k.packages.map((p) => (
+          <BarisHarga
+            {...p}
+            unit={null}
+            nama={p.name}
+            label={p.name}
+            utama
+            includes={p.items}
+            cari={teksCari(k.name, p.name, p.items, label(p.areas, p.concerns))}
+          />
+        ))}
+      </ul>
+    )}
+  </div>
+  {k.steps.length > 0 && <Langkah langkah={k.steps} buka={!denganJudul} />}
+</section>
+
+<style>
+  /* `~` melewati kategori yang tersaring, jadi kategori pertama yang tampil tidak bergaris atas. */
+  .kategori:not([hidden]) ~ :global(.kategori) {
+    margin-top: 40px;
+    padding-top: 32px;
+    border-top: 1px solid var(--taupe);
+  }
+  .kop {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 12px;
+  }
+  .kop > :only-child {
+    grid-column: 1 / -1;
+  }
+  .gbr {
+    width: 92px;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: 4px solid var(--taupe);
+    border-radius: var(--sudut);
+    background: var(--taupe);
+    transition: border-color 0.35s;
+  }
+  .gbr :global(img) {
+    width: 100%;
+    height: 100%;
+    border-radius: 4px;
+    object-fit: cover;
+    transition: scale 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .kop:hover .gbr {
+      border-color: var(--cocoa);
+    }
+    .kop:hover :global(img) {
+      scale: 1.07;
+    }
+  }
+  @media (min-width: 768px) {
+    .kop {
+      gap: 22px;
+      margin-bottom: 16px;
+    }
+    .gbr {
+      width: 124px;
+      border-width: 6px;
+    }
+  }
+  h2 {
+    overflow-wrap: break-word;
+  }
+  h2 a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: inherit;
+    text-decoration: none;
+  }
+  h2 a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--taupe);
+  }
+  .ket {
+    color: var(--ink-lembut);
+  }
+  .blok .ket {
+    margin-bottom: 8px;
+  }
+  .blok + .blok {
+    margin-top: 4px;
+  }
+  .blok:has(.nama-treatment) {
+    margin-block: 18px 22px;
+  }
+  .nama-treatment {
+    font-size: 1.375rem;
+    line-height: 1.25;
+    margin-bottom: 2px;
+  }
+  @media print {
+    .kategori:not([hidden]) ~ :global(.kategori) {
+      margin-top: 10pt;
+      padding-top: 6pt;
+    }
+    .kop {
+      display: flex;
+      align-items: center;
+      gap: 8pt;
+      margin-bottom: 4pt;
+      break-after: avoid;
+      break-inside: avoid;
+    }
+    .gbr {
+      flex: none;
+      width: 46pt;
+      border: 1.5pt solid var(--taupe);
+      border-radius: 5pt;
+    }
+    h2 {
+      font-size: 14pt;
+    }
+    h2 a {
+      min-height: 0;
+    }
+    .nama-treatment {
+      font-size: 11pt;
+      break-after: avoid;
+    }
+    .blok:has(.nama-treatment) {
+      margin-block: 4pt;
+    }
+    div.blok {
+      break-inside: avoid;
+    }
+  }
+</style>

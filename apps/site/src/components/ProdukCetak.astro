@@ -1,0 +1,66 @@
+---
+import { Image } from 'astro:assets';
+import { halaman } from '../lib/bahasa';
+import { gambar } from '../lib/gambar';
+import { situs } from '../lib/konten';
+
+const { bahasa, t } = halaman(Astro.url);
+const { products } = situs(bahasa);
+---
+
+{/* Hanya di cetakan: rak produk sebagai penutup daftar harga. */}
+<section class="produk-cetak" aria-hidden="true">
+  <h2>{t('Produk skincare, dijual lewat Shopee', 'Skincare products, sold on Shopee')}</h2>
+  <ul>
+    {products.map((p) => {
+      const foto = gambar(p.image_path);
+      return (
+        <li>
+          {foto && <Image src={foto} alt="" width={320} quality={74} loading="lazy" />}
+          <p>{p.name}</p>
+          {p.size_label && <p class="ukuran">{p.size_label}</p>}
+        </li>
+      );
+    })}
+  </ul>
+</section>
+
+<style>
+  .produk-cetak {
+    display: none;
+  }
+  @media print {
+    .produk-cetak {
+      display: block;
+      margin-top: 14pt;
+      padding-top: 10pt;
+      border-top: 1pt solid var(--taupe);
+      break-inside: avoid;
+    }
+    h2 {
+      font-size: 14pt;
+      margin-bottom: 8pt;
+    }
+    ul {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10pt 8pt;
+    }
+    img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      margin-bottom: 4pt;
+      border: 2pt solid var(--taupe);
+      border-radius: 5pt;
+    }
+    p {
+      font-size: 8pt;
+      line-height: 1.25;
+    }
+    .ukuran {
+      color: var(--ink-lembut);
+    }
+  }
+</style>

@@ -1,0 +1,4278 @@
+{
+ "version": 1,
+ "prices_updated_at": "2026-10-31T17:00:00+00:00",
+ "settings": {
+  "company": {
+   "legal_name": "PT. Ranata Estetika Prima",
+   "tagline": "Klinik kecantikan & skincare",
+   "tagline_en": "Beauty clinic & skincare",
+   "about": "PT. Ranata Estetika Prima menaungi Ranata Aesthetic Clinic, Ranata Skincare, dan layanan kecantikan non-klinik lewat Ranata Aesthetic dan Nana Eyelash Beauty.",
+   "about_en": "PT. Ranata Estetika Prima is the company behind Ranata Aesthetic Clinic, Ranata Skincare, and the non-clinical beauty services of Ranata Aesthetic and Nana Eyelash Beauty.",
+   "history": null,
+   "history_en": null,
+   "vision": null,
+   "vision_en": null,
+   "mission": null,
+   "mission_en": null,
+   "license_number": null
+  },
+  "seo": {
+   "title": "Ranata Aesthetic Clinic & Skincare, Garut",
+   "title_en": "Ranata Aesthetic Clinic & Skincare, Garut, Indonesia",
+   "description": "Daftar harga treatment wajah dan badan, produk Ranata Skincare, serta kontak dan rute ke klinik di Jl. Mandalagiri No. 108, Garut.",
+   "description_en": "Prices for face and body treatments, Ranata Skincare products, contacts, and directions to the clinic at Jl. Mandalagiri No. 108, Garut."
+  },
+  "announcement": null,
+  "show_normal_price": false,
+  "whatsapp_template": "Halo Admin Ranata, saya mau tanya treatment ini:\n\n{daftar}\n\nPerkiraan total: {total}\n\nKapan saya bisa konsultasi?",
+  "whatsapp_template_en": "Hello Ranata admin, I would like to ask about these treatments:\n\n{daftar}\n\nEstimated total: {total}\n\nWhen can I come in for a consultation?",
+  "search_synonyms": [
+   {
+    "kata": "bopeng",
+    "sinonim": [
+     "scar"
+    ]
+   },
+   {
+    "kata": "bekas jerawat",
+    "sinonim": [
+     "scar",
+     "bekas luka"
+    ]
+   },
+   {
+    "kata": "jerawat",
+    "sinonim": [
+     "acne"
+    ]
+   },
+   {
+    "kata": "jerawatan",
+    "sinonim": [
+     "acne"
+    ]
+   },
+   {
+    "kata": "bulu",
+    "sinonim": [
+     "hair removal"
+    ]
+   },
+   {
+    "kata": "cabut bulu",
+    "sinonim": [
+     "hair removal"
+    ]
+   },
+   {
+    "kata": "waxing",
+    "sinonim": [
+     "hair removal"
+    ]
+   },
+   {
+    "kata": "ketek",
+    "sinonim": [
+     "ketiak"
+    ]
+   },
+   {
+    "kata": "underarm",
+    "sinonim": [
+     "ketiak"
+    ]
+   },
+   {
+    "kata": "pantat",
+    "sinonim": [
+     "bokong"
+    ]
+   },
+   {
+    "kata": "lengan",
+    "sinonim": [
+     "tangan"
+    ]
+   },
+   {
+    "kata": "kusam",
+    "sinonim": [
+     "whitening",
+     "brightening"
+    ]
+   },
+   {
+    "kata": "mencerahkan",
+    "sinonim": [
+     "whitening",
+     "brightening"
+    ]
+   },
+   {
+    "kata": "memutihkan",
+    "sinonim": [
+     "whitening",
+     "brightening"
+    ]
+   },
+   {
+    "kata": "suntik putih",
+    "sinonim": [
+     "infus whitening",
+     "vitamin c"
+    ]
+   },
+   {
+    "kata": "keriput",
+    "sinonim": [
+     "anti aging",
+     "botox",
+     "rejuve"
+    ]
+   },
+   {
+    "kata": "kerutan",
+    "sinonim": [
+     "anti aging",
+     "botox",
+     "rejuve"
+    ]
+   },
+   {
+    "kata": "hidung mancung",
+    "sinonim": [
+     "nose",
+     "filler hidung",
+     "benang batang"
+    ]
+   },
+   {
+    "kata": "mancung",
+    "sinonim": [
+     "nose",
+     "hidung"
+    ]
+   },
+   {
+    "kata": "tarik benang",
+    "sinonim": [
+     "benang"
+    ]
+   },
+   {
+    "kata": "tanam benang",
+    "sinonim": [
+     "benang"
+    ]
+   },
+   {
+    "kata": "tirus",
+    "sinonim": [
+     "v shape",
+     "rahang"
+    ]
+   },
+   {
+    "kata": "dagu berlipat",
+    "sinonim": [
+     "double chin"
+    ]
+   },
+   {
+    "kata": "mata panda",
+    "sinonim": [
+     "mata",
+     "under eye"
+    ]
+   },
+   {
+    "kata": "tattoo",
+    "sinonim": [
+     "tato"
+    ]
+   },
+   {
+    "kata": "hapus tato",
+    "sinonim": [
+     "laser tato"
+    ]
+   },
+   {
+    "kata": "langsing",
+    "sinonim": [
+     "slimming",
+     "meso"
+    ]
+   },
+   {
+    "kata": "kurus",
+    "sinonim": [
+     "slimming",
+     "meso"
+    ]
+   },
+   {
+    "kata": "bibir hitam",
+    "sinonim": [
+     "blackdoll bibir",
+     "pico bibir"
+    ]
+   },
+   {
+    "kata": "salmon",
+    "sinonim": [
+     "dna salmon"
+    ]
+   },
+   {
+    "kata": "rambut rontok",
+    "sinonim": [
+     "ranata hair"
+    ]
+   },
+   {
+    "kata": "selulit",
+    "sinonim": [
+     "meso",
+     "radio frequency"
+    ]
+   }
+  ]
+ },
+ "categories": [
+  {
+   "slug": "konsultasi",
+   "name": "Konsultasi Dokter",
+   "kind": "treatment",
+   "description": null,
+   "description_en": "Consultation with a doctor, in person or online.",
+   "note": "Gratis jika lanjut treatment atau pembelian skincare.",
+   "note_en": "Free if you go on to a treatment or buy skincare.",
+   "image_path": "bawaan/kategori-konsultasi.jpg",
+   "steps": [],
+   "treatments": [
+    {
+     "id": "434a0667-156a-5d4f-a72d-6f4f46aed2d9",
+     "name": "Konsultasi Dokter",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 35000,
+       "price_max": 50000,
+       "normal_price": null,
+       "id": "bde71f39-04b1-5670-aeef-e88dad7a8770",
+       "label": null,
+       "unit": null,
+       "includes": [],
+       "areas": [],
+       "concerns": [],
+       "note": null,
+       "note_en": null
+      }
+     ]
+    },
+    {
+     "id": "9c974420-6d36-5082-ad6b-0a129d5c3e8c",
+     "name": "Konsultasi Online",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 35000,
+       "price_max": 50000,
+       "normal_price": null,
+       "id": "df52dd85-a325-5fae-aa77-3a767c19934b",
+       "label": null,
+       "unit": null,
+       "includes": [],
+       "areas": [],
+       "concerns": [],
+       "note": null,
+       "note_en": null
+      }
+     ]
+    }
+   ],
+   "packages": []
+  },
+  {
+   "slug": "facial",
+   "name": "Facial & Hydra Facial",
+   "kind": "treatment",
+   "description": null,
+   "description_en": null,
+   "note": null,
+   "note_en": null,
+   "image_path": "bawaan/kategori-facial.jpg",
+   "steps": [
+    {
+     "group": "Facial Basic",
+     "name": "Cleansing Milk",
+     "detail": "Membersihkan wajah dari kotoran, minyak, dan makeup.",
+     "detail_en": "Removes dirt, oil, and makeup.",
+     "image_path": "bawaan/langkah-pembersih.jpg"
+    },
+    {
+     "group": "Facial Basic",
+     "name": "Uap Ozone",
+     "detail": "Membuka pori-pori dan melunakkan komedo.",
+     "detail_en": "Ozone steam opens the pores and softens blackheads.",
+     "image_path": "bawaan/langkah-uap.jpg"
+    },
+    {
+     "group": "Facial Basic",
+     "name": "Scrub",
+     "detail": "Mengangkat sel kulit mati.",
+     "detail_en": "Lifts away dead skin cells.",
+     "image_path": "bawaan/langkah-scrub.jpg"
+    },
+    {
+     "group": "Facial Basic",
+     "name": "Ekstraksi Komedo",
+     "detail": "Membersihkan komedo secara manual.",
+     "detail_en": "Blackheads are extracted by hand.",
+     "image_path": "bawaan/langkah-ekstraksi.jpg"
+    },
+    {
+     "group": "Facial Basic",
+     "name": "High Frequency",
+     "detail": null,
+     "detail_en": null,
+     "image_path": "bawaan/langkah-high-frequency.jpg"
+    },
+    {
+     "group": "Facial Basic",
+     "name": "Massage Cream & Totok Wajah",
+     "detail": "Pijatan untuk merelaksasi otot wajah.",
+     "detail_en": "A massage to relax the facial muscles.",
+     "image_path": "bawaan/langkah-pijat.jpg"
+    },
+    {
+     "group": "Facial Basic",
+     "name": "Ranata Masker",
+     "detail": "Menenangkan dan melembapkan kulit.",
+     "detail_en": "Calms and moisturises the skin.",
+     "image_path": "bawaan/langkah-masker.jpg"
+    },
+    {
+     "group": "Facial Basic",
+     "name": "Aplikasi Essence",
+     "detail": "Memberi nutrisi pada kulit.",
+     "detail_en": "Nourishes the skin.",
+     "image_path": "bawaan/langkah-essence.jpg"
+    },
+    {
+     "group": "Facial Basic",
+     "name": "Moisturizer",
+     "detail": "Memberi kelembapan.",
+     "detail_en": "Adds moisture.",
+     "image_path": "bawaan/langkah-moisturizer.jpg"
+    },
+    {
+     "group": "Facial Basic",
+     "name": "Sunblock",
+     "detail": "Melindungi kulit dari sinar matahari.",
+     "detail_en": "Protects the skin from the sun.",
+     "image_path": "bawaan/langkah-sunblock.jpg"
+    },
+    {
+     "group": "Hydra Facial",
+     "name": "Cleansing Milk",
+     "detail": "Membersihkan wajah dari kotoran, minyak, dan makeup.",
+     "detail_en": "Removes dirt, oil, and makeup.",
+     "image_path": "bawaan/langkah-pembersih.jpg"
+    },
+    {
+     "group": "Hydra Facial",
+     "name": "Massage Cream & Totok Wajah",
+     "detail": "Pijatan untuk merelaksasi otot wajah.",
+     "detail_en": "A massage to relax the facial muscles.",
+     "image_path": "bawaan/langkah-pijat.jpg"
+    },
+    {
+     "group": "Hydra Facial",
+     "name": "Scrub",
+     "detail": "Mengangkat sel kulit mati.",
+     "detail_en": "Lifts away dead skin cells.",
+     "image_path": "bawaan/langkah-scrub.jpg"
+    },
+    {
+     "group": "Hydra Facial",
+     "name": "Facial Wash",
+     "detail": "Membersihkan wajah lebih dalam.",
+     "detail_en": "A deeper cleanse.",
+     "image_path": "bawaan/langkah-pembersih.jpg"
+    },
+    {
+     "group": "Hydra Facial",
+     "name": "Comedo Cream",
+     "detail": "Melunakkan komedo supaya mudah dikeluarkan.",
+     "detail_en": "Softens blackheads before extraction.",
+     "image_path": "bawaan/langkah-comedo.jpg"
+    },
+    {
+     "group": "Hydra Facial",
+     "name": "Uap Ozone",
+     "detail": "Membuka pori-pori.",
+     "detail_en": "Ozone steam to open the pores.",
+     "image_path": "bawaan/langkah-uap.jpg"
+    },
+    {
+     "group": "Hydra Facial",
+     "name": "Ekstraksi Manual",
+     "detail": "Mengeluarkan komedo secara manual.",
+     "detail_en": "Blackheads are extracted by hand.",
+     "image_path": "bawaan/langkah-ekstraksi.jpg"
+    },
+    {
+     "group": "Hydra Facial",
+     "name": "Ultrasound",
+     "detail": null,
+     "detail_en": null,
+     "image_path": "bawaan/langkah-ultrasound.jpg"
+    },
+    {
+     "group": "Hydra Facial",
+     "name": "Radio Frequency",
+     "detail": null,
+     "detail_en": null,
+     "image_path": "bawaan/langkah-rf.jpg"
+    },
+    {
+     "group": "Hydra Facial",
+     "name": "Bio Microcurrent",
+     "detail": null,
+     "detail_en": null,
+     "image_path": "bawaan/langkah-microcurrent.jpg"
+    },
+    {
+     "group": "Hydra Facial",
+     "name": "Cold Hammer",
+     "detail": "Alat dingin untuk mengurangi kemerahan.",
+     "detail_en": "A cold tool to reduce redness.",
+     "image_path": "bawaan/langkah-cold-hammer.jpg"
+    },
+    {
+     "group": "Hydra Facial",
+     "name": "Oxy Infusion",
+     "detail": null,
+     "detail_en": null,
+     "image_path": "bawaan/langkah-oxy.jpg"
+    },
+    {
+     "group": "Hydra Facial",
+     "name": "Masker LED",
+     "detail": "Menenangkan kulit yang kemerahan.",
+     "detail_en": "Calms reddened skin.",
+     "image_path": "bawaan/langkah-led.jpg"
+    },
+    {
+     "group": "Hydra Facial",
+     "name": "Ranata Masker",
+     "detail": "Menenangkan dan melembapkan kulit.",
+     "detail_en": "Calms and moisturises the skin.",
+     "image_path": "bawaan/langkah-masker.jpg"
+    },
+    {
+     "group": "Hydra Facial",
+     "name": "Moisturizer",
+     "detail": "Memberi kelembapan.",
+     "detail_en": "Adds moisture.",
+     "image_path": "bawaan/langkah-moisturizer.jpg"
+    },
+    {
+     "group": "Hydra Facial",
+     "name": "Sunblock",
+     "detail": "Melindungi kulit dari sinar matahari.",
+     "detail_en": "Protects the skin from the sun.",
+     "image_path": "bawaan/langkah-sunblock.jpg"
+    },
+    {
+     "group": "Hydra Facial",
+     "name": "Ranata Secret Serum",
+     "detail": "Melembapkan kulit.",
+     "detail_en": "Moisturises the skin.",
+     "image_path": "bawaan/langkah-serum.jpg"
+    },
+    {
+     "group": "Hydra Facial",
+     "name": "Hydrafacial",
+     "detail": "Membersihkan pori dengan vakum dan cairan.",
+     "detail_en": "Cleans the pores with vacuum and fluid.",
+     "image_path": "bawaan/langkah-hydrafacial.jpg"
+    },
+    {
+     "group": "Hydra Facial",
+     "name": "High Frequency",
+     "detail": null,
+     "detail_en": null,
+     "image_path": "bawaan/langkah-high-frequency.jpg"
+    },
+    {
+     "group": "Signature Ranata Hydra Facial",
+     "name": "Cleansing Milk",
+     "detail": "Membersihkan wajah dari kotoran, minyak, dan makeup.",
+     "detail_en": "Removes dirt, oil, and makeup.",
+     "image_path": "bawaan/langkah-pembersih.jpg"
+    },
+    {
+     "group": "Signature Ranata Hydra Facial",
+     "name": "Massage Cream & Totok Wajah",
+     "detail": "Pijatan untuk merelaksasi otot wajah.",
+     "detail_en": "A massage to relax the facial muscles.",
+     "image_path": "bawaan/langkah-pijat.jpg"
+    },
+    {
+     "group": "Signature Ranata Hydra Facial",
+     "name": "Scrub",
+     "detail": "Mengangkat sel kulit mati.",
+     "detail_en": "Lifts away dead skin cells.",
+     "image_path": "bawaan/langkah-scrub.jpg"
+    },
+    {
+     "group": "Signature Ranata Hydra Facial",
+     "name": "Facial Wash",
+     "detail": "Membersihkan wajah lebih dalam.",
+     "detail_en": "A deeper cleanse.",
+     "image_path": "bawaan/langkah-pembersih.jpg"
+    },
+    {
+     "group": "Signature Ranata Hydra Facial",
+     "name": "Comedo Cream",
+     "detail": "Melunakkan komedo supaya mudah dikeluarkan.",
+     "detail_en": "Softens blackheads before extraction.",
+     "image_path": "bawaan/langkah-comedo.jpg"
+    },
+    {
+     "group": "Signature Ranata Hydra Facial",
+     "name": "Uap Ozone",
+     "detail": "Membuka pori-pori.",
+     "detail_en": "Ozone steam to open the pores.",
+     "image_path": "bawaan/langkah-uap.jpg"
+    },
+    {
+     "group": "Signature Ranata Hydra Facial",
+     "name": "Ekstraksi Manual",
+     "detail": "Mengeluarkan komedo secara manual.",
+     "detail_en": "Blackheads are extracted by hand.",
+     "image_path": "bawaan/langkah-ekstraksi.jpg"
+    },
+    {
+     "group": "Signature Ranata Hydra Facial",
+     "name": "Ultrasound",
+     "detail": null,
+     "detail_en": null,
+     "image_path": "bawaan/langkah-ultrasound.jpg"
+    },
+    {
+     "group": "Signature Ranata Hydra Facial",
+     "name": "Radio Frequency",
+     "detail": null,
+     "detail_en": null,
+     "image_path": "bawaan/langkah-rf.jpg"
+    },
+    {
+     "group": "Signature Ranata Hydra Facial",
+     "name": "Bio Microcurrent",
+     "detail": null,
+     "detail_en": null,
+     "image_path": "bawaan/langkah-microcurrent.jpg"
+    },
+    {
+     "group": "Signature Ranata Hydra Facial",
+     "name": "Cold Hammer",
+     "detail": "Alat dingin untuk mengurangi kemerahan.",
+     "detail_en": "A cold tool to reduce redness.",
+     "image_path": "bawaan/langkah-cold-hammer.jpg"
+    },
+    {
+     "group": "Signature Ranata Hydra Facial",
+     "name": "Oxy Infusion",
+     "detail": null,
+     "detail_en": null,
+     "image_path": "bawaan/langkah-oxy.jpg"
+    },
+    {
+     "group": "Signature Ranata Hydra Facial",
+     "name": "Masker LED",
+     "detail": "Menenangkan kulit yang kemerahan.",
+     "detail_en": "Calms reddened skin.",
+     "image_path": "bawaan/langkah-led.jpg"
+    },
+    {
+     "group": "Signature Ranata Hydra Facial",
+     "name": "Ranata Masker",
+     "detail": "Menenangkan dan melembapkan kulit.",
+     "detail_en": "Calms and moisturises the skin.",
+     "image_path": "bawaan/langkah-masker.jpg"
+    },
+    {
+     "group": "Signature Ranata Hydra Facial",
+     "name": "Ranata Secret Serum",
+     "detail": "Melembapkan kulit.",
+     "detail_en": "Moisturises the skin.",
+     "image_path": "bawaan/langkah-serum.jpg"
+    },
+    {
+     "group": "Signature Ranata Hydra Facial",
+     "name": "Hydrafacial",
+     "detail": "Membersihkan pori dengan vakum dan cairan.",
+     "detail_en": "Cleans the pores with vacuum and fluid.",
+     "image_path": "bawaan/langkah-hydrafacial.jpg"
+    },
+    {
+     "group": "Signature Ranata Hydra Facial",
+     "name": "High Frequency",
+     "detail": null,
+     "detail_en": null,
+     "image_path": "bawaan/langkah-high-frequency.jpg"
+    },
+    {
+     "group": "Signature Ranata Hydra Facial",
+     "name": "Vorta Masker",
+     "detail": "Menenangkan dan melembapkan kulit.",
+     "detail_en": "Calms and moisturises the skin.",
+     "image_path": "bawaan/langkah-masker.jpg"
+    },
+    {
+     "group": "Signature Ranata Hydra Facial",
+     "name": "Massage Dada",
+     "detail": "Pijatan relaksasi, hanya untuk pasien wanita.",
+     "detail_en": "A relaxing massage, for women only.",
+     "image_path": null
+    },
+    {
+     "group": "Signature Ranata Hydra Facial",
+     "name": "Moisturizer & Sunblock",
+     "detail": "Memberi kelembapan dan melindungi dari sinar matahari.",
+     "detail_en": "Adds moisture and protects from the sun.",
+     "image_path": "bawaan/langkah-sunblock.jpg"
+    }
+   ],
+   "treatments": [
+    {
+     "id": "b19e45de-d726-5b51-ae71-a404674c672a",
+     "name": "Facial Basic Whitening",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 99000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "5b4a65f4-f5dc-5be0-a4f9-308ee2fd53a2",
+       "label": null,
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "wajah"
+       ],
+       "concerns": [
+        "kusam"
+       ],
+       "note": null,
+       "note_en": null
+      }
+     ]
+    },
+    {
+     "id": "acecd683-e322-50b4-a861-13d446c78cea",
+     "name": "Facial Basic Acne",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 99000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "6b5b9073-0925-54e1-a4a6-660db942b032",
+       "label": null,
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "wajah"
+       ],
+       "concerns": [
+        "jerawat"
+       ],
+       "note": null,
+       "note_en": null
+      }
+     ]
+    },
+    {
+     "id": "fc68a427-4eb2-5156-a681-0cf1524a6a7e",
+     "name": "Facial Detox",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 100000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "58e81a9c-f235-5c84-afb8-66c0d1e44e38",
+       "label": null,
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "wajah"
+       ],
+       "concerns": [
+        "kusam"
+       ],
+       "note": null,
+       "note_en": null
+      }
+     ]
+    },
+    {
+     "id": "24e4ce88-c5db-588d-a622-74025e7ee6a0",
+     "name": "Hydra Facial Whitening",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 199000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "e71f408b-e344-5f8f-aa51-3217308e2cc5",
+       "label": null,
+       "unit": null,
+       "includes": [
+        "LED mask"
+       ],
+       "areas": [
+        "wajah"
+       ],
+       "concerns": [
+        "kusam"
+       ],
+       "note": null,
+       "note_en": null
+      }
+     ]
+    },
+    {
+     "id": "785062cf-25d3-58ad-a07c-33f525a62bd2",
+     "name": "Hydra Facial Acne",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 199000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "df6babeb-f69c-578b-a2b5-ce6fa8bfb06d",
+       "label": null,
+       "unit": null,
+       "includes": [
+        "LED mask"
+       ],
+       "areas": [
+        "wajah"
+       ],
+       "concerns": [
+        "jerawat"
+       ],
+       "note": null,
+       "note_en": null
+      }
+     ]
+    },
+    {
+     "id": "6e34712d-7d9a-5a34-aec6-91c0fc85d79b",
+     "name": "Hydra Facial Anti Aging",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 199000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "a6882286-abab-5709-ab11-21df42c8a5ad",
+       "label": null,
+       "unit": null,
+       "includes": [
+        "RF face"
+       ],
+       "areas": [
+        "wajah"
+       ],
+       "concerns": [
+        "kerutan"
+       ],
+       "note": null,
+       "note_en": null
+      }
+     ]
+    },
+    {
+     "id": "b1752aae-2d67-5c27-a1eb-55b4352545f5",
+     "name": "Signature Ranata Hydra Facial",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 250000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "1cd92a51-c270-5e0f-a540-9b4a108f86f1",
+       "label": null,
+       "unit": null,
+       "includes": [
+        "RF face",
+        "Oxy",
+        "LED mask"
+       ],
+       "areas": [
+        "wajah"
+       ],
+       "concerns": [],
+       "note": null,
+       "note_en": null
+      }
+     ]
+    }
+   ],
+   "packages": []
+  },
+  {
+   "slug": "laser-blackdoll",
+   "name": "Laser Blackdoll",
+   "kind": "treatment",
+   "description": null,
+   "description_en": null,
+   "note": null,
+   "note_en": null,
+   "image_path": "bawaan/kategori-laser-blackdoll.jpg",
+   "steps": [],
+   "treatments": [
+    {
+     "id": "abf9190b-0497-5f4d-a100-2ba21091c7d9",
+     "name": "Laser Blackdoll",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 99000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "da4ba201-518a-5aec-afc3-c754ea435ffb",
+       "label": "Bibir",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "bibir"
+       ],
+       "concerns": [
+        "kusam"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 149000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "c6da086c-8d09-568d-a631-1736fce46f8f",
+       "label": "Wajah",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "wajah"
+       ],
+       "concerns": [
+        "kusam"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 199000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "50ca55d4-163e-5345-a034-ca6908df7dba",
+       "label": "Ketiak",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "ketiak"
+       ],
+       "concerns": [
+        "kusam"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 299000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "6b1b5da9-8096-5cd0-a7e3-61cc91e3ac0e",
+       "label": "Punggung",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "punggung"
+       ],
+       "concerns": [
+        "kusam"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 299000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "a42a3872-a8d9-5bd2-aca4-5441b7905bfc",
+       "label": "Bokong",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "bokong"
+       ],
+       "concerns": [
+        "kusam"
+       ],
+       "note": null,
+       "note_en": null
+      }
+     ]
+    }
+   ],
+   "packages": []
+  },
+  {
+   "slug": "pico-laser",
+   "name": "Pico Laser",
+   "kind": "treatment",
+   "description": null,
+   "description_en": null,
+   "note": null,
+   "note_en": null,
+   "image_path": "bawaan/kategori-pico-laser.jpg",
+   "steps": [],
+   "treatments": [
+    {
+     "id": "739b68c4-fcbb-5822-a509-679176040824",
+     "name": "Pico Laser",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 150000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "a8ed096b-a1b8-5ba4-a4f0-389f9c0950d5",
+       "label": "Bibir",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "bibir"
+       ],
+       "concerns": [
+        "flek"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 249000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "f6d7f6c4-a394-57c3-a7b5-f7caf8575202",
+       "label": "Wajah",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "wajah"
+       ],
+       "concerns": [
+        "flek"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 299000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "edf80760-2747-52fe-abef-24a038db0854",
+       "label": "Ketiak",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "ketiak"
+       ],
+       "concerns": [
+        "flek"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 399000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "e1bcc301-3220-551f-a69e-200932bbd1cb",
+       "label": "Punggung",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "punggung"
+       ],
+       "concerns": [
+        "flek"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 399000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "bcfdba78-1554-547b-aa89-98ff0746df16",
+       "label": "Bokong",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "bokong"
+       ],
+       "concerns": [
+        "flek"
+       ],
+       "note": null,
+       "note_en": null
+      }
+     ]
+    }
+   ],
+   "packages": []
+  },
+  {
+   "slug": "laser-tato",
+   "name": "Laser Tato & Bekas Luka",
+   "kind": "treatment",
+   "description": null,
+   "description_en": "Laser for tattoos and scars.",
+   "note": null,
+   "note_en": null,
+   "image_path": "bawaan/kategori-laser-tato.jpg",
+   "steps": [],
+   "treatments": [
+    {
+     "id": "0a15f3dc-c804-5cf8-a242-ff359e02946f",
+     "name": "Laser Tato / Bekas Luka",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 100000,
+       "price_max": 250000,
+       "normal_price": null,
+       "id": "0480ca84-f9d5-5ccd-a565-19b0e5aff270",
+       "label": "Kecil",
+       "unit": null,
+       "includes": [],
+       "areas": [],
+       "concerns": [
+        "bekas-luka",
+        "tato"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 250000,
+       "price_max": 500000,
+       "normal_price": null,
+       "id": "8117f8dc-134c-5ffb-a6b9-cb55f9177c32",
+       "label": "Sedang",
+       "unit": null,
+       "includes": [],
+       "areas": [],
+       "concerns": [
+        "bekas-luka",
+        "tato"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 500000,
+       "price_max": 1000000,
+       "normal_price": null,
+       "id": "817a6393-9102-5296-aeb4-a572ceb239e5",
+       "label": "Besar",
+       "unit": null,
+       "includes": [],
+       "areas": [],
+       "concerns": [
+        "bekas-luka",
+        "tato"
+       ],
+       "note": null,
+       "note_en": null
+      }
+     ]
+    }
+   ],
+   "packages": []
+  },
+  {
+   "slug": "laser-sulam-alis",
+   "name": "Laser Sulam Alis",
+   "kind": "treatment",
+   "description": null,
+   "description_en": "Laser for eyebrow embroidery (semi-permanent brow tattoos).",
+   "note": null,
+   "note_en": null,
+   "image_path": "bawaan/kategori-laser-sulam-alis.jpg",
+   "steps": [],
+   "treatments": [
+    {
+     "id": "4031dd7d-d91e-5741-ae50-9d212b166588",
+     "name": "Laser Sulam Alis",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 500000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "dfc6bca9-bd5a-5772-a1c3-ce81bad31c13",
+       "label": "1x",
+       "unit": null,
+       "includes": [],
+       "areas": [],
+       "concerns": [
+        "tato"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 1200000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "3bd4df61-04cd-5938-a813-8c3cd0ba2091",
+       "label": "3x",
+       "unit": null,
+       "includes": [],
+       "areas": [],
+       "concerns": [
+        "tato"
+       ],
+       "note": null,
+       "note_en": null
+      }
+     ]
+    }
+   ],
+   "packages": []
+  },
+  {
+   "slug": "ipl-basic",
+   "name": "IPL Basic",
+   "kind": "treatment",
+   "description": null,
+   "description_en": null,
+   "note": null,
+   "note_en": null,
+   "image_path": "bawaan/kategori-ipl-basic.jpg",
+   "steps": [],
+   "treatments": [
+    {
+     "id": "472fbd0c-482a-5c8c-a0b0-a679eb28364c",
+     "name": "IPL",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 99000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "87827c23-c139-5a1f-a451-414b45615c1e",
+       "label": "Whitening",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "wajah"
+       ],
+       "concerns": [
+        "kusam"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 99000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "87f067ef-f010-5177-ae80-61cad4fe3f87",
+       "label": "Acne",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "wajah"
+       ],
+       "concerns": [
+        "jerawat"
+       ],
+       "note": null,
+       "note_en": null
+      }
+     ]
+    }
+   ],
+   "packages": []
+  },
+  {
+   "slug": "ipl-hair-removal",
+   "name": "IPL Hair Removal",
+   "kind": "treatment",
+   "description": null,
+   "description_en": null,
+   "note": null,
+   "note_en": null,
+   "image_path": "bawaan/kategori-ipl-hair-removal.jpg",
+   "steps": [],
+   "treatments": [
+    {
+     "id": "3d68a22e-91a5-5368-aa5d-82cac78fdd06",
+     "name": "IPL Hair Removal",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 99000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "fa13719a-ec7c-5415-a4e7-98d71f454f94",
+       "label": "Kumis",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "bibir"
+       ],
+       "concerns": [
+        "bulu"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 99000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "5311a51d-8da6-5a2c-aa3f-d47723e39df5",
+       "label": "Ketiak",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "ketiak"
+       ],
+       "concerns": [
+        "bulu"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 299000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "aac564d1-d0da-596f-a62f-7ae11dc54e16",
+       "label": "Tangan",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "tangan"
+       ],
+       "concerns": [
+        "bulu"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 299000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "fe76cbba-c15c-5012-ab78-7d00d048f953",
+       "label": "Kaki",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "kaki"
+       ],
+       "concerns": [
+        "bulu"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 299000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "a49ea4e8-1ca5-50f3-a545-209cccb58940",
+       "label": "Kewanitaan",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "intim"
+       ],
+       "concerns": [
+        "bulu"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 299000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "e03978eb-edbf-5322-ab5e-07463eea0300",
+       "label": "Punggung",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "punggung"
+       ],
+       "concerns": [
+        "bulu"
+       ],
+       "note": null,
+       "note_en": null
+      }
+     ]
+    }
+   ],
+   "packages": []
+  },
+  {
+   "slug": "laser-n-light",
+   "name": "Laser N Light",
+   "kind": "treatment",
+   "description": null,
+   "description_en": null,
+   "note": "Kombinasi Laser Blackdoll dan IPL.",
+   "note_en": "A combination of Laser Blackdoll and IPL.",
+   "image_path": "bawaan/kategori-laser-n-light.jpg",
+   "steps": [],
+   "treatments": [
+    {
+     "id": "88f522bf-bb0f-51b2-a2f4-6c34aee44c09",
+     "name": "Laser N Light",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 250000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "aa72fd02-9b71-550f-a0f9-7770b50292e4",
+       "label": "Wajah",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "wajah"
+       ],
+       "concerns": [
+        "kusam"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 300000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "98e2df87-e037-5822-a251-c9e8805686cc",
+       "label": "Ketiak",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "ketiak"
+       ],
+       "concerns": [
+        "kusam"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 500000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "84e0735a-94be-509e-ab51-0eeb72ae358f",
+       "label": "Punggung",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "punggung"
+       ],
+       "concerns": [
+        "kusam"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 500000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "67afb19e-8db0-53d1-a5d6-ed2a55378457",
+       "label": "Bokong",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "bokong"
+       ],
+       "concerns": [
+        "kusam"
+       ],
+       "note": null,
+       "note_en": null
+      }
+     ]
+    }
+   ],
+   "packages": []
+  },
+  {
+   "slug": "radio-frequency",
+   "name": "Radio Frequency",
+   "kind": "treatment",
+   "description": null,
+   "description_en": null,
+   "note": null,
+   "note_en": null,
+   "image_path": "bawaan/kategori-radio-frequency.jpg",
+   "steps": [],
+   "treatments": [
+    {
+     "id": "a65b7f8f-91e6-5bb7-a147-6b889576b75e",
+     "name": "Radio Frequency",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 149000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "5ad3bfe3-bdc7-5747-a2fe-5941c22ba5da",
+       "label": "Wajah",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "wajah"
+       ],
+       "concerns": [
+        "kerutan"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 99000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "1f0cf3ac-1c49-5ba9-a9d0-624e3ecdf962",
+       "label": "Mata",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "mata"
+       ],
+       "concerns": [
+        "kerutan"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 149000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "d4f0eebd-b7f1-54dd-a7b2-4be9dbb8f0eb",
+       "label": "Double chin",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "rahang"
+       ],
+       "concerns": [
+        "kerutan"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 299000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "62719594-4e5e-5dd5-ac63-997ff3aad44e",
+       "label": "Tangan",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "tangan"
+       ],
+       "concerns": [
+        "kerutan"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 299000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "9716ec32-76ef-5b5c-a661-0d412d244e9a",
+       "label": "Perut",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "perut"
+       ],
+       "concerns": [
+        "kerutan"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 299000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "866aab78-c1a7-54a3-a712-8f557ac9e5aa",
+       "label": "Kaki",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "kaki"
+       ],
+       "concerns": [
+        "kerutan"
+       ],
+       "note": null,
+       "note_en": null
+      }
+     ]
+    }
+   ],
+   "packages": []
+  },
+  {
+   "slug": "lhalapeel",
+   "name": "Lhalapeel",
+   "kind": "treatment",
+   "description": null,
+   "description_en": null,
+   "note": null,
+   "note_en": null,
+   "image_path": "bawaan/kategori-lhalapeel.jpg",
+   "steps": [
+    {
+     "group": "Lhala Peel",
+     "name": "Cleansing",
+     "detail": "Membersihkan kulit dari kotoran, minyak, dan makeup.",
+     "detail_en": "Removes dirt, oil, and makeup.",
+     "image_path": "bawaan/langkah-pembersih.jpg"
+    },
+    {
+     "group": "Lhala Peel",
+     "name": "Aplikasi Lhala Peel",
+     "detail": "Larutan peel dioleskan sesuai kondisi kulit.",
+     "detail_en": "The peel is applied to suit your skin.",
+     "image_path": "bawaan/langkah-masker.jpg"
+    },
+    {
+     "group": "Lhala Peel",
+     "name": "Time Process",
+     "detail": "Larutan didiamkan beberapa menit.",
+     "detail_en": "The solution is left on for a few minutes.",
+     "image_path": "bawaan/langkah-waktu.jpg"
+    },
+    {
+     "group": "Lhala Peel",
+     "name": "Netralisasi",
+     "detail": "Larutan dinetralkan untuk menghentikan kerja peel.",
+     "detail_en": "The peel is neutralised to stop it working.",
+     "image_path": "bawaan/langkah-pijat.jpg"
+    },
+    {
+     "group": "Lhala Peel",
+     "name": "Soothing & Hydrating",
+     "detail": "Menenangkan dan memberi hidrasi pada kulit.",
+     "detail_en": "Calms and hydrates the skin.",
+     "image_path": "bawaan/langkah-essence.jpg"
+    },
+    {
+     "group": "Lhala Peel",
+     "name": "Sun Protection",
+     "detail": "Sunscreen untuk melindungi kulit dari sinar UV.",
+     "detail_en": "Sunscreen to protect the skin from UV.",
+     "image_path": "bawaan/langkah-sunblock.jpg"
+    }
+   ],
+   "treatments": [
+    {
+     "id": "9ace911c-aade-5505-ade5-a1cd98cd3592",
+     "name": "Lhalapeel",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 399000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "f54c98e9-a656-54e0-ab0c-eb31dba70f95",
+       "label": null,
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "wajah"
+       ],
+       "concerns": [
+        "kusam"
+       ],
+       "note": null,
+       "note_en": null
+      }
+     ]
+    }
+   ],
+   "packages": []
+  },
+  {
+   "slug": "dermapen",
+   "name": "Dermapen",
+   "kind": "treatment",
+   "description": null,
+   "description_en": null,
+   "note": null,
+   "note_en": null,
+   "image_path": "bawaan/kategori-dermapen.jpg",
+   "steps": [],
+   "treatments": [
+    {
+     "id": "bbaa5273-6ab7-5526-a83d-18f725f366dc",
+     "name": "Dermapen",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 499000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "bc6908dd-15e0-502b-a63c-44476ffa85e2",
+       "label": "Whitening / DNA Salmon",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "wajah"
+       ],
+       "concerns": [
+        "kusam"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 499000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "255ead04-2ef4-5adc-a5ec-e0c266af0e48",
+       "label": "Flek",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "wajah"
+       ],
+       "concerns": [
+        "flek"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 499000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "82ae87d2-d9c9-58d2-a1c6-952b11c4a4ec",
+       "label": "Acne",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "wajah"
+       ],
+       "concerns": [
+        "jerawat"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 499000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "b9f831f9-5c69-5b4a-a62d-59d5dd606832",
+       "label": "Scar / Bopeng",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "wajah"
+       ],
+       "concerns": [
+        "bekas-luka"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 499000,
+       "price_max": 999000,
+       "normal_price": null,
+       "id": "1528996b-0d56-5f13-aa40-33d84a48999e",
+       "label": "Stretch mark",
+       "unit": null,
+       "includes": [],
+       "areas": [],
+       "concerns": [
+        "stretch-mark"
+       ],
+       "note": null,
+       "note_en": null
+      }
+     ]
+    }
+   ],
+   "packages": []
+  },
+  {
+   "slug": "inject-acne",
+   "name": "Inject Acne",
+   "kind": "treatment",
+   "description": null,
+   "description_en": null,
+   "note": null,
+   "note_en": null,
+   "image_path": "bawaan/kategori-inject-acne.jpg",
+   "steps": [],
+   "treatments": [
+    {
+     "id": "88eba794-97ac-5966-a89b-2009d0827570",
+     "name": "Inject Acne",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 50000,
+       "price_max": 100000,
+       "normal_price": null,
+       "id": "d41654ef-1cd6-5ae3-a760-085ead945d16",
+       "label": null,
+       "unit": "titik",
+       "includes": [],
+       "areas": [
+        "wajah"
+       ],
+       "concerns": [
+        "jerawat"
+       ],
+       "note": "Lebih dari 10 titik: diskon 10%.",
+       "note_en": "More than 10 points: 10% off."
+      }
+     ]
+    }
+   ],
+   "packages": []
+  },
+  {
+   "slug": "brightening",
+   "name": "Brightening",
+   "kind": "treatment",
+   "description": null,
+   "description_en": null,
+   "note": null,
+   "note_en": null,
+   "image_path": "bawaan/kategori-brightening.jpg",
+   "steps": [],
+   "treatments": [
+    {
+     "id": "df42e44e-b312-5fd5-a242-a2713feb3f09",
+     "name": "Brightening Deluxe",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 99000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "37044acd-7918-5485-af6f-27b196d6881c",
+       "label": "Ketiak",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "ketiak"
+       ],
+       "concerns": [
+        "kusam"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 299000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "8ac765e8-a260-57cf-a53b-47ab2cc32ed3",
+       "label": "Tangan",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "tangan"
+       ],
+       "concerns": [
+        "kusam"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 299000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "61e59184-66b8-5691-a73a-1a39967d3e94",
+       "label": "Kaki",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "kaki"
+       ],
+       "concerns": [
+        "kusam"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 299000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "df223b2d-3a3a-54ee-a7ed-63c0f622aecc",
+       "label": "Selangkangan",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "intim"
+       ],
+       "concerns": [
+        "kusam"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 399000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "7bc808c1-6cf9-5856-a6fa-4b5a8db91ebd",
+       "label": "Punggung",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "punggung"
+       ],
+       "concerns": [
+        "kusam"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 299000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "c850eeeb-609c-5676-a4a2-ff6e35638204",
+       "label": "Bokong",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "bokong"
+       ],
+       "concerns": [
+        "kusam"
+       ],
+       "note": null,
+       "note_en": null
+      }
+     ]
+    },
+    {
+     "id": "f2343cd4-4a25-506c-a916-b9bec6a78bc7",
+     "name": "Brightening Premium",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 199000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "a106ce0a-c649-5a41-a6df-b573c07c19e3",
+       "label": "Ketiak",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "ketiak"
+       ],
+       "concerns": [
+        "kusam"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 399000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "54d08488-9f28-5255-a23f-49755c3d6a1e",
+       "label": "Selangkangan",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "intim"
+       ],
+       "concerns": [
+        "kusam"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 399000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "0e85cc83-8788-5526-a86e-fd1a853ade20",
+       "label": "Tangan",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "tangan"
+       ],
+       "concerns": [
+        "kusam"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 399000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "ac0a3d26-67bf-5a5d-a55c-3e03632e824d",
+       "label": "Kaki",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "kaki"
+       ],
+       "concerns": [
+        "kusam"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 499000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "7de330e4-20c4-5c13-a27d-029e31673928",
+       "label": "Punggung",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "punggung"
+       ],
+       "concerns": [
+        "kusam"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 399000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "973bfeb2-4e39-52f3-abcb-68a345244779",
+       "label": "Bokong",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "bokong"
+       ],
+       "concerns": [
+        "kusam"
+       ],
+       "note": null,
+       "note_en": null
+      }
+     ]
+    }
+   ],
+   "packages": []
+  },
+  {
+   "slug": "skinbooster",
+   "name": "Skinbooster",
+   "kind": "treatment",
+   "description": null,
+   "description_en": null,
+   "note": null,
+   "note_en": null,
+   "image_path": "bawaan/kategori-skinbooster.jpg",
+   "steps": [],
+   "treatments": [
+    {
+     "id": "050fbeea-b5b0-5157-a208-2f3a32eec39a",
+     "name": "Skinbooster DNA Salmon",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 1500000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "27759358-bb50-5ba0-aff7-2a7031e3349f",
+       "label": null,
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "wajah"
+       ],
+       "concerns": [
+        "kusam"
+       ],
+       "note": null,
+       "note_en": null
+      }
+     ]
+    },
+    {
+     "id": "90b2edc4-7a51-5f03-a8c9-83f956e16292",
+     "name": "Skinbooster Flek",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 2000000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "c2484cd1-04a6-5d3e-a74c-6533f9b8e7f4",
+       "label": null,
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "wajah"
+       ],
+       "concerns": [
+        "flek"
+       ],
+       "note": null,
+       "note_en": null
+      }
+     ]
+    },
+    {
+     "id": "29ce8f62-19bb-52fa-a922-287733a815ab",
+     "name": "Skinbooster Acne",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 1500000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "f42326e7-7b88-59f9-a408-8068a1727e1c",
+       "label": null,
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "wajah"
+       ],
+       "concerns": [
+        "jerawat"
+       ],
+       "note": null,
+       "note_en": null
+      }
+     ]
+    },
+    {
+     "id": "4ab23705-49c7-5c33-a2fa-231b2d343a41",
+     "name": "Skinbooster NCTF Wajah",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 1800000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "7474d036-48b7-576b-a463-b78dd157435d",
+       "label": null,
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "wajah"
+       ],
+       "concerns": [
+        "kusam"
+       ],
+       "note": null,
+       "note_en": null
+      }
+     ]
+    },
+    {
+     "id": "707d5036-2ca1-55d6-a677-41f50b0081e1",
+     "name": "Skinbooster Mata",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 1500000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "9325d148-f638-5262-aff1-0dda16cf5350",
+       "label": null,
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "mata"
+       ],
+       "concerns": [
+        "kerutan"
+       ],
+       "note": null,
+       "note_en": null
+      }
+     ]
+    },
+    {
+     "id": "61436cde-f54a-5119-ac23-3083b9426412",
+     "name": "Lip Booster Bibir",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 1500000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "d55c74ba-7824-553f-a697-1338f39a2375",
+       "label": null,
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "bibir"
+       ],
+       "concerns": [],
+       "note": null,
+       "note_en": null
+      }
+     ]
+    },
+    {
+     "id": "67ca1ed2-f5d1-5b3c-adf1-7905a35c9aa8",
+     "name": "Rejuran HB",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 3800000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "f72cabec-167d-55cb-a0d2-b891ae23de81",
+       "label": null,
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "wajah"
+       ],
+       "concerns": [
+        "kerutan"
+       ],
+       "note": null,
+       "note_en": null
+      }
+     ]
+    },
+    {
+     "id": "e89bc3ea-d2a0-5303-a338-a27a614d3e99",
+     "name": "Rejuran Healer PN",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 4000000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "0d7276d1-08df-5b24-a358-08c11b1a1a2f",
+       "label": null,
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "wajah"
+       ],
+       "concerns": [
+        "kerutan"
+       ],
+       "note": null,
+       "note_en": null
+      }
+     ]
+    }
+   ],
+   "packages": []
+  },
+  {
+   "slug": "collagen-stimulator",
+   "name": "Collagen Stimulator",
+   "kind": "treatment",
+   "description": null,
+   "description_en": null,
+   "note": null,
+   "note_en": null,
+   "image_path": "bawaan/kategori-collagen-stimulator.jpg",
+   "steps": [],
+   "treatments": [
+    {
+     "id": "c89c2253-24b2-549a-a24d-1e6addcce8b9",
+     "name": "Collagen Booster Juvelook",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 1500000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "1d02960a-f918-5737-a920-f3b4d198e9cb",
+       "label": null,
+       "unit": "cc",
+       "includes": [],
+       "areas": [
+        "wajah"
+       ],
+       "concerns": [
+        "kerutan"
+       ],
+       "note": null,
+       "note_en": null
+      }
+     ]
+    },
+    {
+     "id": "8707f69e-1e86-52b2-a5a4-a9905e0c825f",
+     "name": "Collagen Plus Volume Juvelook",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 1500000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "86c0f9e4-052b-5249-a102-68e664220ef3",
+       "label": null,
+       "unit": "cc",
+       "includes": [],
+       "areas": [
+        "wajah"
+       ],
+       "concerns": [
+        "kerutan"
+       ],
+       "note": null,
+       "note_en": null
+      }
+     ]
+    },
+    {
+     "id": "a21a8d95-dcb8-5c17-ad8c-e22e1d1c51d4",
+     "name": "Add Subsisi Scar/Bopeng with Collagen",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 500000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "84e73ee6-1819-542e-a079-9ebcd4833d33",
+       "label": null,
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "wajah"
+       ],
+       "concerns": [
+        "bekas-luka"
+       ],
+       "note": null,
+       "note_en": null
+      }
+     ]
+    }
+   ],
+   "packages": []
+  },
+  {
+   "slug": "r-plasma",
+   "name": "Ranata Plasma (R-Plasma)",
+   "kind": "treatment",
+   "description": null,
+   "description_en": null,
+   "note": null,
+   "note_en": null,
+   "image_path": "bawaan/kategori-r-plasma.jpg",
+   "steps": [
+    {
+     "group": "R-Plasma",
+     "name": "Pengambilan darah",
+     "detail": "Pengambilan darah pasien.",
+     "detail_en": "A blood sample is taken.",
+     "image_path": "bawaan/langkah-plasma-1.jpg"
+    },
+    {
+     "group": "R-Plasma",
+     "name": "Centrifuge",
+     "detail": "Darah diproses dengan alat centrifuge.",
+     "detail_en": "The blood is spun in a centrifuge.",
+     "image_path": "bawaan/langkah-plasma-2.jpg"
+    },
+    {
+     "group": "R-Plasma",
+     "name": "Plasma terpisah",
+     "detail": "Plasma dipisahkan dari sel darah merah.",
+     "detail_en": "The plasma separates from the red blood cells.",
+     "image_path": "bawaan/langkah-plasma-3.jpg"
+    },
+    {
+     "group": "R-Plasma",
+     "name": "Plasma siap",
+     "detail": "Plasma disiapkan untuk diaplikasikan.",
+     "detail_en": "The plasma is prepared for use.",
+     "image_path": "bawaan/langkah-plasma-4.jpg"
+    },
+    {
+     "group": "R-Plasma",
+     "name": "Injeksi",
+     "detail": "Plasma disuntikkan ke area treatment.",
+     "detail_en": "The plasma is injected into the treatment area.",
+     "image_path": "bawaan/langkah-plasma-5.jpg"
+    }
+   ],
+   "treatments": [
+    {
+     "id": "5a0da57e-67ae-5157-aca0-e3a0969b5b9b",
+     "name": "R-Plasma",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 1700000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "39f7e559-9fb0-5d9e-a02d-988834a8a7a0",
+       "label": "Wajah",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "wajah"
+       ],
+       "concerns": [
+        "kerutan"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 1500000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "308e3f29-c46d-501d-ac70-fa2303fc696f",
+       "label": "Mata",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "mata"
+       ],
+       "concerns": [
+        "kerutan"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 1700000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "94ed2007-7206-56d6-a330-18bf10828192",
+       "label": "Leher",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "leher"
+       ],
+       "concerns": [
+        "kerutan"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 2000000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "f10eecab-270b-59f4-af30-fed1bfc4a0a2",
+       "label": "Stretch mark",
+       "unit": "bagian",
+       "includes": [],
+       "areas": [],
+       "concerns": [
+        "kerutan",
+        "stretch-mark"
+       ],
+       "note": null,
+       "note_en": null
+      }
+     ]
+    },
+    {
+     "id": "2c3fe3c2-062c-5e26-a673-015241331d7a",
+     "name": "Ranata Hair",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 1700000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "2ba82a05-0549-5cd0-a86a-7410ecf7b25d",
+       "label": null,
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "rambut"
+       ],
+       "concerns": [],
+       "note": null,
+       "note_en": null
+      }
+     ]
+    },
+    {
+     "id": "501bf041-1cad-5e54-a508-abdbb14cd179",
+     "name": "Add Subsisi Scar/Bopeng with Plasma",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 500000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "fe848f70-f923-5251-adb7-cf134a41e89e",
+       "label": null,
+       "unit": null,
+       "includes": [],
+       "areas": [],
+       "concerns": [
+        "bekas-luka"
+       ],
+       "note": null,
+       "note_en": null
+      }
+     ]
+    }
+   ],
+   "packages": []
+  },
+  {
+   "slug": "botox",
+   "name": "Botox",
+   "kind": "treatment",
+   "description": null,
+   "description_en": null,
+   "note": null,
+   "note_en": null,
+   "image_path": "bawaan/kategori-botox.jpg",
+   "steps": [],
+   "treatments": [
+    {
+     "id": "f5833478-8694-55c8-a59c-248421eb50f0",
+     "name": "Botox",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 1200000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "7dd0a546-be7a-5b31-ab7b-12691f5e74e3",
+       "label": "Dahi",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "wajah"
+       ],
+       "concerns": [
+        "kerutan"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 1200000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "c6f82703-85f4-5ffb-a2c4-ccf76d1867b7",
+       "label": "Mata",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "mata"
+       ],
+       "concerns": [
+        "kerutan"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 1200000,
+       "price_max": 2400000,
+       "normal_price": null,
+       "id": "ec64d88c-84ee-5756-adba-87e5eab2ff14",
+       "label": "Rahang",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "rahang"
+       ],
+       "concerns": [
+        "kerutan"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 3500000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "3f4069d5-42b4-508c-a217-e874e5637117",
+       "label": "Full face",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "wajah"
+       ],
+       "concerns": [
+        "kerutan",
+        "bentuk-wajah"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 1200000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "ffab9bda-23e0-5696-ac80-817a56e5d765",
+       "label": "Leher",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "leher"
+       ],
+       "concerns": [
+        "kerutan"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 700000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "e87aa53d-cc55-5455-a4fe-66511d1b6e78",
+       "label": "Cuping",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "hidung"
+       ],
+       "concerns": [
+        "kerutan"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 2400000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "a1444082-97b4-54e4-aeea-fc1518574d2b",
+       "label": "Ketiak",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "ketiak"
+       ],
+       "concerns": [
+        "kerutan"
+       ],
+       "note": null,
+       "note_en": null
+      }
+     ]
+    }
+   ],
+   "packages": []
+  },
+  {
+   "slug": "filler",
+   "name": "Filler",
+   "kind": "treatment",
+   "description": null,
+   "description_en": null,
+   "note": null,
+   "note_en": null,
+   "image_path": "bawaan/kategori-filler.jpg",
+   "steps": [],
+   "treatments": [
+    {
+     "id": "3b4eefc3-6f7e-530b-a687-77ba1b987a18",
+     "name": "Filler",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 1500000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "a2b43527-9dfc-554b-a907-b558489f91d9",
+       "label": "Dahi",
+       "unit": "cc",
+       "includes": [],
+       "areas": [
+        "wajah"
+       ],
+       "concerns": [
+        "bentuk-wajah"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 1500000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "f9fd505e-f195-5507-a8d2-4014377e3d7b",
+       "label": "Pelipis",
+       "unit": "cc",
+       "includes": [],
+       "areas": [
+        "wajah"
+       ],
+       "concerns": [
+        "bentuk-wajah"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 1500000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "64de3839-6d05-5298-a366-eb0b4f896bb0",
+       "label": "Glabella",
+       "unit": "cc",
+       "includes": [],
+       "areas": [
+        "wajah"
+       ],
+       "concerns": [
+        "bentuk-wajah"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 1500000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "69aeaf2f-4324-50ca-a0ec-caf7bad095c2",
+       "label": "Pipi",
+       "unit": "cc",
+       "includes": [],
+       "areas": [
+        "wajah"
+       ],
+       "concerns": [
+        "bentuk-wajah"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 1500000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "0f65a51d-b0fa-5726-a488-5176785c4eff",
+       "label": "Hidung",
+       "unit": "cc",
+       "includes": [],
+       "areas": [
+        "hidung"
+       ],
+       "concerns": [
+        "bentuk-wajah"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 1500000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "1840dc0c-f09e-59d0-a7c7-5f052b80ee7e",
+       "label": "Bibir",
+       "unit": "cc",
+       "includes": [],
+       "areas": [
+        "bibir"
+       ],
+       "concerns": [
+        "bentuk-wajah"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 1500000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "8cb2ac1d-3ca9-5afc-a024-c0a69a3c4617",
+       "label": "Dagu",
+       "unit": "cc",
+       "includes": [],
+       "areas": [
+        "rahang"
+       ],
+       "concerns": [
+        "bentuk-wajah"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 1900000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "be3d6e61-5f1d-5b2c-ae65-a1cf31c90a88",
+       "label": "Under eye",
+       "unit": "cc",
+       "includes": [],
+       "areas": [
+        "mata"
+       ],
+       "concerns": [
+        "bentuk-wajah"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 1900000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "398dd730-5801-58e2-acad-589fab27f435",
+       "label": "Smile line",
+       "unit": "cc",
+       "includes": [],
+       "areas": [
+        "wajah"
+       ],
+       "concerns": [
+        "bentuk-wajah"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 1900000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "d644ee48-5ee9-5fe9-a0d6-caa146ca9a5d",
+       "label": "Rahang",
+       "unit": "cc",
+       "includes": [],
+       "areas": [
+        "rahang"
+       ],
+       "concerns": [
+        "bentuk-wajah"
+       ],
+       "note": null,
+       "note_en": null
+      }
+     ]
+    },
+    {
+     "id": "9f14077d-d72c-5d25-ab42-8641466eb869",
+     "name": "HDS Filler (hyaluronidase)",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 1000000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "3bee7be2-cdb6-54f2-accf-f764dd0cde86",
+       "label": null,
+       "unit": null,
+       "includes": [],
+       "areas": [],
+       "concerns": [],
+       "note": null,
+       "note_en": null
+      }
+     ]
+    }
+   ],
+   "packages": []
+  },
+  {
+   "slug": "tanam-benang",
+   "name": "Tanam / Tarik Benang",
+   "kind": "treatment",
+   "description": null,
+   "description_en": "Thread lift.",
+   "note": null,
+   "note_en": null,
+   "image_path": "bawaan/kategori-tanam-benang.jpg",
+   "steps": [],
+   "treatments": [
+    {
+     "id": "ecd94bf5-a15d-516a-a02a-c6d596269e86",
+     "name": "Benang Korea",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 499000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "02a1acab-495f-5c54-acac-131903f75e70",
+       "label": "Batang",
+       "unit": "benang",
+       "includes": [],
+       "areas": [
+        "hidung"
+       ],
+       "concerns": [
+        "bentuk-wajah"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 499000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "dcc1cfd8-fb49-5c1a-a297-dde1fa6d1970",
+       "label": "Cuping tengah (columella)",
+       "unit": "benang",
+       "includes": [],
+       "areas": [
+        "hidung"
+       ],
+       "concerns": [
+        "bentuk-wajah"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 650000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "14b62ce1-5a3c-5b5a-a56a-71788452dc98",
+       "label": "Cuping samping",
+       "unit": "benang",
+       "includes": [],
+       "areas": [
+        "hidung"
+       ],
+       "concerns": [
+        "bentuk-wajah"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 600000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "12ee2db8-efdd-5b4f-a958-3d22404715a7",
+       "label": "Wajah",
+       "unit": "benang",
+       "includes": [],
+       "areas": [
+        "wajah"
+       ],
+       "concerns": [
+        "bentuk-wajah"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 600000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "1b1d3caa-fb2b-5ecb-a9c6-575f2ea7e520",
+       "label": "Double chin",
+       "unit": "benang",
+       "includes": [],
+       "areas": [
+        "rahang"
+       ],
+       "concerns": [
+        "bentuk-wajah"
+       ],
+       "note": null,
+       "note_en": null
+      }
+     ]
+    },
+    {
+     "id": "a83390e9-b184-5327-a59b-2214ba6cb923",
+     "name": "Benang Eropa",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 999000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "02657ab5-067c-5b83-a97c-c9614dc5993f",
+       "label": "Batang",
+       "unit": "benang",
+       "includes": [],
+       "areas": [
+        "hidung"
+       ],
+       "concerns": [
+        "bentuk-wajah"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 999000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "82146aad-6df7-5d14-aff3-37c247b54c22",
+       "label": "Cuping tengah (columella)",
+       "unit": "benang",
+       "includes": [],
+       "areas": [
+        "hidung"
+       ],
+       "concerns": [
+        "bentuk-wajah"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 1300000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "537dd2c5-ccc3-504f-a627-ecac02faa6f5",
+       "label": "Cuping samping",
+       "unit": "benang",
+       "includes": [],
+       "areas": [
+        "hidung"
+       ],
+       "concerns": [
+        "bentuk-wajah"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 1499000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "4165f2e3-c847-5cd6-a7f0-962c46fb92f8",
+       "label": "Wajah",
+       "unit": "benang",
+       "includes": [],
+       "areas": [
+        "wajah"
+       ],
+       "concerns": [
+        "bentuk-wajah"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 1499000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "396fdeb4-3802-5a09-a725-c472be85ba78",
+       "label": "Double chin",
+       "unit": "benang",
+       "includes": [],
+       "areas": [
+        "rahang"
+       ],
+       "concerns": [
+        "bentuk-wajah"
+       ],
+       "note": null,
+       "note_en": null
+      }
+     ]
+    }
+   ],
+   "packages": []
+  },
+  {
+   "slug": "meso-lipo",
+   "name": "Meso / Lipo Fat",
+   "kind": "treatment",
+   "description": null,
+   "description_en": null,
+   "note": null,
+   "note_en": null,
+   "image_path": "bawaan/kategori-meso-lipo.jpg",
+   "steps": [],
+   "treatments": [
+    {
+     "id": "2cba17ac-f373-585d-a35a-383be52af628",
+     "name": "Meso Wajah",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 275000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "a29f6d56-6384-516a-af35-55260b6af7c1",
+       "label": null,
+       "unit": "cc",
+       "includes": [],
+       "areas": [
+        "wajah"
+       ],
+       "concerns": [
+        "lemak"
+       ],
+       "note": null,
+       "note_en": null
+      }
+     ]
+    },
+    {
+     "id": "ffe219d6-d15b-579d-a3b0-acc8bca23d87",
+     "name": "Meso Wajah Paket 10 cc",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 2600000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "9053a160-cd08-5375-aa40-90b7c71d9735",
+       "label": null,
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "wajah"
+       ],
+       "concerns": [
+        "lemak"
+       ],
+       "note": null,
+       "note_en": null
+      }
+     ]
+    },
+    {
+     "id": "41932dd3-4dbc-5e12-a8cf-22cc16ed8bed",
+     "name": "Meso Badan",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 175000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "bb01e863-321e-54ec-a69d-85512071ba7c",
+       "label": null,
+       "unit": "cc",
+       "includes": [],
+       "areas": [],
+       "concerns": [
+        "lemak"
+       ],
+       "note": null,
+       "note_en": null
+      }
+     ]
+    },
+    {
+     "id": "59d25792-1590-5cd8-a384-aa972b92454f",
+     "name": "Meso Badan Paket 30 cc",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 5000000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "f90a2164-6c2d-5c4a-a96e-30c4cf1d00af",
+       "label": null,
+       "unit": null,
+       "includes": [],
+       "areas": [],
+       "concerns": [
+        "lemak"
+       ],
+       "note": "Lengan, perut, paha.",
+       "note_en": "Arms, abdomen, and thighs."
+      }
+     ]
+    }
+   ],
+   "packages": []
+  },
+  {
+   "slug": "paket-tanpa-injeksi",
+   "name": "Paket Bundling Tanpa Injeksi",
+   "kind": "package",
+   "description": null,
+   "description_en": "Treatment bundles without injections.",
+   "note": null,
+   "note_en": null,
+   "image_path": "bawaan/kategori-paket-tanpa-injeksi.jpg",
+   "steps": [],
+   "treatments": [],
+   "packages": [
+    {
+     "price": 799000,
+     "price_max": null,
+     "normal_price": null,
+     "id": "03895420-db87-5ddd-a451-343e05063016",
+     "name": "Paket Whitening",
+     "areas": [
+      "wajah"
+     ],
+     "concerns": [
+      "kusam"
+     ],
+     "note": null,
+     "note_en": null,
+     "items": [
+      "Hydra facial whitening",
+      "Laser N Light",
+      "Lhalapeel"
+     ]
+    },
+    {
+     "price": 999000,
+     "price_max": null,
+     "normal_price": null,
+     "id": "b16e6c31-8541-585c-a0d4-9e9c11a842d3",
+     "name": "Paket Rejuve / Anti Aging",
+     "areas": [
+      "wajah"
+     ],
+     "concerns": [
+      "kerutan"
+     ],
+     "note": null,
+     "note_en": null,
+     "items": [
+      "Hydra facial anti aging",
+      "Laser N Light",
+      "RF face",
+      "Lhalapeel"
+     ]
+    },
+    {
+     "price": 999000,
+     "price_max": null,
+     "normal_price": null,
+     "id": "dc27ac66-ae78-54ed-a35d-2ef27014f152",
+     "name": "Paket Flek",
+     "areas": [
+      "wajah"
+     ],
+     "concerns": [
+      "flek"
+     ],
+     "note": null,
+     "note_en": null,
+     "items": [
+      "Hydra facial whitening",
+      "Pico laser",
+      "IPL whitening",
+      "Dermapen flek"
+     ]
+    },
+    {
+     "price": 799000,
+     "price_max": null,
+     "normal_price": null,
+     "id": "f8be1e11-f6d3-5344-addc-8ea3829f12bc",
+     "name": "Paket Acne",
+     "areas": [
+      "wajah"
+     ],
+     "concerns": [
+      "jerawat"
+     ],
+     "note": null,
+     "note_en": null,
+     "items": [
+      "Hydra facial acne",
+      "Laser N Light",
+      "Lhalapeel"
+     ]
+    },
+    {
+     "price": 899000,
+     "price_max": null,
+     "normal_price": null,
+     "id": "f8ef8a28-a920-5d8a-aaf9-4bb99fb404a3",
+     "name": "Paket Scar / Bopeng",
+     "areas": [
+      "wajah"
+     ],
+     "concerns": [
+      "bekas-luka"
+     ],
+     "note": null,
+     "note_en": null,
+     "items": [
+      "Hydra facial whitening",
+      "Laser N Light",
+      "Dermapen scar/bopeng"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "paket-underarm",
+   "name": "Paket Underarm",
+   "kind": "treatment",
+   "description": null,
+   "description_en": "Treatment packages for the underarms.",
+   "note": null,
+   "note_en": null,
+   "image_path": "bawaan/kategori-paket-underarm.jpg",
+   "steps": [],
+   "treatments": [
+    {
+     "id": "888c57ce-aa5a-5371-a1fd-4d61feb6f1e7",
+     "name": "IPL Hair Removal Underarm",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 99000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "2cf480e0-9578-5132-a38d-14cf0571ddf1",
+       "label": "1x treatment",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "ketiak"
+       ],
+       "concerns": [
+        "bulu"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 449000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "c58a8d1b-c500-58fa-ab96-9410b2a21672",
+       "label": "5x treatment",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "ketiak"
+       ],
+       "concerns": [
+        "bulu"
+       ],
+       "note": null,
+       "note_en": null
+      }
+     ]
+    },
+    {
+     "id": "156a9a1a-15eb-5d36-a2a1-4dad965b76e3",
+     "name": "Brightening Underarm",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 199000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "1c635341-1e29-5723-ade3-f752cb571547",
+       "label": "1x treatment",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "ketiak"
+       ],
+       "concerns": [
+        "kusam"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 899000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "bfc72319-a1c8-588c-a6b9-8480d84329c7",
+       "label": "5x treatment",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "ketiak"
+       ],
+       "concerns": [
+        "kusam"
+       ],
+       "note": null,
+       "note_en": null
+      }
+     ]
+    },
+    {
+     "id": "807978a0-62b3-5d0a-a5bc-a42a2fc4848d",
+     "name": "IPL Hair Removal & Brightening Underarm",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 299000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "2e46b33d-2248-5c08-a68f-aaaa5ce39174",
+       "label": "1x treatment",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "ketiak"
+       ],
+       "concerns": [
+        "bulu",
+        "kusam"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 1399000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "44b891ce-9dc8-5423-aff4-cf0f69f74a8c",
+       "label": "5x treatment",
+       "unit": null,
+       "includes": [],
+       "areas": [
+        "ketiak"
+       ],
+       "concerns": [
+        "bulu",
+        "kusam"
+       ],
+       "note": null,
+       "note_en": null
+      }
+     ]
+    }
+   ],
+   "packages": []
+  },
+  {
+   "slug": "paket-skinglow",
+   "name": "Paket Skinglow",
+   "kind": "package",
+   "description": null,
+   "description_en": "Treatment packages, each at one price.",
+   "note": null,
+   "note_en": null,
+   "image_path": "bawaan/kategori-paket-skinglow.jpg",
+   "steps": [],
+   "treatments": [],
+   "packages": [
+    {
+     "price": 2250000,
+     "price_max": null,
+     "normal_price": null,
+     "id": "e6675415-6a0d-5fe3-a091-513322172745",
+     "name": "Paket Whitening",
+     "areas": [
+      "wajah"
+     ],
+     "concerns": [
+      "kusam"
+     ],
+     "note": null,
+     "note_en": null,
+     "items": [
+      "Hydra facial whitening",
+      "Laser N Light",
+      "Lhalapeel",
+      "Skinbooster DNA Salmon"
+     ]
+    },
+    {
+     "price": 4750000,
+     "price_max": null,
+     "normal_price": null,
+     "id": "faaf6c83-877f-5c89-ac8d-91dc4cc5193e",
+     "name": "Paket Rejuve",
+     "areas": [
+      "wajah"
+     ],
+     "concerns": [
+      "kerutan"
+     ],
+     "note": null,
+     "note_en": null,
+     "items": [
+      "Hydra facial anti aging",
+      "Laser N Light",
+      "Lhalapeel",
+      "Rejuran Healer PN"
+     ]
+    },
+    {
+     "price": 2900000,
+     "price_max": null,
+     "normal_price": null,
+     "id": "5f8224c7-aeaa-5c48-a37e-a7f98e76835a",
+     "name": "Paket Flek",
+     "areas": [
+      "wajah"
+     ],
+     "concerns": [
+      "flek"
+     ],
+     "note": null,
+     "note_en": null,
+     "items": [
+      "Hydra facial whitening",
+      "Pico laser",
+      "IPL whitening",
+      "Lhalapeel",
+      "Skinbooster flek"
+     ]
+    },
+    {
+     "price": 2250000,
+     "price_max": null,
+     "normal_price": null,
+     "id": "dff656b1-ec61-5ef7-a86e-3c0b8b86d6c9",
+     "name": "Paket Acne",
+     "areas": [
+      "wajah"
+     ],
+     "concerns": [
+      "jerawat"
+     ],
+     "note": null,
+     "note_en": null,
+     "items": [
+      "Hydra facial acne",
+      "Laser N Light",
+      "Lhalapeel",
+      "Skinbooster acne"
+     ]
+    },
+    {
+     "price": 4350000,
+     "price_max": null,
+     "normal_price": null,
+     "id": "9ad86e2e-7312-5ce3-ae45-87b3b491a633",
+     "name": "Paket Scar / Bopeng",
+     "areas": [
+      "wajah"
+     ],
+     "concerns": [
+      "bekas-luka"
+     ],
+     "note": null,
+     "note_en": null,
+     "items": [
+      "Hydra facial whitening",
+      "Laser N Light",
+      "Dermapen scar/bopeng",
+      "Subsisi",
+      "Collagen stimulator 2 cc"
+     ]
+    },
+    {
+     "price": 3050000,
+     "price_max": null,
+     "normal_price": null,
+     "id": "de6afcba-1a72-512f-a34c-cffbb83f8e32",
+     "name": "Paket Anti Aging",
+     "areas": [
+      "wajah"
+     ],
+     "concerns": [
+      "kerutan"
+     ],
+     "note": null,
+     "note_en": null,
+     "items": [
+      "Hydra facial anti aging",
+      "Laser N Light",
+      "Skinbooster DNA Salmon",
+      "Botox dahi"
+     ]
+    },
+    {
+     "price": 1500000,
+     "price_max": null,
+     "normal_price": null,
+     "id": "975f728c-acd1-5691-aa6f-50bc2ec7f020",
+     "name": "Paket Bibir Hitam",
+     "areas": [
+      "bibir"
+     ],
+     "concerns": [
+      "kusam"
+     ],
+     "note": null,
+     "note_en": null,
+     "items": [
+      "Laser Blackdoll bibir",
+      "Skinbooster lips"
+     ]
+    },
+    {
+     "price": 3800000,
+     "price_max": null,
+     "normal_price": null,
+     "id": "4cfcc665-957c-50ed-ac7e-e052df1cc0d9",
+     "name": "Paket Stretch Mark",
+     "areas": [],
+     "concerns": [
+      "stretch-mark"
+     ],
+     "note": null,
+     "note_en": null,
+     "items": [
+      "R-Plasma 2 dose",
+      "Dermapen"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "paket-aesthetic",
+   "name": "Paket Aesthetic",
+   "kind": "package",
+   "description": null,
+   "description_en": "Treatment packages, each at one price.",
+   "note": null,
+   "note_en": null,
+   "image_path": "bawaan/kategori-paket-aesthetic.jpg",
+   "steps": [],
+   "treatments": [],
+   "packages": [
+    {
+     "price": 4999000,
+     "price_max": null,
+     "normal_price": null,
+     "id": "17ba5426-e4d2-52d4-a592-342cd98d1eea",
+     "name": "Paket Perfect Nose",
+     "areas": [
+      "hidung"
+     ],
+     "concerns": [
+      "bentuk-wajah"
+     ],
+     "note": null,
+     "note_en": null,
+     "items": [
+      "Benang batang 4",
+      "Benang cuping 4",
+      "Filler hidung 0,5 cc"
+     ]
+    },
+    {
+     "price": 6399000,
+     "price_max": null,
+     "normal_price": null,
+     "id": "9e5a2c67-35a0-5612-a09d-679c4d6dbb4c",
+     "name": "Paket Perfect Nose Queen",
+     "areas": [
+      "hidung"
+     ],
+     "concerns": [
+      "bentuk-wajah"
+     ],
+     "note": null,
+     "note_en": null,
+     "items": [
+      "Benang batang 5",
+      "Benang cuping 5",
+      "Filler hidung 1 cc"
+     ]
+    },
+    {
+     "price": 8399000,
+     "price_max": null,
+     "normal_price": null,
+     "id": "bd172b3f-4ad5-506a-aea6-72730cf3a044",
+     "name": "Paket Double Perfect Nose Queen",
+     "areas": [
+      "hidung"
+     ],
+     "concerns": [
+      "bentuk-wajah"
+     ],
+     "note": null,
+     "note_en": null,
+     "items": [
+      "Benang batang 7",
+      "Benang cuping 7",
+      "Filler hidung 1 cc"
+     ]
+    },
+    {
+     "price": 5999000,
+     "price_max": null,
+     "normal_price": null,
+     "id": "226a25f5-f82d-5ccb-aeb2-7fd4525d5c0c",
+     "name": "Paket Awet Muda",
+     "areas": [
+      "wajah",
+      "mata"
+     ],
+     "concerns": [
+      "kerutan"
+     ],
+     "note": null,
+     "note_en": null,
+     "items": [
+      "Botox dahi",
+      "Botox mata",
+      "Tarik benang wajah 6 pcs"
+     ]
+    },
+    {
+     "price": 5899000,
+     "price_max": null,
+     "normal_price": null,
+     "id": "be2d1d68-ae8a-552a-a445-bb8c44dd0c7d",
+     "name": "Paket Simetris",
+     "areas": [
+      "wajah",
+      "rahang"
+     ],
+     "concerns": [
+      "bentuk-wajah"
+     ],
+     "note": null,
+     "note_en": null,
+     "items": [
+      "Tarik benang wajah 6 pcs",
+      "Botox rahang 50 unit"
+     ]
+    },
+    {
+     "price": 5175000,
+     "price_max": null,
+     "normal_price": null,
+     "id": "a93fb1df-5f52-55c2-ada7-0326aa54f4b6",
+     "name": "Paket V-Shape",
+     "areas": [
+      "wajah",
+      "rahang"
+     ],
+     "concerns": [
+      "bentuk-wajah"
+     ],
+     "note": null,
+     "note_en": null,
+     "items": [
+      "Meso face 2 cc",
+      "Meso double chin 3 cc",
+      "Botox rahang 25 unit",
+      "Filler dagu 2 cc"
+     ]
+    },
+    {
+     "price": 7999000,
+     "price_max": null,
+     "normal_price": null,
+     "id": "506d1bce-cab8-5ee5-a999-096d8361f463",
+     "name": "Paket Full Face",
+     "areas": [
+      "wajah",
+      "bibir",
+      "hidung",
+      "rahang"
+     ],
+     "concerns": [
+      "bentuk-wajah"
+     ],
+     "note": null,
+     "note_en": null,
+     "items": [
+      "Benang batang 4",
+      "Benang cuping 4",
+      "Filler hidung 0,5 cc",
+      "Filler bibir 1 cc",
+      "Filler dagu 1 cc"
+     ]
+    },
+    {
+     "price": 5125000,
+     "price_max": null,
+     "normal_price": null,
+     "id": "8537a9ee-28f2-5547-af8a-8358d266e9d5",
+     "name": "Paket Slimming (lengan, perut, paha)",
+     "areas": [
+      "tangan",
+      "perut",
+      "kaki"
+     ],
+     "concerns": [
+      "lemak"
+     ],
+     "note": null,
+     "note_en": null,
+     "items": [
+      "Meso 30 cc"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "infus",
+   "name": "Infus",
+   "kind": "treatment",
+   "description": null,
+   "description_en": "Intravenous (IV) drips.",
+   "note": null,
+   "note_en": null,
+   "image_path": "bawaan/kategori-infus.jpg",
+   "steps": [],
+   "treatments": [
+    {
+     "id": "603de6b8-af60-5f2b-aa70-28cc226370c9",
+     "name": "Kromosom Premium",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 2100000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "9dc996b0-096e-51ad-aa84-5b3309d3aa3a",
+       "label": "1x",
+       "unit": null,
+       "includes": [],
+       "areas": [],
+       "concerns": [],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 5500000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "ec4bce89-9179-59e5-a412-b640af7aac8d",
+       "label": "3x",
+       "unit": null,
+       "includes": [],
+       "areas": [],
+       "concerns": [],
+       "note": null,
+       "note_en": null
+      }
+     ]
+    },
+    {
+     "id": "777c6c0b-9bb1-5c98-ab29-203ed88b3e29",
+     "name": "Kromosom Dulux",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 1600000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "5f5747f3-3af8-5635-a00f-bdcd2aed3ad4",
+       "label": "1x",
+       "unit": null,
+       "includes": [],
+       "areas": [],
+       "concerns": [],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 4750000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "2b9af3dc-fb53-5aeb-a4b4-f70a799a80e2",
+       "label": "3x",
+       "unit": null,
+       "includes": [],
+       "areas": [],
+       "concerns": [],
+       "note": null,
+       "note_en": null
+      }
+     ]
+    },
+    {
+     "id": "c14a2073-9786-5180-ae44-f2c2b0134277",
+     "name": "Kromosom Silver",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 1100000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "ef54fc53-80a7-59d6-ada3-d97c24dd31e3",
+       "label": "1x",
+       "unit": null,
+       "includes": [],
+       "areas": [],
+       "concerns": [],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 3250000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "6fed86da-53a9-50d1-a313-ca6cca3e4225",
+       "label": "3x",
+       "unit": null,
+       "includes": [],
+       "areas": [],
+       "concerns": [],
+       "note": null,
+       "note_en": null
+      }
+     ]
+    },
+    {
+     "id": "e1ffeee4-0a5e-5583-a780-2d71bb0373ee",
+     "name": "Infus Whitening",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 650000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "2d3c4b99-3b86-54a9-a1c7-34f43babfebb",
+       "label": "1x",
+       "unit": null,
+       "includes": [],
+       "areas": [],
+       "concerns": [
+        "kusam"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 1900000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "5a93f1b8-9bb6-53ec-a23b-fe3c57343042",
+       "label": "3x",
+       "unit": null,
+       "includes": [],
+       "areas": [],
+       "concerns": [
+        "kusam"
+       ],
+       "note": null,
+       "note_en": null
+      }
+     ]
+    },
+    {
+     "id": "50d66d4b-7009-5b7d-a55f-4c4f838ea15f",
+     "name": "Infus Slimming",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 1350000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "a62f6d27-2f5e-5965-abda-875faf76b451",
+       "label": "1x",
+       "unit": null,
+       "includes": [],
+       "areas": [],
+       "concerns": [
+        "lemak"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 4000000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "218106a8-992b-538e-ad25-74a221b980f6",
+       "label": "3x",
+       "unit": null,
+       "includes": [],
+       "areas": [],
+       "concerns": [
+        "lemak"
+       ],
+       "note": null,
+       "note_en": null
+      }
+     ]
+    }
+   ],
+   "packages": []
+  },
+  {
+   "slug": "suntik-vitamin",
+   "name": "Suntik Vitamin",
+   "kind": "treatment",
+   "description": null,
+   "description_en": "Vitamin injections.",
+   "note": null,
+   "note_en": null,
+   "image_path": "bawaan/kategori-suntik-vitamin.jpg",
+   "steps": [],
+   "treatments": [
+    {
+     "id": "c99750b6-29cf-50f7-ab7f-ef07b4d65b95",
+     "name": "Vitamin C + Collagen",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 300000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "c3c8790e-8557-5025-a54a-2015bb79ef60",
+       "label": "1x",
+       "unit": null,
+       "includes": [],
+       "areas": [],
+       "concerns": [
+        "kusam"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 1400000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "7de3f87a-ca7a-5b03-af77-fcddfe181187",
+       "label": "5x",
+       "unit": null,
+       "includes": [],
+       "areas": [],
+       "concerns": [
+        "kusam"
+       ],
+       "note": null,
+       "note_en": null
+      }
+     ]
+    },
+    {
+     "id": "e130701b-e96e-54b3-a59f-fd9e562c2079",
+     "name": "Vitamin C",
+     "description": null,
+     "description_en": null,
+     "variants": [
+      {
+       "price": 150000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "f81e7291-3c90-5d25-a1c4-04a01d9ac6e9",
+       "label": "1x",
+       "unit": null,
+       "includes": [],
+       "areas": [],
+       "concerns": [
+        "kusam"
+       ],
+       "note": null,
+       "note_en": null
+      },
+      {
+       "price": 700000,
+       "price_max": null,
+       "normal_price": null,
+       "id": "b3f98998-3049-5801-a8ff-102fab182548",
+       "label": "5x",
+       "unit": null,
+       "includes": [],
+       "areas": [],
+       "concerns": [
+        "kusam"
+       ],
+       "note": null,
+       "note_en": null
+      }
+     ]
+    }
+   ],
+   "packages": []
+  }
+ ],
+ "products": [
+  {
+   "slug": "facial-wash",
+   "name": "Facial Wash",
+   "group": "harian",
+   "description": "Sabun wajah untuk semua jenis kulit, dengan niacinamide, ekstrak aloe vera, dan ekstrak chamomile.",
+   "description_en": "Face wash for all skin types, with niacinamide, aloe vera extract, and chamomile extract.",
+   "size_label": "100 ml",
+   "shopee_url": "https://s.shopee.co.id/BV0WZ526K",
+   "image_path": "bawaan/facial-wash.jpg",
+   "image_alt": "Kemasan Facial Wash Ranata Skincare ukuran 100 ml"
+  },
+  {
+   "slug": "moisturizer",
+   "name": "Moisturizer",
+   "group": "harian",
+   "description": "Diformulasikan khusus untuk kulit sensitif. Membantu menenangkan, melembapkan, dan memperkuat skin barrier.",
+   "description_en": "Formulated for sensitive skin. Helps soothe, moisturise, and strengthen the skin barrier.",
+   "size_label": "10 g",
+   "shopee_url": "https://s.shopee.co.id/BT1ZLdvRT",
+   "image_path": "bawaan/moisturizer.jpg",
+   "image_alt": "Kemasan Moisturizer Ranata Skincare ukuran 10 g"
+  },
+  {
+   "slug": "day-cream",
+   "name": "Day Cream",
+   "group": "harian",
+   "description": "Krim pagi multifungsi untuk kulit cerah, lembap, dan terlindungi setiap hari. Mengandung Chromabright.",
+   "description_en": "A multi-purpose morning cream for bright, moisturised, protected skin every day. Contains Chromabright.",
+   "size_label": "10 g",
+   "shopee_url": "https://s.shopee.co.id/5LB7inI6Fw",
+   "image_path": "bawaan/day-cream.jpg",
+   "image_alt": "Kemasan Day Cream Ranata Skincare ukuran 10 g"
+  },
+  {
+   "slug": "brightening-night-cream-high-dose",
+   "name": "Brightening Night Cream (High Dose)",
+   "group": "brightening",
+   "description": "Krim malam dengan dosis aktif tinggi yang membantu mencerahkan, melembapkan, dan merawat kulit.",
+   "description_en": "A night cream with a high dose of actives that helps brighten, moisturise, and care for the skin.",
+   "size_label": "10 g",
+   "shopee_url": "https://s.shopee.co.id/9zwxHVMbhd",
+   "image_path": "bawaan/brightening-night-cream-high-dose.jpg",
+   "image_alt": "Kemasan Brightening Night Cream (High Dose) Ranata Skincare ukuran 10 g"
+  },
+  {
+   "slug": "brightening-night-cream-low-dose",
+   "name": "Brightening Night Cream (Low Dose)",
+   "group": "brightening",
+   "description": "Krim malam dosis rendah untuk kulit kusam dan tidak merata. Membantu mencerahkan, menenangkan, dan merawat kulit saat tidur.",
+   "description_en": "A low-dose night cream for dull, uneven skin. Helps brighten, soothe, and care for the skin while you sleep.",
+   "size_label": "10 g",
+   "shopee_url": "https://s.shopee.co.id/4LIaX8cQl7",
+   "image_path": "bawaan/brightening-night-cream-low-dose.jpg",
+   "image_alt": "Kemasan Brightening Night Cream (Low Dose) Ranata Skincare ukuran 10 g"
+  },
+  {
+   "slug": "acne-night-cream-high-dose",
+   "name": "Acne Night Cream (High Dose)",
+   "group": "acne",
+   "description": "Krim malam dengan dosis aktif tinggi yang membantu merawat kulit berjerawat dan menenangkan kemerahan.",
+   "description_en": "A night cream with a high dose of actives that helps care for acne-prone skin and calm redness.",
+   "size_label": "10 g",
+   "shopee_url": "https://s.shopee.co.id/6VN57JuGpY",
+   "image_path": "bawaan/acne-night-cream-high-dose.jpg",
+   "image_alt": "Kemasan Acne Night Cream (High Dose) Ranata Skincare ukuran 10 g"
+  },
+  {
+   "slug": "acne-night-cream-low-dose",
+   "name": "Acne Night Cream (Low Dose)",
+   "group": "acne",
+   "description": "Krim malam dengan dosis rendah yang membantu merawat kulit berjerawat dan menenangkan kemerahan.",
+   "description_en": "A low-dose night cream that helps care for acne-prone skin and calm redness.",
+   "size_label": "10 g",
+   "shopee_url": "https://s.shopee.co.id/gPIAXAbGD",
+   "image_path": "bawaan/acne-night-cream-low-dose.jpg",
+   "image_alt": "Kemasan Acne Night Cream (Low Dose) Ranata Skincare ukuran 10 g"
+  },
+  {
+   "slug": "day-cream-acne",
+   "name": "Day Cream Acne",
+   "group": "acne",
+   "description": "Krim pagi dengan SPF untuk kulit berjerawat. Membantu melindungi dari sinar UVA/UVB, menenangkan kemerahan, dan mengontrol minyak berlebih.",
+   "description_en": "A morning cream with SPF for acne-prone skin. Helps protect against UVA/UVB, calm redness, and control excess oil.",
+   "size_label": "10 g",
+   "shopee_url": "https://s.shopee.co.id/904Q63Kdca",
+   "image_path": "bawaan/day-cream-acne.jpg",
+   "image_alt": "Kemasan Day Cream Acne Ranata Skincare ukuran 10 g"
+  },
+  {
+   "slug": "sunscreen-acne",
+   "name": "Sunscreen Acne",
+   "group": "acne",
+   "description": "Sunscreen untuk kulit berjerawat. Membantu melindungi dari sinar UV sekaligus merawat kulit berjerawat.",
+   "description_en": "Sunscreen for acne-prone skin. Helps protect against UV while caring for acne-prone skin.",
+   "size_label": "10 g",
+   "shopee_url": "https://s.shopee.co.id/6VN57PEO2l",
+   "image_path": "bawaan/sunscreen-acne.jpg",
+   "image_alt": "Kemasan Sunscreen Acne Ranata Skincare ukuran 10 g"
+  }
+ ],
+ "links": [
+  {
+   "key": "wa-klinik",
+   "kind": "whatsapp",
+   "label": "WhatsApp klinik",
+   "label_en": "WhatsApp clinic",
+   "description": "Konsultasi, jadwal, dan harga treatment.",
+   "description_en": "Consultations, appointments, and treatment prices.",
+   "value": "6281223556398"
+  },
+  {
+   "key": "wa-skincare",
+   "kind": "whatsapp",
+   "label": "WhatsApp skincare",
+   "label_en": "WhatsApp skincare",
+   "description": "Tanya produk dan cara pakai.",
+   "description_en": "Questions about products and how to use them.",
+   "value": "628212763557"
+  },
+  {
+   "key": "wa-nana-eyelash",
+   "kind": "whatsapp",
+   "label": "WhatsApp Nana Eyelash",
+   "label_en": "WhatsApp Nana Eyelash",
+   "description": "Layanan Nana Eyelash Beauty.",
+   "description_en": "Nana Eyelash Beauty services.",
+   "value": "6285257634726"
+  },
+  {
+   "key": "instagram-klinik",
+   "kind": "instagram",
+   "label": "Instagram klinik",
+   "label_en": "Instagram clinic",
+   "description": "@ranata_aesthetic",
+   "description_en": null,
+   "value": "https://www.instagram.com/ranata_aesthetic/"
+  },
+  {
+   "key": "instagram-studio",
+   "kind": "instagram",
+   "label": "Instagram beauty studio",
+   "label_en": "Instagram beauty studio",
+   "description": "@ranataaesthetic",
+   "description_en": null,
+   "value": "https://www.instagram.com/ranataaesthetic/"
+  },
+  {
+   "key": "instagram-skincare",
+   "kind": "instagram",
+   "label": "Instagram skincare",
+   "label_en": "Instagram skincare",
+   "description": "@ranata_skincare.ofc",
+   "description_en": null,
+   "value": "https://www.instagram.com/ranata_skincare.ofc/"
+  },
+  {
+   "key": "tiktok-klinik",
+   "kind": "tiktok",
+   "label": "TikTok klinik",
+   "label_en": "TikTok clinic",
+   "description": "@ranataaesthetic",
+   "description_en": null,
+   "value": "https://www.tiktok.com/@ranataaesthetic"
+  },
+  {
+   "key": "tiktok-nana-eyelash",
+   "kind": "tiktok",
+   "label": "TikTok Nana Eyelash",
+   "label_en": "TikTok Nana Eyelash",
+   "description": "@nanaeyelashbeauty",
+   "description_en": null,
+   "value": "https://www.tiktok.com/@nanaeyelashbeauty"
+  },
+  {
+   "key": "shopee-skincare",
+   "kind": "shopee",
+   "label": "Shopee Ranata Skincare",
+   "label_en": "Shopee Ranata Skincare",
+   "description": "Semua produk Ranata Skincare.",
+   "description_en": "All Ranata Skincare products.",
+   "value": "https://s.shopee.co.id/1BLYc8knrM"
+  },
+  {
+   "key": "affiliator",
+   "kind": "form",
+   "label": "Daftar affiliator Shopee",
+   "label_en": "Shopee affiliate sign-up",
+   "description": "Isi formulir untuk ikut mempromosikan produk.",
+   "description_en": "Fill in the form to help promote the products.",
+   "value": "https://forms.gle/Ydz1uSbn87bSNeLr6"
+  }
+ ],
+ "branches": [
+  {
+   "name": "Ranata Aesthetic",
+   "maps_name": "Ranata Aesthetic (PT. Ranata Estetika Prima)",
+   "address": "Jl. Mandalagiri No. 108",
+   "city": "Garut",
+   "province": "Jawa Barat",
+   "latitude": -7.211794,
+   "longitude": 107.9060613,
+   "directions": null,
+   "directions_en": null,
+   "opening_hours": []
+  }
+ ],
+ "team": [],
+ "gallery": [],
+ "faqs": []
+}

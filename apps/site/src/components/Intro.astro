@@ -1,0 +1,99 @@
+---
+import logo from '../logo/ranata-logo.svg?url';
+---
+
+{/*
+  Sapaan sekali per kunjungan: cincin cahaya (sama dengan latar foto produk) tergambar, logo muncul,
+  lalu cincinnya melebar membuka halaman. Tidak menahan ketukan, dan tidak ada tanpa JS atau saat
+  pengunjung meminta gerak dikurangi. Kelas `intro` dipasang public/awal.js sebelum halaman digambar.
+*/}
+<div class="tirai jangan-cetak" aria-hidden="true">
+  <div class="tengah">
+    <svg viewBox="0 0 200 200" fill="none">
+      <circle cx="100" cy="100" r="97" stroke="#d9b277" stroke-width="1.6" pathLength="1"></circle>
+    </svg>
+    <img src={logo} alt="" width="220" height="110" />
+  </div>
+</div>
+
+<style>
+  .tirai {
+    display: none;
+  }
+  @property --lubang {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 0%;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.intro) .tirai {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: grid;
+      place-items: center;
+      background: var(--cream);
+      pointer-events: none;
+      -webkit-mask: radial-gradient(
+        circle farthest-corner at 50% 50%,
+        #0000 var(--lubang),
+        #000 calc(var(--lubang) + 0.4%)
+      );
+      mask: radial-gradient(
+        circle farthest-corner at 50% 50%,
+        #0000 var(--lubang),
+        #000 calc(var(--lubang) + 0.4%)
+      );
+      animation: buka 0.75s cubic-bezier(0.7, 0, 0.2, 1) 1.25s both;
+    }
+    .tengah {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: min(68vw, 320px);
+      aspect-ratio: 1;
+      animation: lepas 0.4s ease-in 1.2s both;
+    }
+    svg {
+      position: absolute;
+      inset: 0;
+      rotate: -90deg;
+    }
+    circle {
+      stroke-dasharray: 1;
+      animation: gambar 0.9s cubic-bezier(0.65, 0, 0.35, 1) both;
+    }
+    img {
+      width: 66%;
+      height: auto;
+      animation: tulis 0.8s cubic-bezier(0.65, 0, 0.35, 1) 0.25s both;
+    }
+  }
+  @keyframes gambar {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+  @keyframes tulis {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+  @keyframes lepas {
+    to {
+      opacity: 0;
+      scale: 1.12;
+    }
+  }
+  @keyframes buka {
+    from {
+      --lubang: 0%;
+    }
+    to {
+      --lubang: 101%;
+    }
+  }
+</style>

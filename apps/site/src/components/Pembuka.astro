@@ -1,0 +1,127 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  foto: ImageMetadata | null;
+  alt?: string;
+  /** Beranda memakai foto yang lebih tinggi daripada halaman dalam. */
+  besar?: boolean;
+  fokus?: string;
+  /** Foto produk: tinggi mengikuti rasio foto, supaya kemasan tidak terpotong. */
+  utuh?: boolean;
+}
+const { foto, alt = '', besar = false, utuh = false, fokus = '50% 50%' } = Astro.props;
+---
+
+{/* HP: foto di atas, lalu lembar krem menimpanya seperti kartu di Canva. Layar lebar: berdampingan. */}
+<div class:list={['pembuka', { besar, utuh, polos: !foto }]}>
+  {foto && (
+    <div class="foto jangan-cetak">
+      <Image
+        src={foto}
+        alt={alt}
+        widths={[640, 960, 1280, 1760, 2400, 3000, 3840]}
+        sizes={besar ? '(min-width: 768px) 72vw, 115vw' : '(min-width: 768px) 50vw, 100vw'}
+        quality={82}
+        loading="eager"
+        fetchpriority="high"
+        style={`object-position: ${fokus}`}
+      />
+    </div>
+  )}
+  <div class="lembar">
+    <slot />
+  </div>
+</div>
+
+<style>
+  .foto {
+    height: 168px;
+    overflow: hidden;
+    background: var(--sand);
+  }
+  .besar .foto {
+    height: min(74vw, 42svh);
+  }
+  .foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .lembar {
+    position: relative;
+    margin-top: -26px;
+    padding: 28px var(--tepi) 32px;
+    border-radius: 26px 26px 0 0;
+    background: var(--cream);
+  }
+  .polos .lembar {
+    margin-top: 0;
+  }
+  @media (min-width: 768px) {
+    .pembuka {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+      /* Mengikuti lebar layar, jadi potongan fotonya sama di laptop maupun monitor 32 inci. */
+      min-height: max(320px, 23vw);
+    }
+    .utuh {
+      min-height: max(320px, 29vw);
+    }
+    .besar {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      /* Kolom foto selalu 3:2 sampai 5:4, seukuran fotonya, sehingga produk tidak pernah terpotong. */
+      min-height: max(33vw, min(41vw, 100svh - var(--kepala) - 56px));
+    }
+    .foto {
+      position: relative;
+      order: 1;
+      height: auto;
+    }
+    .besar .foto {
+      height: auto;
+    }
+    .foto img {
+      position: absolute;
+      inset: 0;
+    }
+    .lembar {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      margin: 0;
+      border-radius: 0;
+      padding-block: 40px;
+      padding-right: 40px;
+      padding-left: max(var(--tepi), calc((100% - 660px) / 2 + var(--tepi)));
+    }
+    .besar .lembar {
+      padding-left: var(--tepi);
+    }
+    /* Di laptop kecil judul ikut mengecil, supaya teks tidak meninggikan hero dan memotong foto. */
+    .besar .lembar :global(h1) {
+      font-size: clamp(2.375rem, 3.5vw, 4.25rem);
+    }
+  }
+  @media (min-width: 1100px) {
+    .lembar {
+      padding-block: 40px;
+      padding-right: 64px;
+    }
+  }
+  /* Tepi kiri lembar sejajar dengan .wadah di bawahnya, sampai lebar isi maksimal. */
+  @media (min-width: 768px) {
+    .lembar,
+    .besar .lembar {
+      padding-left: max(var(--tepi), calc((100vw - var(--pita) - var(--isi)) / 2 + var(--tepi)));
+    }
+  }
+  @media print {
+    .lembar {
+      padding: 0;
+      margin: 0;
+      background: none;
+    }
+  }
+</style>

@@ -1,0 +1,284 @@
+---
+import { formatHarga, formatRupiah, waUrl } from '@ranata/shared';
+import BagianKategori from '../components/BagianKategori.astro';
+import CatatanHarga from '../components/CatatanHarga.astro';
+import GambarKategori from '../components/GambarKategori.astro';
+import Ikon from '../components/Ikon.astro';
+import KepalaCetak from '../components/KepalaCetak.astro';
+import Dasar from '../layouts/Dasar.astro';
+import { halaman } from '../lib/bahasa';
+import { situs } from '../lib/konten';
+
+interface Props {
+  slug: string;
+}
+const { bahasa, t, u } = halaman(Astro.url);
+const { barisKategori, cabang, categories, waUtama } = situs(bahasa);
+const urutan = categories.findIndex((c) => c.slug === Astro.props.slug);
+const k = categories[urutan]!;
+const sebelum = categories[urutan - 1];
+const sesudah = categories[urutan + 1];
+const baris = barisKategori(k.slug);
+const min = Math.min(...baris.map((b) => b.price));
+const max = Math.max(...baris.map((b) => b.price_max ?? b.price));
+const rentang = formatHarga({ price: min, price_max: max }, bahasa);
+const contoh = [...new Set(baris.map((b) => b.nama))].slice(0, 4).join('; ');
+const keluhan = new Set(baris.flatMap((b) => b.concerns));
+const serupa = categories
+  .filter((c) => c.slug !== k.slug)
+  .map((c) => ({
+    c,
+    b: barisKategori(c.slug),
+  }))
+  .map(({ c, b }) => ({
+    c,
+    mulai: Math.min(...b.map((x) => x.price)),
+    sama: new Set(b.flatMap((x) => x.concerns).filter((x) => keluhan.has(x))).size,
+  }))
+  .filter((x) => x.sama > 0)
+  .sort((a, b) => b.sama - a.sama)
+  .slice(0, 5);
+
+const deskripsi = `${t(`Harga ${k.name} di`, `${k.name} prices at`)} Ranata Aesthetic Clinic, ${cabang.city}: ${rentang}. ${contoh}.`;
+---
+
+<Dasar
+  judul={`${t(`Harga ${k.name} di Garut`, `${k.name} prices in Garut`)} | Ranata Aesthetic Clinic`}
+  deskripsi={deskripsi.length > 165 ? `${deskripsi.slice(0, 162).replace(/[\s,;.]+\S*$/, '')}...` : deskripsi}
+  pita={k.name}
+>
+  <KepalaCetak />
+  <div class="wadah tata">
+    <div>
+      <nav class="remah jangan-cetak" aria-label={t('Remah roti', 'Breadcrumb')}>
+        <a href={u('harga/')}>{t('Treatment & harga', 'Treatments & prices')}</a>
+      </nav>
+      <div class="kepala-kat">
+        {k.image_path && (
+          <div class="gbr">
+            <GambarKategori kategori={k} sizes="(min-width: 768px) 300px, 100vw" eager beralih />
+          </div>
+        )}
+        <div>
+          <h1>{k.name}</h1>
+          <p class="ringkas">
+            {baris.length} {t('pilihan', baris.length === 1 ? 'option' : 'options')},{' '}
+            <span class="angka">{rentang}</span>.
+          </p>
+        </div>
+      </div>
+      <BagianKategori kategori={k} denganJudul={false} />
+      <div class="catatan">
+        <CatatanHarga />
+      </div>
+    </div>
+    <aside class="jangan-cetak">
+      {waUtama && (
+        <div class="tanya">
+          <h2>{t('Mau tanya dulu?', 'Have a question first?')}</h2>
+          <p>
+            {t(
+              'Tandai harga yang kamu minati lalu kirim sekaligus, atau langsung chat admin klinik.',
+              'Tick the prices you are interested in and send them together, or chat with the clinic admin directly.',
+            )}
+          </p>
+          <a
+            class="tombol"
+            href={waUrl(
+              waUtama.value,
+              t(
+                `Halo Admin Ranata, saya mau tanya soal ${k.name}.`,
+                `Hello Ranata admin, I have a question about ${k.name}.`,
+              ),
+            )}
+          >
+            <Ikon nama="whatsapp" /> {t('Tanya soal', 'Ask about')} {k.name}
+          </a>
+        </div>
+      )}
+      {serupa.length > 0 && (
+        <div>
+          <h2>{t('Untuk keluhan serupa', 'For similar concerns')}</h2>
+          <ul>
+            {serupa.map(({ c, mulai }) => (
+              <li>
+                <a href={u(`harga/${c.slug}/`)}>
+                  <GambarKategori kategori={c} sizes="52px" />
+                  <span>{c.name}</span>
+                  <span class="angka mulai">
+                    {t('mulai', 'from')} {formatRupiah(mulai, bahasa)}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </aside>
+  </div>
+  <nav class="wadah geser jangan-cetak" aria-label={t('Kategori lain', 'Other categories')}>
+    {sebelum && (
+      <a href={u(`harga/${sebelum.slug}/`)}>
+        <span>{t('Sebelumnya', 'Previous')}</span>
+        {sebelum.name}
+      </a>
+    )}
+    {sesudah && (
+      <a class="kanan" href={u(`harga/${sesudah.slug}/`)}>
+        <span>{t('Berikutnya', 'Next')}</span>
+        {sesudah.name}
+      </a>
+    )}
+  </nav>
+</Dasar>
+
+<style>
+  .tata {
+    display: grid;
+    gap: 48px;
+    padding-block: 12px 48px;
+  }
+  .gbr {
+    height: min(64vw, 300px);
+    margin-bottom: 20px;
+    overflow: hidden;
+    border: 6px solid var(--taupe);
+    border-radius: var(--sudut);
+    background: var(--taupe);
+  }
+  .gbr :global(img) {
+    width: 100%;
+    height: 100%;
+    border-radius: 4px;
+    object-fit: cover;
+    object-position: 50% 35%;
+  }
+  .remah a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .ringkas {
+    margin-block: 12px 28px;
+    font-size: 1.1875rem;
+    color: var(--ink-lembut);
+  }
+  .catatan {
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px solid var(--taupe);
+    color: var(--ink-lembut);
+  }
+  aside {
+    display: grid;
+    align-content: start;
+    gap: 40px;
+  }
+  aside h2 {
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+  }
+  .tanya {
+    padding: 24px;
+    background: var(--sand);
+    border-radius: var(--sudut);
+  }
+  .tanya .tombol {
+    margin-top: 16px;
+  }
+  aside li a {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0 14px;
+    min-height: 48px;
+    padding-block: 8px;
+    line-height: 1.3;
+    border-bottom: 1px solid var(--garis);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  aside li :global(img) {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 2px var(--taupe);
+  }
+  aside li a:hover span:first-of-type {
+    text-decoration: underline;
+    text-decoration-color: var(--taupe);
+  }
+  .mulai {
+    color: var(--cocoa);
+  }
+  .geser {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    padding-bottom: 56px;
+  }
+  .geser a {
+    font: 1.25rem/1.3 var(--judul);
+    min-height: 44px;
+  }
+  .geser span {
+    display: block;
+    font: 0.9375rem var(--teks);
+    color: var(--ink-lembut);
+  }
+  .kanan {
+    margin-left: auto;
+    text-align: right;
+  }
+  @media print {
+    .kepala-kat {
+      display: grid;
+      grid-template-columns: 110pt 1fr;
+      align-items: center;
+      gap: 14pt;
+    }
+    .gbr {
+      height: 110pt;
+      margin: 0;
+      border-width: 3pt;
+    }
+    h1 {
+      font-size: 26pt;
+    }
+    .tata {
+      padding: 0;
+    }
+  }
+  @media (min-width: 768px) {
+    .tata {
+      padding-top: 20px;
+    }
+    .kepala-kat {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      align-items: center;
+      gap: 36px;
+      margin-block: 8px 28px;
+    }
+    .gbr {
+      height: 260px;
+      margin: 0;
+      border-width: 10px;
+    }
+    aside {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (min-width: 1100px) {
+    .tata {
+      grid-template-columns: minmax(0, 1fr) 350px;
+      gap: 88px;
+      padding-top: 28px;
+    }
+    aside {
+      grid-template-columns: 1fr;
+      padding-top: 56px;
+    }
+  }
+</style>

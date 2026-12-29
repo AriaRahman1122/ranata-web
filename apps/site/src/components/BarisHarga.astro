@@ -1,0 +1,172 @@
+---
+import { formatHarga, formatRupiah, formatSatuan } from '@ranata/shared';
+import { halaman } from '../lib/bahasa';
+
+interface Props {
+  id: string;
+  /** Nama lengkap yang masuk ke daftar pilihan dan pesan WhatsApp. */
+  nama: string;
+  label: string;
+  utama?: boolean;
+  price: number;
+  price_max: number | null;
+  normal_price: number | null;
+  unit: string | null;
+  includes?: readonly string[];
+  note?: string | null;
+  areas: readonly string[];
+  concerns: readonly string[];
+  cari: string;
+}
+const p = Astro.props;
+const { bahasa, t } = halaman(Astro.url);
+const satuan = formatSatuan(p.unit);
+---
+
+<li
+  class:list={['baris', { utama: p.utama }]}
+  data-baris
+  data-cari={p.cari}
+  data-area={p.areas.join(' ')}
+  data-keluhan={p.concerns.join(' ')}
+>
+  <label>
+    <input
+      type="checkbox"
+      data-pilih={p.id}
+      data-nama={p.nama}
+      data-harga={p.price}
+      data-harga-max={p.price_max}
+      data-unit={p.unit}
+    />
+    <span class="nama">{p.label}</span>
+    <span class="titik" aria-hidden="true"></span>
+    <span class="harga angka">
+      {p.normal_price !== null && (
+        <s>
+          <span class="khusus-pembaca">{t('Harga normal', 'Normal price')} </span>
+          {formatRupiah(p.normal_price, bahasa)}
+        </s>
+      )}
+      <span class="nilai">{formatHarga(p, bahasa)}</span>
+      {satuan && <span class="satuan">{satuan}</span>}
+    </span>
+  </label>
+  {p.includes && p.includes.length > 0 && (
+    <p class="isi">
+      <span>{t('Isi', 'Includes')}: </span>
+      {p.includes.join(', ')}
+    </p>
+  )}
+  {p.note && <p class="isi">{p.note}</p>}
+</li>
+
+<style>
+  .baris {
+    break-inside: avoid;
+  }
+  label {
+    display: flex;
+    align-items: baseline;
+    min-height: 44px;
+    padding-block: 9px;
+    cursor: pointer;
+  }
+  input {
+    flex: none;
+    align-self: flex-start;
+    width: 20px;
+    height: 20px;
+    margin: 3px 12px 0 0;
+    appearance: none;
+    border: 1.5px solid var(--cocoa);
+    border-radius: 5px;
+    background: var(--cream);
+    cursor: pointer;
+  }
+  input:checked {
+    background: var(--cocoa)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23fdf7eb' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 10.5 3.4 3.4L15 6.8'/%3E%3C/svg%3E")
+      center / contain;
+  }
+  @media (forced-colors: active) {
+    input {
+      appearance: auto;
+    }
+  }
+  .nama {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+  .utama .nama {
+    font: 1.25rem/1.25 var(--judul);
+  }
+  .titik {
+    flex: 1;
+    min-width: 10px;
+    margin-inline: 8px;
+    border-bottom: 2px dotted var(--taupe);
+    translate: 0 -4px;
+  }
+  .harga {
+    flex: 0 1 auto;
+    text-align: right;
+    text-wrap: balance;
+    color: var(--cocoa);
+    font-weight: 600;
+  }
+  .satuan {
+    color: var(--ink-lembut);
+    font-weight: 400;
+    font-size: 0.9375rem;
+    white-space: nowrap;
+  }
+  .satuan::before {
+    content: ' ';
+  }
+  s {
+    margin-right: 6px;
+    color: var(--ink-lembut);
+    font-weight: 400;
+  }
+  label:hover .nama {
+    text-decoration: underline;
+    text-decoration-color: var(--taupe);
+    text-underline-offset: 4px;
+  }
+  .baris:has(input:checked) {
+    background: var(--tandai, var(--sand));
+    box-shadow: 0 0 0 8px var(--tandai, var(--sand));
+    border-radius: 2px;
+  }
+  .isi {
+    padding: 0 0 10px 32px;
+    margin-top: -6px;
+    color: var(--ink-lembut);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  @media print {
+    input {
+      display: none;
+    }
+    label {
+      min-height: 0;
+      padding-block: 1.5pt;
+    }
+    .isi {
+      padding: 0 0 2pt;
+      margin: 0;
+      font-size: 8pt;
+    }
+    .utama .nama {
+      font-size: 11pt;
+    }
+    .harga {
+      color: #000;
+    }
+    .satuan {
+      font-size: 8pt;
+    }
+  }
+</style>
