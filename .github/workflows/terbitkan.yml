@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths-ignore: ['docs/**', '**.md', 'data/snapshot.json']
+    paths-ignore: ['docs/**', '**.md', 'data/snapshot.json', 'data/denyut.txt']
 
 # Penerbitan tidak pernah dibatalkan di tengah jalan; yang berikutnya antre.
 concurrency:

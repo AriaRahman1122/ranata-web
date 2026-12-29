@@ -1,0 +1,48 @@
+name: Jaga
+
+# Proyek Supabase gratis dijeda setelah sekitar 1 minggu tanpa aktivitas database.
+on:
+  schedule:
+    - cron: '17 20 * * 0,2,4' # Senin, Rabu, Jumat 03.17 WIB
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: jaga
+
+jobs:
+  denyut:
+    # Dilewati sampai Supabase disambungkan.
+    if: vars.SUPABASE_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Kalau gagal, GitHub mengirim email ke pemilik repo, dan admin menampilkan peringatan.
+      - name: Kueri ringan ke Supabase
+        env:
+          URL: ${{ vars.SUPABASE_URL }}
+          KUNCI: ${{ vars.SUPABASE_ANON_KEY }}
+        run: |
+          curl --fail --silent --show-error --retry 4 --retry-all-errors --max-time 20 \
+            -X POST -H "apikey: $KUNCI" -H "Authorization: Bearer $KUNCI" \
+            -H "Content-Type: application/json" -d '{}' "$URL/rest/v1/rpc/ping"
+
+  # GitHub mematikan jadwal di repo yang 60 hari tanpa aktivitas. Commit kecil
+  # setelah 40 hari sepi membuat jadwal ini tidak mati diam-diam.
+  jaga-jadwal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: |
+          umur=$(( ($(date +%s) - $(git log -1 --format=%ct)) / 86400 ))
+          echo "Commit terakhir $umur hari lalu."
+          if [ "$umur" -lt 40 ]; then exit 0; fi
+          date -u +%FT%TZ > data/denyut.txt
+          git add data/denyut.txt
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "Jaga jadwal tetap aktif"
+          git push

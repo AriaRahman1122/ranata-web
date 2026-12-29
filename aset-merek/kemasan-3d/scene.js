@@ -142,13 +142,13 @@ if(id==='keluarga'){
 cam.lookAt(T);cam.updateProjectionMatrix();cam.updateMatrixWorld();cam.focusDistance=cam.position.distanceTo(T)*fokus-(id==='latar'?0:.9);cam.fStop=id==='latar'?.9:1.4;cam.apertureBlades=0;
 if(Q.get('tajam'))cam.bokehSize=0;
 return [sc,cam]}
-r.domElement.addEventListener("webglcontextlost",()=>log("ERR konteks GPU hilang"));const pt=new WebGLPathTracer(r);pt.tiles.set(6,6);pt.bounces=8;pt.transmissiveBounces=10;pt.filterGlossyFactor=.4;pt.minSamples=1;pt.fadeDuration=0;pt.renderDelay=0;pt.dynamicLowRes=false;pt.rasterizeScene=false;pt.renderToCanvas=false;
+r.domElement.addEventListener("webglcontextlost",()=>log("ERR konteks GPU hilang"));const pt=new WebGLPathTracer(r);pt.tiles.set(10,10);pt.bounces=8;pt.transmissiveBounces=10;pt.filterGlossyFactor=.4;pt.minSamples=1;pt.fadeDuration=0;pt.renderDelay=0;pt.dynamicLowRes=false;pt.rasterizeScene=false;pt.renderToCanvas=false;
 const tidur=ms=>new Promise(a=>setTimeout(a,ms));const ch=new MessageChannel;const giliran=()=>new Promise(a=>{ch.port1.onmessage=a;ch.port2.postMessage(0)});
 for(const id of Q.get('id').split(',')){
   const w=id==='latar'?W*1.5:id==='keluarga'?W*1.5:W,h=id==='latar'?W*.75:id==='keluarga'?W*1.0:H;r.setSize(w,h);
   const [sc,cam]=bangun(id,w,h);pt.renderToCanvas=false;pt.setScene(sc,cam);const t0=performance.now();let c=0;
   while(pt.samples<N-1){const s=pt.samples;pt.renderSample();if(pt.samples===s)await tidur(200);else if(++c%2===0){gl.finish();await giliran()}}
   pt.renderToCanvas=true;pt.renderSample();
-  const blob=await new Promise(d=>r.domElement.toBlob(d,'image/png'));await fetch('/'+id+'.png',{method:'POST',body:blob});await log(id+' '+Math.round((performance.now()-t0)/1000)+'s '+pt.samples);
+  const blob=await new Promise(d=>r.domElement.toBlob(d,'image/png'));await fetch('/'+encodeURIComponent(id)+'.png',{method:'POST',body:blob});await log(id+' '+Math.round((performance.now()-t0)/1000)+'s '+pt.samples);
 }
 await fetch('/selesai.png',{method:'POST',body:'x'});

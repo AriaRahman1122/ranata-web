@@ -140,6 +140,7 @@ const POTRET: Potret[] = [
   {
     topik: 'ringkasan',
     jalur: '',
+    siapkan: (p) => p.setViewportSize({ width: 1200, height: 900 }),
     tanda: {
       draf: (p) =>
         p
@@ -148,6 +149,11 @@ const POTRET: Potret[] = [
       isi: (p) => [
         p.getByRole('heading', { name: 'Isi daftar harga' }),
         p.getByText('Harga perlu dicek', { exact: true }),
+      ],
+      cepat: (p) => [
+        p.getByRole('heading', { name: 'Mau mengerjakan apa?' }),
+        p.getByRole('link', { name: /^Ubah profil/ }),
+        p.getByRole('link', { name: /^Ubah harga/ }),
       ],
       cek: (p) => [
         p.getByRole('heading', { name: 'Harga yang perlu dicek' }),

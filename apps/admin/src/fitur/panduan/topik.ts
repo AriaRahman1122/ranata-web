@@ -96,7 +96,7 @@ export const TOPIK: Topik[] = [
     tips: [
       'Setelah mengubah teks Indonesia, periksa juga isian Inggrisnya supaya artinya tetap sama.',
       'Area di daftar harga mendapat arti otomatis di situs Inggris, misalnya "Ketiak (underarms)".',
-      'Pengunjung mengganti bahasa lewat tombol ID dan EN di bagian atas situs.',
+      'Pengunjung mengganti bahasa lewat tombol ID | EN di bagian atas situs.',
     ],
   },
   halaman('/', {
@@ -105,6 +105,7 @@ export const TOPIK: Topik[] = [
     langkah: [
       l('draf', 'Perubahan belum tayang', 'Tekan Periksa & terbitkan untuk melanjutkan.'),
       l('isi', 'Isi daftar harga', 'Tekan salah satu baris untuk membuka daftarnya, sudah tersaring.'),
+      l('cepat', 'Mau mengerjakan apa?', 'Jalan pintas ke pekerjaan yang paling sering.'),
       l(
         'cek',
         'Harga yang perlu dicek',
