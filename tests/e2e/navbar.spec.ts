@@ -17,6 +17,23 @@ for (const [lebar, tinggi] of [
       }
     });
 
+    test('menyatu di puncak halaman, berlatar setelah digulir', async ({ page }) => {
+      for (const jalur of ['', 'kontak/']) {
+        await page.goto(jalur);
+        const gaya = () =>
+          page.locator('.kepala').evaluate((k) => {
+            const { backgroundColor, borderBottomColor } = getComputedStyle(k);
+            return [backgroundColor, borderBottomColor];
+          });
+        const bening = 'rgba(0, 0, 0, 0)';
+        await expect.poll(gaya).toEqual([bening, bening]);
+        await page.evaluate(() => scrollTo({ top: 300, behavior: 'instant' }));
+        await expect.poll(gaya).toEqual(['rgb(253, 247, 235)', 'rgb(203, 191, 172)']);
+        await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+        await expect.poll(gaya).toEqual([bening, bening]);
+      }
+    });
+
     test('menandai halaman yang dibuka, termasuk Beranda', async ({ page }) => {
       for (const [jalur, nama] of [
         ['', 'Beranda'],
@@ -67,7 +84,7 @@ for (const [lebar, tinggi] of [
     });
     // Tidak pernah diperbesar melebihi ukuran aslinya, dan potongannya tidak menyentuh kemasan.
     expect(u.skala).toBeLessThanOrEqual(1.01);
-    expect(u.tampakY).toBeGreaterThan(0.95);
+    expect(u.tampakY).toBeGreaterThan(0.85);
     expect(u.tampakX).toBeGreaterThan(0.75);
   });
 }

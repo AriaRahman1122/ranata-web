@@ -90,6 +90,14 @@ const aktif = (ke: string) => (ke === u() ? Astro.url.pathname === ke : Astro.ur
     background: var(--cream);
     border-bottom: 1px solid var(--garis);
     view-transition-name: kepala;
+    transition:
+      background-color 0.3s,
+      border-color 0.3s;
+  }
+  /* Di puncak halaman navbar tembus pandang, tanpa garis: menyatu dengan foto atau latar di bawahnya. */
+  :global(.puncak) .kepala:not(:has(.sempit[open])) {
+    background: transparent;
+    border-color: transparent;
   }
   .isi {
     display: flex;
@@ -98,11 +106,14 @@ const aktif = (ke: string) => (ke === u() ? Astro.url.pathname === ke : Astro.ur
     height: calc(var(--kepala) - 1px);
   }
   .merek {
+    display: grid;
+    align-content: center;
     flex: none;
+    min-height: 44px;
     margin-right: auto;
   }
   .merek img {
-    width: 5.75rem;
+    width: 4.75rem;
     height: auto;
   }
   .lebar,
@@ -123,12 +134,12 @@ const aktif = (ke: string) => (ke === u() ? Astro.url.pathname === ke : Astro.ur
     font-weight: 500;
     font-size: 1rem;
   }
-  /* Garis penanda menempel di tepi bawah navbar: tipis saat disentuh, tebal di halaman yang dibuka. */
+  /* Garis penanda tepat di bawah tulisan: taupe saat disentuh, cokelat di halaman yang dibuka. */
   .lebar a::after {
     content: '';
     position: absolute;
-    inset: auto 10px -1px;
-    height: 3px;
+    inset: calc(50% + 0.85rem) 10px auto;
+    height: 2px;
     background: var(--taupe);
     scale: 0 1;
     transition: scale 0.25s cubic-bezier(0.16, 1, 0.3, 1);
@@ -143,6 +154,11 @@ const aktif = (ke: string) => (ke === u() ? Astro.url.pathname === ke : Astro.ur
   .lebar a[aria-current]::after {
     background: var(--cocoa);
     scale: 1;
+  }
+  /* Di atas foto warnanya sedikit lebih tua supaya tetap mudah dibaca. */
+  :global(.puncak) .lebar a[aria-current],
+  :global(.puncak) .wa {
+    color: var(--cocoa-tua);
   }
   .wa {
     display: grid;
@@ -206,7 +222,7 @@ const aktif = (ke: string) => (ke === u() ? Astro.url.pathname === ke : Astro.ur
       display: none;
     }
     .merek img {
-      width: 7rem;
+      width: 5.5rem;
     }
     .isi {
       gap: 10px;
@@ -226,7 +242,7 @@ const aktif = (ke: string) => (ke === u() ? Astro.url.pathname === ke : Astro.ur
         background-color 0.25s,
         color 0.25s;
     }
-    .wa:hover {
+    .kepala .wa:hover {
       border-color: var(--cocoa);
       background: var(--cocoa);
       color: var(--cream);

@@ -139,13 +139,15 @@ if(id==='keluarga'){
   if(btl)taruh(bunga(23,5,1.6,1.2),2.5,0,-1.6,0,0,.12);
   if(btl){cam.position.set(0,3.9,16);cam.fov=22.5;T.set(-.02,2.45,0)}else if(pt){cam.position.set(0,7.2,11.4);cam.fov=20.5;T.set(0,1.05,0)}else{cam.position.set(0,4.5,12.6);cam.fov=19.5;T.set(0,1.3,0)}
 }
+// Foto bersama diberi ruang 20% di atas botol, tempat navbar menumpang. Bingkai bawahnya tetap.
+if(id==='keluarga'){const k=1.4,inti=W/1.5;cam.fov=THREE.MathUtils.radToDeg(2*Math.atan(Math.tan(THREE.MathUtils.degToRad(cam.fov)/2)*k));cam.aspect=W/(inti*k);cam.setViewOffset(W,inti*k,0,0,W,H)}
 cam.lookAt(T);cam.updateProjectionMatrix();cam.updateMatrixWorld();cam.focusDistance=cam.position.distanceTo(T)*fokus-(id==='latar'?0:.9);cam.fStop=id==='latar'?.9:1.4;cam.apertureBlades=0;
 if(Q.get('tajam'))cam.bokehSize=0;
 return [sc,cam]}
 r.domElement.addEventListener("webglcontextlost",()=>log("ERR konteks GPU hilang"));const pt=new WebGLPathTracer(r);pt.tiles.set(10,10);pt.bounces=8;pt.transmissiveBounces=10;pt.filterGlossyFactor=.4;pt.minSamples=1;pt.fadeDuration=0;pt.renderDelay=0;pt.dynamicLowRes=false;pt.rasterizeScene=false;pt.renderToCanvas=false;
 const tidur=ms=>new Promise(a=>setTimeout(a,ms));const ch=new MessageChannel;const giliran=()=>new Promise(a=>{ch.port1.onmessage=a;ch.port2.postMessage(0)});
 for(const id of Q.get('id').split(',')){
-  const w=id==='latar'?W*1.5:id==='keluarga'?W*1.5:W,h=id==='latar'?W*.75:id==='keluarga'?W*1.0:H;r.setSize(w,h);
+  const w=id==='latar'?W*1.5:id==='keluarga'?W*1.5:W,h=id==='latar'?W*.75:id==='keluarga'?W*1.2:H;r.setSize(w,h);
   const [sc,cam]=bangun(id,w,h);pt.renderToCanvas=false;pt.setScene(sc,cam);const t0=performance.now();let c=0;
   while(pt.samples<N-1){const s=pt.samples;pt.renderSample();if(pt.samples===s)await tidur(200);else if(++c%2===0){gl.finish();await giliran()}}
   pt.renderToCanvas=true;pt.renderSample();

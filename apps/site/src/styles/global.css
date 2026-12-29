@@ -42,7 +42,7 @@
 
   --pita: 0px;
   --tepi: 20px;
-  --kepala: 3.75rem;
+  --kepala: 3.5rem;
   --isi: 82.5rem;
   --sudut: 10px;
   color-scheme: light;
@@ -51,7 +51,7 @@
   :root {
     --pita: 44px;
     --tepi: 36px;
-    --kepala: 4.5rem;
+    --kepala: 4rem;
   }
 }
 @media (min-width: 1280px) {
