@@ -1,6 +1,6 @@
 {
  "version": 1,
- "prices_updated_at": "2026-12-29T14:30:59.139742+00:00",
+ "prices_updated_at": "2026-12-29T14:32:30.712858+00:00",
  "settings": {
   "company": {
    "legal_name": "PT. Ranata Estetika Prima",
@@ -708,7 +708,7 @@
      "description_en": null,
      "variants": [
       {
-       "price": 101000,
+       "price": 100000,
        "price_max": null,
        "normal_price": null,
        "id": "58e81a9c-f235-5c84-afb8-66c0d1e44e38",
