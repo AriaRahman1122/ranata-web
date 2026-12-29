@@ -23,7 +23,7 @@ import { situs } from '../lib/konten';
 import { gambar } from '../lib/gambar';
 
 const { bahasa, t, u } = halaman(Astro.url);
-const { cabang, categories, prices_updated_at, products, semuaBaris, settings, tautan, waUtama } =
+const { cabang, cabangLain, categories, prices_updated_at, products, semuaBaris, settings, tautan, waUtama } =
   situs(bahasa);
 const CONCERNS = bahasa === 'en' ? CONCERNS_EN : KELUHAN_ID;
 
@@ -126,8 +126,8 @@ const lini = [
     <div class="kata">
       <h1>
         {t(
-          'Klinik kecantikan dan skincare di Jalan Mandalagiri, Garut',
-          'A beauty clinic and skincare line on Jalan Mandalagiri, Garut',
+          'Klinik kecantikan dan skincare untuk merawat kulitmu',
+          'A beauty clinic and skincare line to care for your skin',
         )}
       </h1>
       <p>
@@ -267,7 +267,7 @@ const lini = [
     <Motif />
     <div class="wadah">
       <h2>
-        {cabang.address}, {cabang.city}
+        {t('Cabang utama di', 'Main branch at')} {cabang.address}, {cabang.city}
       </h2>
       <p>
         {t(
@@ -276,6 +276,16 @@ const lini = [
         )}
       </p>
       {cabang.directions && <p>{cabang.directions}</p>}
+      {cabangLain.length > 0 && (
+        <p>
+          <a class="polos" href={u('kontak/#lokasi')}>
+            {t(
+              `Lihat ${cabangLain.length} cabang lain`,
+              `See ${cabangLain.length} more ${cabangLain.length === 1 ? 'branch' : 'branches'}`,
+            )}
+          </a>
+        </p>
+      )}
       <div class="aksi">
         <a class="tombol" href={ruteUrl(cabang)}>
           <Ikon nama="peta" /> {t('Buka rute', 'Get directions')}

@@ -17,7 +17,7 @@ const sosial = links.filter((l) => ['instagram', 'tiktok', 'shopee'].includes(l.
       <img src={logo} alt="PT Ranata Estetika Prima" width="200" height="100" loading="lazy" />
       <address>
         <a href={mapsUrl(cabang)}>
-          {cabang.address}, {cabang.city}, {cabang.province}
+          {t('Cabang utama:', 'Main branch:')} {cabang.address}, {cabang.city}, {cabang.province}
         </a>
       </address>
     </div>

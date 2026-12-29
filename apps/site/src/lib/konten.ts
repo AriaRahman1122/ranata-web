@@ -54,7 +54,9 @@ function siapkan(k: PublicContent) {
   return {
     ...k,
     company: k.settings.company,
+    /** Urutan pertama di admin adalah cabang utama. */
     cabang: k.branches[0]!,
+    cabangLain: k.branches.slice(1),
     semuaBaris,
     barisKategori: (slug: string) => semuaBaris.filter((b) => b.kategori.slug === slug),
     tautan,

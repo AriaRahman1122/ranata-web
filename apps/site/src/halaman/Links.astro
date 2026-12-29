@@ -33,9 +33,7 @@ const { cabang, company, links } = situs(bahasa);
     <h1>{company.tagline}</h1>
     <div class="kartu">
       <a class="tegak" href={ruteUrl(cabang)}>
-        <span>
-          {t('Lokasi', 'Location')} - {company.legal_name}
-        </span>
+        <span>{t('Rute ke cabang utama', 'Directions to the main branch')}</span>
       </a>
       <ul>
         <li>
@@ -56,7 +54,7 @@ const { cabang, company, links } = situs(bahasa);
       </ul>
     </div>
     <p>
-      {cabang.address}, {cabang.city}
+      {t('Cabang utama:', 'Main branch:')} {cabang.address}, {cabang.city}
     </p>
     <PilihBahasa />
   </div>

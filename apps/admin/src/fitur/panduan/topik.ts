@@ -250,7 +250,10 @@ export const TOPIK: Topik[] = [
       l('f-arah', 'Cara datang', 'Tulis patokan atau tempat parkir supaya pengunjung tidak bingung.'),
       l('f-jam', 'Jam buka', 'Jam buka baru tampil di situs setelah minimal satu hari diisi.'),
     ],
-    tips: ['Minimal satu lokasi harus tampil. Tanpa itu, situs tidak bisa diterbitkan.'],
+    tips: [
+      'Lokasi paling atas tampil sebagai cabang utama. Cabang berikutnya cukup ditambahkan di bawahnya, lalu muncul di halaman Kontak.',
+      'Minimal satu lokasi harus tampil. Tanpa itu, situs tidak bisa diterbitkan.',
+    ],
   }),
   halaman('/tim', {
     ringkas: 'Dokter dan staf yang diperkenalkan di halaman Tentang.',

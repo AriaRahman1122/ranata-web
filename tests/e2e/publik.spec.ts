@@ -165,3 +165,14 @@ test('halaman tetap berguna tanpa JavaScript', async ({ browser, baseURL }) => {
   await expect(p.locator('[data-baris]')).toHaveCount(151);
   await c.close();
 });
+
+test('hero tidak menyebut alamat, lokasi disebut cabang utama', async ({ page }) => {
+  for (const [jalur, label] of [
+    ['', 'Cabang utama di'],
+    ['en/', 'Main branch at'],
+  ] as const) {
+    await page.goto(jalur);
+    await expect(page.locator('.pembuka')).not.toContainText(/Mandalagiri|Garut|Jalan/);
+    await expect(page.locator('.lokasi h2')).toHaveText(new RegExp(`^\\s*${label} Jl\\. Mandalagiri`));
+  }
+});

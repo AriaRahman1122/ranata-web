@@ -181,7 +181,7 @@ export const LOKASI: Definisi = {
   tabel: 'branches',
   judul: 'Lokasi & jam buka',
   satuan: 'Lokasi',
-  ket: 'Lokasi pertama dipakai untuk alamat dan rute di situs. Minimal satu lokasi harus tampil.',
+  ket: 'Urutan pertama tampil sebagai cabang utama, sisanya di Cabang lain pada halaman Kontak. Minimal satu lokasi harus tampil.',
   kosong: 'Tambahkan alamat klinik.',
   skema: skema(branchInput),
   awal: { opening_hours: [], is_published: true },

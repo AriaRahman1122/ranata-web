@@ -27,7 +27,7 @@ const waNana = tautan('wa-nana-eyelash');
 
 <Dasar
   judul={t('Tentang PT. Ranata Estetika Prima | Garut', 'About PT. Ranata Estetika Prima | Garut')}
-  deskripsi={`${company.legal_name}${t(' di ', ', ')}${cabang.address}, ${cabang.city}: Ranata Aesthetic Clinic, Ranata Skincare, Ranata Aesthetic, ${t('dan', 'and')} Nana Eyelash Beauty.`}
+  deskripsi={`${company.legal_name}${t(', cabang utama di ', ', main branch at ')}${cabang.address}, ${cabang.city}: Ranata Aesthetic Clinic, Ranata Skincare, Ranata Aesthetic, ${t('dan', 'and')} Nana Eyelash Beauty.`}
   pita={t('Tentang Ranata', 'About Ranata')}
 >
   <Pembuka foto={gambar('bawaan/latar.jpg')} fokus="78% 60%">
@@ -164,7 +164,7 @@ const waNana = tautan('wa-nana-eyelash');
 
   <section class="wadah alamat">
     <h2>
-      {cabang.address}, {cabang.city}, {cabang.province}
+      {t('Cabang utama di', 'Main branch at')} {cabang.address}, {cabang.city}, {cabang.province}
     </h2>
     <a class="tombol" href={u('kontak/')}>
       {t('Kontak & rute', 'Contact & directions')}

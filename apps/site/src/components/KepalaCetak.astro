@@ -23,7 +23,7 @@ const latar = gambar('bawaan/latar.jpg');
     {sampul && <p class="judul">Price list</p>}
     {sampul && <p class="bulan">{formatBulan(prices_updated_at, bahasa)}</p>}
     <p>
-      {cabang.address}, {cabang.city}
+      {t('Cabang utama:', 'Main branch:')} {cabang.address}, {cabang.city}
       {waUtama && `. WhatsApp ${formatNomor(waUtama.value)}`}
     </p>
     {sampul && (
