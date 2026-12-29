@@ -5,7 +5,7 @@ import { pesanGalat } from './galat';
 import { supabase } from './supabase';
 import type { NamaTabel, Pekerjaan, PetaTabel, Profil } from './tipe';
 
-/** Semua akses Supabase lewat berkas ini, supaya halaman hanya mengurus tampilan. */
+/** Semua akses data lewat berkas ini, supaya halaman hanya mengurus tampilan. */
 async function hasil<T>(p: PromiseLike<{ data: T; error: unknown }>): Promise<NonNullable<T>> {
   const { data, error } = await p;
   if (error) throw error;

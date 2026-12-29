@@ -43,7 +43,7 @@ export function Pengguna() {
       </Judul>
       <ul className="divide-y rounded-lg border bg-card">
         {q.data.map((o) => {
-          const saya = o.id === sesi?.user.id;
+          const saya = o.id === sesi?.idPengguna;
           return (
             <li key={o.id} className="flex flex-wrap items-center gap-3 px-4 py-3">
               <div className="min-w-0 flex-1 basis-56">

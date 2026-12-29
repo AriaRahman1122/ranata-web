@@ -10,7 +10,7 @@ import { useKeluarOtomatis } from '@/fitur/auth/keluar-otomatis';
 import { useProfil, useSesi } from '@/fitur/auth/sesi';
 import { PenyediaPanduan, TombolPanduan } from '@/fitur/panduan/Panduan';
 import { useDraf } from '@/lib/data';
-import { supabase } from '@/lib/supabase';
+import { keluar } from '@/lib/akun';
 import type { Profil } from '@/lib/tipe';
 import { cn } from '@/lib/utils';
 import logo from '@/logo.svg';
@@ -39,7 +39,7 @@ function Berizin() {
     return (
       <Bingkai judul="Akun ini belum punya akses">
         <p className="mb-4">Minta owner mengaktifkan akunmu lewat menu Pengguna.</p>
-        <Button onClick={() => void supabase.auth.signOut()}>Keluar</Button>
+        <Button onClick={() => void keluar()}>Keluar</Button>
       </Bingkai>
     );
   }
@@ -164,7 +164,7 @@ function Navigasi({ profil, pilih }: { profil: Profil; pilih?: () => void }) {
         </a>
         <button
           type="button"
-          onClick={() => void supabase.auth.signOut()}
+          onClick={() => void keluar()}
           className="flex min-h-9 w-full items-center gap-3 px-3 text-left hover:underline pointer-coarse:min-h-11"
         >
           <LogOut className="size-4" aria-hidden /> Keluar

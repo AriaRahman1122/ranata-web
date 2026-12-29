@@ -24,3 +24,7 @@ Setiap push ke `main` membangun, menguji, lalu menayangkan situs.
 - [Panduan admin](docs/PANDUAN-ADMIN.md)
 - [Ganti domain atau pindah server](docs/GANTI-DOMAIN.md)
 - [Melaporkan celah keamanan](SECURITY.md)
+
+## Lisensi
+
+Hak cipta © 2026 Aria Rahman. Kode ini terbuka untuk dilihat, bukan untuk dipakai ulang tanpa izin. Nama, logo, dan data Ranata milik PT. Ranata Estetika Prima.

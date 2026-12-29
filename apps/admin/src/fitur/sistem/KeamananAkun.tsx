@@ -8,7 +8,7 @@ import { Konfirmasi } from '@/components/bersama/Konfirmasi';
 import { Button } from '@/components/ui/button';
 import { IsianKode, useFaktor } from '@/fitur/auth/DuaLangkah';
 import { useAksi } from '@/lib/data';
-import { supabase } from '@/lib/supabase';
+import { keluar, matikanDuaLangkah, mulaiDuaLangkah, periksaKode } from '@/lib/akun';
 
 interface Pendaftaran {
   id: string;
@@ -21,26 +21,11 @@ export function KeamananAkun() {
   const [daftar, setDaftar] = useState<Pendaftaran | null>(null);
   const [matikan, setMatikan] = useState(false);
   const mulai = useAksi(async () => {
-    // Pendaftaran yang ditinggal di tengah jalan dibersihkan, supaya bisa diulang.
-    const { data: lama } = await supabase.auth.mfa.listFactors();
-    for (const f of lama?.all ?? []) {
-      if (f.status === 'unverified') await supabase.auth.mfa.unenroll({ factorId: f.id });
-    }
-    const { data, error } = await supabase.auth.mfa.enroll({
-      factorType: 'totp',
-      issuer: 'Ranata',
-      friendlyName: 'Aplikasi autentikator',
-    });
-    if (error) throw error;
-    setDaftar({ id: data.id, qr: data.totp.qr_code, rahasia: data.totp.secret });
+    setDaftar(await mulaiDuaLangkah());
   });
   const lepas = useAksi(
     async () => {
-      for (const f of q.data ?? []) {
-        const { error } = await supabase.auth.mfa.unenroll({ factorId: f.id });
-        if (error) throw error;
-      }
-      await supabase.auth.refreshSession();
+      await matikanDuaLangkah();
       await q.refetch();
     },
     { sukses: 'Verifikasi dua langkah dimatikan.' },
@@ -52,8 +37,7 @@ export function KeamananAkun() {
 
   const selesai = async (code: string) => {
     if (!daftar) return;
-    const { error } = await supabase.auth.mfa.challengeAndVerify({ factorId: daftar.id, code });
-    if (error) throw error;
+    await periksaKode(code, daftar.id);
     setDaftar(null);
     await q.refetch();
     toast.success('Verifikasi dua langkah aktif.');
@@ -124,7 +108,7 @@ export function KeamananAkun() {
           <Button asChild variant="outline">
             <Link to="/atur-sandi">Ganti kata sandi</Link>
           </Button>
-          <Button variant="outline" onClick={() => void supabase.auth.signOut({ scope: 'global' })}>
+          <Button variant="outline" onClick={() => void keluar()}>
             Keluar dari semua perangkat
           </Button>
         </div>

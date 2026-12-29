@@ -1,4 +1,4 @@
-import { supabase } from '@/lib/supabase';
+import { pakaiTautan } from '@/lib/akun';
 
 /**
  * Tautan undangan dan lupa sandi kembali ke sini dengan token di hash, yang juga dipakai
@@ -11,6 +11,8 @@ export async function terimaTautanEmail() {
   const access_token = p.get('access_token');
   const refresh_token = p.get('refresh_token');
   if (!access_token || !refresh_token) return;
-  const { error } = await supabase.auth.setSession({ access_token, refresh_token });
-  ke(error ? '#/masuk?tautan=kedaluwarsa' : '#/atur-sandi');
+  await pakaiTautan(access_token, refresh_token).then(
+    () => ke('#/atur-sandi'),
+    () => ke('#/masuk?tautan=kedaluwarsa'),
+  );
 }

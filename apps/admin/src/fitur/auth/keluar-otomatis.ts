@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { toast } from 'sonner';
-import { supabase } from '@/lib/supabase';
+import { keluar } from '@/lib/akun';
 
 const KUNCI = 'ranata-aktif';
 const BATAS_MENIT = 60;
@@ -20,7 +20,7 @@ export function useKeluarOtomatis() {
       if (diam < BATAS_MENIT * 60_000) return false;
       localStorage.removeItem(KUNCI);
       toast.info(`Kamu keluar otomatis karena ${BATAS_MENIT} menit tidak ada aktivitas.`);
-      void supabase.auth.signOut({ scope: 'local' });
+      void keluar('perangkat ini');
       return true;
     };
     if (!periksa()) catat();

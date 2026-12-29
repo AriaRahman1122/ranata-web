@@ -4,7 +4,7 @@ import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { pesanGalat } from '@/lib/galat';
-import { supabase } from '@/lib/supabase';
+import { gantiSandi } from '@/lib/akun';
 import { Bingkai } from './Bingkai';
 import { PenjagaDuaLangkah } from './DuaLangkah';
 import { IsianSandi } from './IsianSandi';
@@ -25,9 +25,13 @@ export function AturSandi() {
     if (sandi.length < 12) return setGalat('Pakai minimal 12 karakter.');
     if (sandi !== isi.get('ulang')) return setGalat('Kedua kata sandi belum sama.');
     setSibuk(true);
-    const { error } = await supabase.auth.updateUser({ password: sandi });
-    setSibuk(false);
-    if (error) return setGalat(pesanGalat(error));
+    try {
+      await gantiSandi(sandi);
+    } catch (g) {
+      return setGalat(pesanGalat(g));
+    } finally {
+      setSibuk(false);
+    }
     toast.success('Kata sandi tersimpan.');
     void navigasi('/');
   };

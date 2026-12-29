@@ -26,6 +26,13 @@ export default tseslint.config(
     },
   },
   {
+    // Halaman tidak boleh mengenal penyedia database, supaya penyedianya bisa diganti.
+    files: ['apps/admin/src/{fitur,components}/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': ['error', { paths: ['@supabase/supabase-js', '@/lib/supabase'] }],
+    },
+  },
+  {
     files: ['apps/admin/src/**/*.tsx'],
     ...jsxA11y.flatConfigs.recommended,
     plugins: { ...jsxA11y.flatConfigs.recommended.plugins, 'react-hooks': hooks },

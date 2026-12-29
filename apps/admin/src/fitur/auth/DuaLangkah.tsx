@@ -5,20 +5,16 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { pesanGalat } from '@/lib/galat';
-import { supabase } from '@/lib/supabase';
+import { butuhKode, faktorAktif, keluar, periksaKode } from '@/lib/akun';
 import { Bingkai } from './Bingkai';
 import { useSesi } from './sesi';
 
 export const useFaktor = () => {
   const { sesi } = useSesi();
   return useQuery({
-    queryKey: ['faktor', sesi?.user.id],
+    queryKey: ['faktor', sesi?.idPengguna],
     enabled: sesi !== null,
-    queryFn: async () => {
-      const { data, error } = await supabase.auth.mfa.listFactors();
-      if (error) throw error;
-      return data.totp;
-    },
+    queryFn: faktorAktif,
   });
 };
 
@@ -75,35 +71,19 @@ export function IsianKode({
 export function PenjagaDuaLangkah({ children }: { children: ReactNode }) {
   const { sesi } = useSesi();
   const q = useQuery({
-    queryKey: ['tingkat', sesi?.access_token],
+    queryKey: ['tingkat', sesi?.token],
     enabled: sesi !== null,
-    queryFn: async () => {
-      const { data, error } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
-      if (error) throw error;
-      return data;
-    },
+    queryFn: butuhKode,
   });
   if (q.isPending) return <Memuat className="p-8" />;
   if (q.isError) return <Gagal galat={q.error} ulang={() => void q.refetch()} />;
-  if (q.data.nextLevel !== 'aal2' || q.data.currentLevel === 'aal2') return children;
+  if (!q.data) return children;
 
-  const periksa = async (code: string) => {
-    const { data, error } = await supabase.auth.mfa.listFactors();
-    if (error) throw error;
-    const factorId = data.totp[0]?.id;
-    if (!factorId) throw new Error('Faktor tidak ditemukan');
-    const hasil = await supabase.auth.mfa.challengeAndVerify({ factorId, code });
-    if (hasil.error) throw hasil.error;
-  };
   return (
     <Bingkai judul="Verifikasi dua langkah">
       <p className="mb-4">Buka aplikasi autentikator di HP kamu, lalu ketik kode untuk Ranata.</p>
-      <IsianKode teksTombol="Lanjutkan" proses={periksa} />
-      <Button
-        variant="link"
-        className="mt-4 px-0"
-        onClick={() => void supabase.auth.signOut({ scope: 'local' })}
-      >
+      <IsianKode teksTombol="Lanjutkan" proses={(kode) => periksaKode(kode)} />
+      <Button variant="link" className="mt-4 px-0" onClick={() => void keluar('perangkat ini')}>
         Masuk dengan akun lain
       </Button>
     </Bingkai>

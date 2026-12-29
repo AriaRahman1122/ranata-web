@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { pesanGalat } from '@/lib/galat';
-import { supabase } from '@/lib/supabase';
+import { masuk } from '@/lib/akun';
 import { Bingkai } from './Bingkai';
 import { IsianSandi } from './IsianSandi';
 import { useSesi } from './sesi';
@@ -25,11 +25,11 @@ export function Masuk() {
     const isi = new FormData(e.currentTarget);
     setSibuk(true);
     setGalat('');
-    const { error } = await supabase.auth.signInWithPassword({
-      email: String(isi.get('email')).trim(),
-      password: String(isi.get('sandi')),
-    });
-    if (error) setGalat(pesanGalat(error));
+    try {
+      await masuk(String(isi.get('email')).trim(), String(isi.get('sandi')));
+    } catch (g) {
+      setGalat(pesanGalat(g));
+    }
     setSibuk(false);
   };
   return (

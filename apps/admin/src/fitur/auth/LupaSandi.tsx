@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { pesanGalat } from '@/lib/galat';
-import { supabase } from '@/lib/supabase';
+import { kirimAturUlang } from '@/lib/akun';
 import { Bingkai } from './Bingkai';
 
 export function LupaSandi() {
@@ -16,11 +16,12 @@ export function LupaSandi() {
     const email = String(new FormData(e.currentTarget).get('email')).trim();
     setSibuk(true);
     setGalat('');
-    const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${location.origin}${location.pathname}`,
-    });
-    if (error) setGalat(pesanGalat(error));
-    else setTerkirim(true);
+    try {
+      await kirimAturUlang(email, `${location.origin}${location.pathname}`);
+      setTerkirim(true);
+    } catch (g) {
+      setGalat(pesanGalat(g));
+    }
     setSibuk(false);
   };
   return (
